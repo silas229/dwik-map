@@ -1,0 +1,3613 @@
+[
+  {
+    "feature": {
+      "osmId": "303427",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Afghanistan",
+      "center": [
+        65.204224,
+        33.934204
+      ]
+    },
+    "videos": [
+      {
+        "id": "b6bapGaopyY",
+        "title": "Afghanistan - Land am Hindukusch",
+        "description": "Themas des heutigen Videos ist Afghanistan. Hier ein kleiner Überblick über das Land.",
+        "videoUrl": "https://www.youtube.com/watch?v=b6bapGaopyY",
+        "thumbnail": "https://i.ytimg.com/vi/b6bapGaopyY/hqdefault.jpg",
+        "youtubeVideoId": "b6bapGaopyY",
+        "publishedAt": "2022-08-07T08:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "192756",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Algeria",
+      "center": [
+        0.605539,
+        28.142012
+      ]
+    },
+    "videos": [
+      {
+        "id": "gkm-cCvfpSA",
+        "title": "Algerien - Energieriese Nordafrikas",
+        "description": "Algerien ist in Nordafrika im Maghreb gelegen. Mit einer Fläche von rund 2,3 Millionen Quadratkilometern handelt es sich um den ...",
+        "videoUrl": "https://www.youtube.com/watch?v=gkm-cCvfpSA",
+        "thumbnail": "https://i.ytimg.com/vi/gkm-cCvfpSA/hqdefault.jpg",
+        "youtubeVideoId": "gkm-cCvfpSA",
+        "publishedAt": "2024-05-05T08:30:20Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "195267",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Angola",
+      "center": [
+        18.761217,
+        -11.93141
+      ]
+    },
+    "videos": [
+      {
+        "id": "XmPgBzW1cCc",
+        "title": "Zwischen Atlantik, Savanne und Rohstoffreichtum: Angola",
+        "description": "Alles Wichtige über Angola – visuell erklärt in thematischen Karten: von der Geografie über die Bevölkerung bis hin zur Wirtschaft.",
+        "videoUrl": "https://www.youtube.com/watch?v=XmPgBzW1cCc",
+        "thumbnail": "https://i.ytimg.com/vi/XmPgBzW1cCc/hqdefault.jpg",
+        "youtubeVideoId": "XmPgBzW1cCc",
+        "publishedAt": "2025-08-10T08:30:30Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "286393",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Argentina",
+      "center": [
+        -64.34182,
+        -38.48362
+      ]
+    },
+    "videos": [
+      {
+        "id": "1ClBVWf8Aqw",
+        "title": "Argentinien - Geografie, Bevölkerung &amp; Wirtschaft",
+        "description": "Argentinien ist mit rund 2,7 Millionen Quadratkilometern das achtgrößte Land der Erde und hinter Brasilien die Nummer zwei in ...",
+        "videoUrl": "https://www.youtube.com/watch?v=1ClBVWf8Aqw",
+        "thumbnail": "https://i.ytimg.com/vi/1ClBVWf8Aqw/hqdefault.jpg",
+        "youtubeVideoId": "1ClBVWf8Aqw",
+        "publishedAt": "2024-05-26T08:30:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "80500",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Australia",
+      "center": [
+        133.361954,
+        -26.719324
+      ]
+    },
+    "videos": [
+      {
+        "id": "cTpIGLdmFpI",
+        "title": "Australien - Geografie, Klima, Bevölkerung, Wirtschaft &amp; Infrastruktur",
+        "description": "Australien ist eines der größten Länder der Erde - Überblick über Geografie, Klima, Bevölkerung, Wirtschaft und Infrastruktur.",
+        "videoUrl": "https://www.youtube.com/watch?v=cTpIGLdmFpI",
+        "thumbnail": "https://i.ytimg.com/vi/cTpIGLdmFpI/hqdefault.jpg",
+        "youtubeVideoId": "cTpIGLdmFpI",
+        "publishedAt": "2023-01-15T09:45:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "16239",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Austria",
+      "center": [
+        14.754807,
+        47.696411
+      ]
+    },
+    "videos": [
+      {
+        "id": "SITUFSO6mYs",
+        "title": "Überblick in Karten: Österreich",
+        "description": "Alles Wichtige über Österreich – visuell erklärt in thematischen Karten: von der Geografie über die Bevölkerung bis hin zur ...",
+        "videoUrl": "https://www.youtube.com/watch?v=SITUFSO6mYs",
+        "thumbnail": "https://i.ytimg.com/vi/SITUFSO6mYs/hqdefault.jpg",
+        "youtubeVideoId": "SITUFSO6mYs",
+        "publishedAt": "2025-10-26T09:30:23Z"
+      },
+      {
+        "id": "dhtAVWVuD2c",
+        "title": "Österreich - Wirtschaft &amp; Infrastruktur",
+        "description": "Unterstütze den Kanal: https://ko-fi.com/dieweltinkarten Überblick in Karten zur Wirtschaft und Infrastruktur des Alpenlandes: ...",
+        "videoUrl": "https://www.youtube.com/watch?v=dhtAVWVuD2c",
+        "thumbnail": "https://i.ytimg.com/vi/dhtAVWVuD2c/hqdefault.jpg",
+        "youtubeVideoId": "dhtAVWVuD2c",
+        "publishedAt": "2023-05-07T08:45:01Z"
+      },
+      {
+        "id": "mXV28BydEQc",
+        "title": "Österreich - Geografie, Klima &amp; Bevölkerung",
+        "description": "Im ersten Teil zu Österreich geht es um die Geografie, das Klima und die Bevölkerung der Alpenrepublik. Der zweite Teil ...",
+        "videoUrl": "https://www.youtube.com/watch?v=mXV28BydEQc",
+        "thumbnail": "https://i.ytimg.com/vi/mXV28BydEQc/hqdefault.jpg",
+        "youtubeVideoId": "mXV28BydEQc",
+        "publishedAt": "2023-03-26T08:45:02Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "62611",
+      "osmType": "relation",
+      "level": "region",
+      "name": "Baden-Württemberg",
+      "center": [
+        9.073395,
+        48.661892
+      ]
+    },
+    "videos": [
+      {
+        "id": "i9uocsAAjzM",
+        "title": "Baden Württemberg - Land der Autobauer",
+        "description": "Baden-Württemberg in Karten: Baden-Württemberg ist ein Bundesland im Südwesten Deutschlands. Mit über 35.000 ...",
+        "videoUrl": "https://www.youtube.com/watch?v=i9uocsAAjzM",
+        "thumbnail": "https://i.ytimg.com/vi/i9uocsAAjzM/hqdefault.jpg",
+        "youtubeVideoId": "i9uocsAAjzM",
+        "publishedAt": "2023-12-03T09:30:11Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "39209179",
+      "osmType": "way",
+      "level": "city",
+      "name": "Baikonur",
+      "center": [
+        63.303902,
+        45.629536
+      ]
+    },
+    "videos": [
+      {
+        "id": "Y0XuHFiDGJg",
+        "title": "Weltraumbahnhöfe - Bemannte Raumfahrt",
+        "description": "Unsere Tore zum Weltraum: Weltraumbahnhöfe und Kosmodrome. Baikonur (Russland/Kasachstan), Cape Canaveral und ...",
+        "videoUrl": "https://www.youtube.com/watch?v=Y0XuHFiDGJg",
+        "thumbnail": "https://i.ytimg.com/vi/Y0XuHFiDGJg/hqdefault.jpg",
+        "youtubeVideoId": "Y0XuHFiDGJg",
+        "publishedAt": "2022-01-23T10:42:20Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "92277",
+      "osmType": "relation",
+      "level": "city",
+      "name": "Bangkok",
+      "center": [
+        100.416084,
+        13.585922
+      ]
+    },
+    "videos": [
+      {
+        "id": "r0rZBSuQpM8",
+        "title": "Bangkok - Thailands Millionenmetropole",
+        "description": "Bangkok, die Hauptstadt Thailands, gilt als eine der wichtigsten und dynamischsten Städte Südostasiens. Sie ist das politische, ...",
+        "videoUrl": "https://www.youtube.com/watch?v=r0rZBSuQpM8",
+        "thumbnail": "https://i.ytimg.com/vi/r0rZBSuQpM8/hqdefault.jpg",
+        "youtubeVideoId": "r0rZBSuQpM8",
+        "publishedAt": "2024-07-28T08:30:18Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "25873009",
+      "osmType": "node",
+      "level": "region",
+      "name": "Bayern",
+      "center": [
+        11.9,
+        48
+      ]
+    },
+    "videos": [
+      {
+        "id": "kS299-_jAyU",
+        "title": "Bayern - Freistaat im Süden",
+        "description": "Bayern liegt im Südosten Deutschlands und ist mit einer Fläche von rund 70.500 Quadratkilometern das größte deutsche ...",
+        "videoUrl": "https://www.youtube.com/watch?v=kS299-_jAyU",
+        "thumbnail": "https://i.ytimg.com/vi/kS299-_jAyU/hqdefault.jpg",
+        "youtubeVideoId": "kS299-_jAyU",
+        "publishedAt": "2024-12-08T09:30:25Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "52411",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Belgium",
+      "center": [
+        4.85427,
+        50.524334
+      ]
+    },
+    "videos": [
+      {
+        "id": "ZKuaX1yef_k",
+        "title": "Belgien - Ein Land, zwei Nationen?",
+        "description": "Belgien ist in Westeuropa gelegen und erstreckt sich über eine Fläche von rund 30.500 Quadratkilometern, was etwa der Größe ...",
+        "videoUrl": "https://www.youtube.com/watch?v=ZKuaX1yef_k",
+        "thumbnail": "https://i.ytimg.com/vi/ZKuaX1yef_k/hqdefault.jpg",
+        "youtubeVideoId": "ZKuaX1yef_k",
+        "publishedAt": "2024-10-20T08:30:11Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "184629",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Bhutan",
+      "center": [
+        90.405785,
+        27.474506
+      ]
+    },
+    "videos": [
+      {
+        "id": "7ATsMqmPsNw",
+        "title": "Bhutan - Königreich des Drachens und des Glücks",
+        "description": "Kurzer Überblick zu Geografie, Klima, Bevölkerung, Sprachen, Wirtschaft und Infrastruktur. Bhutan ist ein Binnenstaat in Südasien ...",
+        "videoUrl": "https://www.youtube.com/watch?v=7ATsMqmPsNw",
+        "thumbnail": "https://i.ytimg.com/vi/7ATsMqmPsNw/hqdefault.jpg",
+        "youtubeVideoId": "7ATsMqmPsNw",
+        "publishedAt": "2024-04-07T08:30:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "252645",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Bolivia",
+      "center": [
+        -64.128471,
+        -16.28195
+      ]
+    },
+    "videos": [
+      {
+        "id": "64xVVg6qjgs",
+        "title": "Bolivien - Anden, Altiplano &amp; Amazonien",
+        "description": "Bolivien ist ein Staat in Südamerika, der mit einer Fläche von über einer Million Quadratkilometer ungefähr dreimal so groß wie ...",
+        "videoUrl": "https://www.youtube.com/watch?v=64xVVg6qjgs",
+        "thumbnail": "https://i.ytimg.com/vi/64xVVg6qjgs/hqdefault.jpg",
+        "youtubeVideoId": "64xVVg6qjgs",
+        "publishedAt": "2025-04-20T08:30:05Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "59470",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Brazil",
+      "center": [
+        -49.616066,
+        -14.298
+      ]
+    },
+    "videos": [
+      {
+        "id": "4weeXiPECzg",
+        "title": "Agrarmacht und Umweltprobleme: Brasilien in Karten",
+        "description": "Alles Wichtige über Brasilien – visuell erklärt in thematischen Karten: von der Geografie über Klima bis hin zur Bevölkerung und ...",
+        "videoUrl": "https://www.youtube.com/watch?v=4weeXiPECzg",
+        "thumbnail": "https://i.ytimg.com/vi/4weeXiPECzg/hqdefault.jpg",
+        "youtubeVideoId": "4weeXiPECzg",
+        "publishedAt": "2025-09-07T08:30:03Z"
+      },
+      {
+        "id": "9Qrx7hRpigU",
+        "title": "Brasilien - Geografie und Klima",
+        "description": "Heute geht es wieder einmal nach Südamerika: Überblick zu Geografie und Klima des Landes.",
+        "videoUrl": "https://www.youtube.com/watch?v=9Qrx7hRpigU",
+        "thumbnail": "https://i.ytimg.com/vi/9Qrx7hRpigU/hqdefault.jpg",
+        "youtubeVideoId": "9Qrx7hRpigU",
+        "publishedAt": "2022-10-30T09:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "186382",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Bulgaria",
+      "center": [
+        25.336199,
+        42.725723
+      ]
+    },
+    "videos": [
+      {
+        "id": "iuYwAZ6QTcw",
+        "title": "Bulgarien - Balkan und Schwarzes Meer",
+        "description": "Kurzer Überblick über Geografie, Klima, Städte und Wirtschaft in Karten: Bulgarien liegt im Südosten Europas auf der ...",
+        "videoUrl": "https://www.youtube.com/watch?v=iuYwAZ6QTcw",
+        "thumbnail": "https://i.ytimg.com/vi/iuYwAZ6QTcw/hqdefault.jpg",
+        "youtubeVideoId": "iuYwAZ6QTcw",
+        "publishedAt": "2024-06-02T08:30:19Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "165475",
+      "osmType": "relation",
+      "level": "region",
+      "name": "California",
+      "center": [
+        -120.025139,
+        37.27026
+      ]
+    },
+    "videos": [
+      {
+        "id": "6qy_rj9CDmc",
+        "title": "Kalifornien - Gemüsegarten der USA",
+        "description": "Überblick in Karten zum US-Bundesstaat Kalifornien: Geografie, Klima, Bevölkerung, Wirtschaft und Infrastruktur.",
+        "videoUrl": "https://www.youtube.com/watch?v=6qy_rj9CDmc",
+        "thumbnail": "https://i.ytimg.com/vi/6qy_rj9CDmc/hqdefault.jpg",
+        "youtubeVideoId": "6qy_rj9CDmc",
+        "publishedAt": "2023-06-11T08:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "49898",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Cambodia",
+      "center": [
+        104.774788,
+        12.082684
+      ]
+    },
+    "videos": [
+      {
+        "id": "Cl8cAwiczeY",
+        "title": "Kambodscha - Land der Khmer",
+        "description": "Kambodscha liegt in Südostasien und erstreckt sich über eine Fläche von etwa 181.000 Quadratkilometern, was ungefähr der ...",
+        "videoUrl": "https://www.youtube.com/watch?v=Cl8cAwiczeY",
+        "thumbnail": "https://i.ytimg.com/vi/Cl8cAwiczeY/hqdefault.jpg",
+        "youtubeVideoId": "Cl8cAwiczeY",
+        "publishedAt": "2024-09-29T08:30:06Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "192830",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Cameroon",
+      "center": [
+        13.629264,
+        7.368899
+      ]
+    },
+    "videos": [
+      {
+        "id": "vGmeQrzgV4k",
+        "title": "Kamerun - Geografie, Bevölkerung &amp; Wirtschaft",
+        "description": "Kamerun liegt in Zentralafrika am Atlantik. Mit einer Fläche von 475 Tausend Quadratkilometern ist es etwas kleiner als Spanien ...",
+        "videoUrl": "https://www.youtube.com/watch?v=vGmeQrzgV4k",
+        "thumbnail": "https://i.ytimg.com/vi/vGmeQrzgV4k/hqdefault.jpg",
+        "youtubeVideoId": "vGmeQrzgV4k",
+        "publishedAt": "2024-03-03T09:30:13Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "1428125",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Canada",
+      "center": [
+        -102.302223,
+        62.506336
+      ]
+    },
+    "videos": [
+      {
+        "id": "iIakJAjEtgA",
+        "title": "Überblick in Karten: Kanada",
+        "description": "Großer Überblick in Karten zu Kanada. Wenn dir die Videos gefallen und du meine Arbeit auf dem Kanal unterstützen möchtest, ...",
+        "videoUrl": "https://www.youtube.com/watch?v=iIakJAjEtgA",
+        "thumbnail": "https://i.ytimg.com/vi/iIakJAjEtgA/hqdefault.jpg",
+        "youtubeVideoId": "iIakJAjEtgA",
+        "publishedAt": "2025-06-29T08:30:32Z"
+      },
+      {
+        "id": "xgRaDC__12k",
+        "title": "Québec - Nordamerika auf Französisch",
+        "description": "Québec ist eine Provinz in Ostkanada. Sie hat eine Fläche von 1,5 Millionen Quadratkilometern - ist damit rund viermal so groß ...",
+        "videoUrl": "https://www.youtube.com/watch?v=xgRaDC__12k",
+        "thumbnail": "https://i.ytimg.com/vi/xgRaDC__12k/hqdefault.jpg",
+        "youtubeVideoId": "xgRaDC__12k",
+        "publishedAt": "2023-12-24T09:30:16Z"
+      },
+      {
+        "id": "HYY8pCCd3Qg",
+        "title": "Kanada - Geografie, Klima und Wirtschaft",
+        "description": "Kanada ist das zweitgrößte Land der Erde und gilt als sehr facettenreich. Das heutige Video gibt einen kleinen Überblick über das ...",
+        "videoUrl": "https://www.youtube.com/watch?v=HYY8pCCd3Qg",
+        "thumbnail": "https://i.ytimg.com/vi/HYY8pCCd3Qg/hqdefault.jpg",
+        "youtubeVideoId": "HYY8pCCd3Qg",
+        "publishedAt": "2022-04-24T08:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "965804875",
+      "osmType": "node",
+      "level": "city",
+      "name": "Çatalca",
+      "center": [
+        28.461969,
+        41.143562
+      ]
+    },
+    "videos": [
+      {
+        "id": "vNAkXqubD_I",
+        "title": "Istanbul - Wirtschaftsmetropole am Bosporus",
+        "description": "Istanbul ist vor der türkischen Hauptstadt Ankara die wichtigste Wirtschaftsmetropole des Landes. Die Stadt und gleichzeitig ...",
+        "videoUrl": "https://www.youtube.com/watch?v=vNAkXqubD_I",
+        "thumbnail": "https://i.ytimg.com/vi/vNAkXqubD_I/hqdefault.jpg",
+        "youtubeVideoId": "vNAkXqubD_I",
+        "publishedAt": "2024-09-22T08:30:16Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "110126",
+      "osmType": "relation",
+      "level": "city",
+      "name": "Charlottenburg",
+      "center": [
+        13.309598,
+        52.515724
+      ]
+    },
+    "videos": [
+      {
+        "id": "qQ6pHwQo0oA",
+        "title": "Berlin - Alte und neue Hauptstadt",
+        "description": "Kleiner Überblick über Berlin: Geografie, Bevölkerung, Wirtschaft und Verkehrsinfrastruktur.",
+        "videoUrl": "https://www.youtube.com/watch?v=qQ6pHwQo0oA",
+        "thumbnail": "https://i.ytimg.com/vi/qQ6pHwQo0oA/hqdefault.jpg",
+        "youtubeVideoId": "qQ6pHwQo0oA",
+        "publishedAt": "2022-12-18T09:45:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "167454",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Chile",
+      "center": [
+        -72.458351,
+        -36.83873
+      ]
+    },
+    "videos": [
+      {
+        "id": "pr76hCu2pqY",
+        "title": "Chile - Zwischen Anden und Pazifik",
+        "description": "Chile gehörte zu den am meisten entwickelten Ländern Lateinamerikas, fällt aber auf einer Karte vor allem durch eins auf: seine ...",
+        "videoUrl": "https://www.youtube.com/watch?v=pr76hCu2pqY",
+        "thumbnail": "https://i.ytimg.com/vi/pr76hCu2pqY/hqdefault.jpg",
+        "youtubeVideoId": "pr76hCu2pqY",
+        "publishedAt": "2022-04-03T08:45:03Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "270056",
+      "osmType": "relation",
+      "level": "country",
+      "name": "China",
+      "center": [
+        98.862335,
+        35.759132
+      ]
+    },
+    "videos": [
+      {
+        "id": "OykXpv_c5NA",
+        "title": "China - Überblick in Karten",
+        "description": "Die Volksrepublik China liegt in Ostasien und ist mit rund 1,4 Milliarden Einwohnern hinter Indien das zweitbevölkerungsreichste ...",
+        "videoUrl": "https://www.youtube.com/watch?v=OykXpv_c5NA",
+        "thumbnail": "https://i.ytimg.com/vi/OykXpv_c5NA/hqdefault.jpg",
+        "youtubeVideoId": "OykXpv_c5NA",
+        "publishedAt": "2024-12-01T09:30:12Z"
+      },
+      {
+        "id": "4Oivz9Xy2-U",
+        "title": "Tee - Kulturpflanze &amp; Wirtschaftsfaktor",
+        "description": "Die Teepflanze - deren wissenschaftlicher Name Camellia sinensis lautet - dient der Herstellung des bekannten Heißgetränks.",
+        "videoUrl": "https://www.youtube.com/watch?v=4Oivz9Xy2-U",
+        "thumbnail": "https://i.ytimg.com/vi/4Oivz9Xy2-U/hqdefault.jpg",
+        "youtubeVideoId": "4Oivz9Xy2-U",
+        "publishedAt": "2024-09-01T08:30:02Z"
+      },
+      {
+        "id": "h3UveGQnPEg",
+        "title": "China - Wirtschaft",
+        "description": "Überblick in Karten zur Wirtschaft der Volksrepublik China. Unterstütze den Kanal: https://ko-fi.com/dieweltinkarten.",
+        "videoUrl": "https://www.youtube.com/watch?v=h3UveGQnPEg",
+        "thumbnail": "https://i.ytimg.com/vi/h3UveGQnPEg/hqdefault.jpg",
+        "youtubeVideoId": "h3UveGQnPEg",
+        "publishedAt": "2023-08-06T08:45:01Z"
+      },
+      {
+        "id": "K-EOwQBV43E",
+        "title": "China - Bevölkerung, Sprachen, Ethnien &amp; Religionen",
+        "description": "Überblick in Karten zur Bevölkerung Chinas: Verteilung, Städte, Ethnien, Sprachen, Religionen.",
+        "videoUrl": "https://www.youtube.com/watch?v=K-EOwQBV43E",
+        "thumbnail": "https://i.ytimg.com/vi/K-EOwQBV43E/hqdefault.jpg",
+        "youtubeVideoId": "K-EOwQBV43E",
+        "publishedAt": "2023-04-09T08:45:01Z"
+      },
+      {
+        "id": "RFbI9uLw3o4",
+        "title": "China - Geografie und Klima",
+        "description": "Heute geht es um ein Land, über das wir in den Medien sehr viel hören. Aber welche Gebirge und großen Flüsse gibt es im Reich ...",
+        "videoUrl": "https://www.youtube.com/watch?v=RFbI9uLw3o4",
+        "thumbnail": "https://i.ytimg.com/vi/RFbI9uLw3o4/hqdefault.jpg",
+        "youtubeVideoId": "RFbI9uLw3o4",
+        "publishedAt": "2022-02-27T09:45:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "120027",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Colombia",
+      "center": [
+        -72.770988,
+        4.215506
+      ]
+    },
+    "videos": [
+      {
+        "id": "ltp6F4RJ4DI",
+        "title": "Kolumbien  - Zwischen Karibik und Anden",
+        "description": "Kolumbien liegt im Nordwesten Südamerikas und ist sowohl Anrainer des Karibischen Meeres als auch des Pazifischen Ozeans.",
+        "videoUrl": "https://www.youtube.com/watch?v=ltp6F4RJ4DI",
+        "thumbnail": "https://i.ytimg.com/vi/ltp6F4RJ4DI/hqdefault.jpg",
+        "youtubeVideoId": "ltp6F4RJ4DI",
+        "publishedAt": "2024-08-18T08:30:13Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "192779",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Côte d'Ivoire",
+      "center": [
+        -5.675871,
+        7.45104
+      ]
+    },
+    "videos": [
+      {
+        "id": "dLcuKZxuE18",
+        "title": "Elfenbeinküste - Republik Côte d&#39;Ivoire",
+        "description": "Das heutige Land liegt in Westafrika und ist besonders für Kakaobohnen bekannt. Übersicht über Geografie, Klima, Bevölkerung, ...",
+        "videoUrl": "https://www.youtube.com/watch?v=dLcuKZxuE18",
+        "thumbnail": "https://i.ytimg.com/vi/dLcuKZxuE18/hqdefault.jpg",
+        "youtubeVideoId": "dLcuKZxuE18",
+        "publishedAt": "2023-01-08T09:45:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "214885",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Croatia",
+      "center": [
+        15.133811,
+        44.366562
+      ]
+    },
+    "videos": [
+      {
+        "id": "njtA_N35V7g",
+        "title": "Kroatien - An der Sonne der Adria",
+        "description": "Kroatien liegt am Übergang zwischen Mittel- und Südosteuropa auf der Balkanhalbinsel. Das Land hat eine Fläche von rund 56 ...",
+        "videoUrl": "https://www.youtube.com/watch?v=njtA_N35V7g",
+        "thumbnail": "https://i.ytimg.com/vi/njtA_N35V7g/hqdefault.jpg",
+        "youtubeVideoId": "njtA_N35V7g",
+        "publishedAt": "2024-01-28T09:30:10Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "307833",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Cuba",
+      "center": [
+        -80.114204,
+        21.555111
+      ]
+    },
+    "videos": [
+      {
+        "id": "fDI-IDO5KC4",
+        "title": "Kuba - Inselstaat in der Krise",
+        "description": "Kuba ist ein Inselstaat in der Karibik mit einer Fläche von knapp 110.000 Quadratkilometern - rund ein Drittel Deutschlands - von ...",
+        "videoUrl": "https://www.youtube.com/watch?v=fDI-IDO5KC4",
+        "thumbnail": "https://i.ytimg.com/vi/fDI-IDO5KC4/hqdefault.jpg",
+        "youtubeVideoId": "fDI-IDO5KC4",
+        "publishedAt": "2025-01-19T09:30:15Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "307787",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Cyprus",
+      "center": [
+        33.139641,
+        35.169563
+      ]
+    },
+    "videos": [
+      {
+        "id": "T_YoO9Uko1g",
+        "title": "Zypern - (Kl)eine Insel, drei Staaten",
+        "description": "Zypern ist im östlichen Mittelmeer gelegen, ist mit einer Fläche von rund 9.251 Quadratkilometern nach Sizilien und Sardinien die ...",
+        "videoUrl": "https://www.youtube.com/watch?v=T_YoO9Uko1g",
+        "thumbnail": "https://i.ytimg.com/vi/T_YoO9Uko1g/hqdefault.jpg",
+        "youtubeVideoId": "T_YoO9Uko1g",
+        "publishedAt": "2025-01-26T09:30:11Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "51684",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Czechia",
+      "center": [
+        15.528118,
+        49.803783
+      ]
+    },
+    "videos": [
+      {
+        "id": "q0Yu7yCfd4E",
+        "title": "Tschechien - Geografie, Bevölkerung, Wirtschaft",
+        "description": "Heute es um ein östliches Nachbarland Deutschlands - die Tschechische Republik.",
+        "videoUrl": "https://www.youtube.com/watch?v=q0Yu7yCfd4E",
+        "thumbnail": "https://i.ytimg.com/vi/q0Yu7yCfd4E/hqdefault.jpg",
+        "youtubeVideoId": "q0Yu7yCfd4E",
+        "publishedAt": "2022-08-28T08:45:02Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "192795",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Democratic Republic of the Congo",
+      "center": [
+        22.457479,
+        -4.03249
+      ]
+    },
+    "videos": [
+      {
+        "id": "FoZhtu__YH0",
+        "title": "Demokratische Republik Kongo - Im Herzen Afrikas",
+        "description": "Die Demokratische Republik Kongo ist in Zentralafrika gelegen und mit einer Fläche von rund 2,3 Millionen Quadratkilometern ...",
+        "videoUrl": "https://www.youtube.com/watch?v=FoZhtu__YH0",
+        "thumbnail": "https://i.ytimg.com/vi/FoZhtu__YH0/hqdefault.jpg",
+        "youtubeVideoId": "FoZhtu__YH0",
+        "publishedAt": "2024-01-07T09:30:04Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "50046",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Denmark",
+      "center": [
+        9.458062,
+        56.201065
+      ]
+    },
+    "videos": [
+      {
+        "id": "zW6TruNfZOQ",
+        "title": "Dänemark - Geografie, Bevölkerung, Wirtschaft &amp; Infrastruktur",
+        "description": "Dänemark ist ein eigenständiges Land innerhalb des Königreichs Dänemark, zu dem auch die Färöer Inseln und Grönland ...",
+        "videoUrl": "https://www.youtube.com/watch?v=zW6TruNfZOQ",
+        "thumbnail": "https://i.ytimg.com/vi/zW6TruNfZOQ/hqdefault.jpg",
+        "youtubeVideoId": "zW6TruNfZOQ",
+        "publishedAt": "2024-03-17T09:30:15Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "354480754",
+      "osmType": "way",
+      "level": "country",
+      "name": "Dighalia",
+      "center": [
+        89.526337,
+        22.892391
+      ]
+    },
+    "videos": [
+      {
+        "id": "NodWHpqVv0g",
+        "title": "Bangladesch - Mehr als Textilien",
+        "description": "Bangladesch liegt in Südasien am Golf von Bengalen und grenzt im Westen und Norden an Indien sowie im Osten an Myanmar.",
+        "videoUrl": "https://www.youtube.com/watch?v=NodWHpqVv0g",
+        "thumbnail": "https://i.ytimg.com/vi/NodWHpqVv0g/hqdefault.jpg",
+        "youtubeVideoId": "NodWHpqVv0g",
+        "publishedAt": "2024-01-14T09:30:08Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "1473947",
+      "osmType": "relation",
+      "level": "city",
+      "name": "Egypt",
+      "center": [
+        29.615561,
+        26.918236
+      ]
+    },
+    "videos": [
+      {
+        "id": "K2Idy0ZwD_8",
+        "title": "Kairo - Megametropole der Arabischen Welt",
+        "description": "Kairo bildet mit über 19 Millionen Menschen den größten Ballungsraum der arabischen Welt und des afrikanischen Kontinents.",
+        "videoUrl": "https://www.youtube.com/watch?v=K2Idy0ZwD_8",
+        "thumbnail": "https://i.ytimg.com/vi/K2Idy0ZwD_8/hqdefault.jpg",
+        "youtubeVideoId": "K2Idy0ZwD_8",
+        "publishedAt": "2024-06-23T08:30:05Z"
+      },
+      {
+        "id": "nMroN9KrclA",
+        "title": "Ägypten - Land am Nil",
+        "description": "Bei Ägypten denken viele vermutlich an Pyramiden oder Sommerurlaub. Hier ein kleiner Überblick über das Land am Nil, das ...",
+        "videoUrl": "https://www.youtube.com/watch?v=nMroN9KrclA",
+        "thumbnail": "https://i.ytimg.com/vi/nMroN9KrclA/hqdefault.jpg",
+        "youtubeVideoId": "nMroN9KrclA",
+        "publishedAt": "2022-06-05T08:45:03Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "445065622",
+      "osmType": "node",
+      "level": "country",
+      "name": "Eldfell",
+      "center": [
+        -20.247282,
+        63.432323
+      ]
+    },
+    "videos": [
+      {
+        "id": "th3Ymvk1zoY",
+        "title": "Insel aus Eis und Feuer: Island in Karten",
+        "description": "Alles Wichtige über Island – visuell erklärt in thematischen Karten: von der Geografie über Geschichte bis hin zur Bevölkerung ...",
+        "videoUrl": "https://www.youtube.com/watch?v=th3Ymvk1zoY",
+        "thumbnail": "https://i.ytimg.com/vi/th3Ymvk1zoY/hqdefault.jpg",
+        "youtubeVideoId": "th3Ymvk1zoY",
+        "publishedAt": "2025-07-13T08:30:35Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "2528144",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Entity Federation of Bosnia and Herzegovina",
+      "center": [
+        17.54855,
+        43.91605
+      ]
+    },
+    "videos": [
+      {
+        "id": "bOJPzFYILI4",
+        "title": "Bosnien und Herzegowina - Gespaltenes Land?",
+        "description": "In der letzten Zeit häufen sich Nachrichten über Bosnien und Herzegowina. Der Bundesstaat mit dem komplizierten politischen ...",
+        "videoUrl": "https://www.youtube.com/watch?v=bOJPzFYILI4",
+        "thumbnail": "https://i.ytimg.com/vi/bOJPzFYILI4/hqdefault.jpg",
+        "youtubeVideoId": "bOJPzFYILI4",
+        "publishedAt": "2022-05-29T08:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "192791",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Equatorial Guinea",
+      "center": [
+        10.366897,
+        1.600463
+      ]
+    },
+    "videos": [
+      {
+        "id": "gmZz30BgaD0",
+        "title": "Äquatorialguinea - Ölstaat mit neuer Hauptstadt",
+        "description": "Äquatorialguinea liegt in Zentralafrika und umfasst sowohl einen Festlandteil, Mbini genannt, als auch mehrere Inseln im Golf von ...",
+        "videoUrl": "https://www.youtube.com/watch?v=gmZz30BgaD0",
+        "thumbnail": "https://i.ytimg.com/vi/gmZz30BgaD0/hqdefault.jpg",
+        "youtubeVideoId": "gmZz30BgaD0",
+        "publishedAt": "2024-12-15T09:30:13Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "54224",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Finland",
+      "center": [
+        26.989902,
+        64.769623
+      ]
+    },
+    "videos": [
+      {
+        "id": "K_xr0McbAn8",
+        "title": "Finnland - Land der tausend Seen",
+        "description": "Heute kommt, wie versprochen, ein Überblick über das nordeuropäische Land.",
+        "videoUrl": "https://www.youtube.com/watch?v=K_xr0McbAn8",
+        "thumbnail": "https://i.ytimg.com/vi/K_xr0McbAn8/hqdefault.jpg",
+        "youtubeVideoId": "K_xr0McbAn8",
+        "publishedAt": "2022-07-10T08:45:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "162050",
+      "osmType": "relation",
+      "level": "region",
+      "name": "Florida",
+      "center": [
+        -81.620987,
+        27.698446
+      ]
+    },
+    "videos": [
+      {
+        "id": "ipOGyPiqeTM",
+        "title": "Florida - Der Sonnenscheinstaat",
+        "description": "Florida ist ein zwischen Atlantik und Golf von Mexiko gelegener Bundesstaat der USA. Mit 170 Tausend Quadratkilometern ist ...",
+        "videoUrl": "https://www.youtube.com/watch?v=ipOGyPiqeTM",
+        "thumbnail": "https://i.ytimg.com/vi/ipOGyPiqeTM/hqdefault.jpg",
+        "youtubeVideoId": "ipOGyPiqeTM",
+        "publishedAt": "2023-11-12T09:30:17Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "2202162",
+      "osmType": "relation",
+      "level": "country",
+      "name": "France",
+      "center": [
+        1.87531,
+        46.799534
+      ]
+    },
+    "videos": [
+      {
+        "id": "SVGnArSLdr0",
+        "title": "Weltsprache Französisch",
+        "description": "Französisch ist hinter Englisch und vor Latein und Spanisch die zweitmeist gelernte Fremdsprache an deutschen Schulen, wenn ...",
+        "videoUrl": "https://www.youtube.com/watch?v=SVGnArSLdr0",
+        "thumbnail": "https://i.ytimg.com/vi/SVGnArSLdr0/hqdefault.jpg",
+        "youtubeVideoId": "SVGnArSLdr0",
+        "publishedAt": "2025-04-06T08:30:14Z"
+      },
+      {
+        "id": "1EHg4DM43xY",
+        "title": "Frankreich - Überblick in Karten",
+        "description": "Frankreich ist ein Staat in Westeuropa und mit einer Fläche von 632 Tausend Quadratkilometern - wovon jedoch rund 18 Prozent ...",
+        "videoUrl": "https://www.youtube.com/watch?v=1EHg4DM43xY",
+        "thumbnail": "https://i.ytimg.com/vi/1EHg4DM43xY/hqdefault.jpg",
+        "youtubeVideoId": "1EHg4DM43xY",
+        "publishedAt": "2024-07-14T08:30:00Z"
+      },
+      {
+        "id": "1kxrKT2e12s",
+        "title": "Frankreichs Überseegebiete - DOM-ROM, DROM, COM",
+        "description": "Frankreich besteht neben dem europäischen Teil des Landes - auch als France métropolitaine bezeichnet - aus zahlreichen ...",
+        "videoUrl": "https://www.youtube.com/watch?v=1kxrKT2e12s",
+        "thumbnail": "https://i.ytimg.com/vi/1kxrKT2e12s/hqdefault.jpg",
+        "youtubeVideoId": "1kxrKT2e12s",
+        "publishedAt": "2023-11-19T09:30:00Z"
+      },
+      {
+        "id": "10upy69V0bI",
+        "title": "Frankreich - Wirtschaft in Karten",
+        "description": "Thema heute ist Frankreich: Wirtschaft und Infrastruktur. Unterstütze den Kanal: https://ko-fi.com/dieweltinkarten.",
+        "videoUrl": "https://www.youtube.com/watch?v=10upy69V0bI",
+        "thumbnail": "https://i.ytimg.com/vi/10upy69V0bI/hqdefault.jpg",
+        "youtubeVideoId": "10upy69V0bI",
+        "publishedAt": "2023-08-27T08:45:00Z"
+      },
+      {
+        "id": "C8r1ASf-SZA",
+        "title": "Frankreich - Bevölkerung",
+        "description": "Frankreichs Bevölkerung in Karten: Städte, Ballungsräume, Regionen, Sprachen und Religionen.",
+        "videoUrl": "https://www.youtube.com/watch?v=C8r1ASf-SZA",
+        "thumbnail": "https://i.ytimg.com/vi/C8r1ASf-SZA/hqdefault.jpg",
+        "youtubeVideoId": "C8r1ASf-SZA",
+        "publishedAt": "2023-06-04T08:45:00Z"
+      },
+      {
+        "id": "75A-1HX8x5Y",
+        "title": "Frankreich - Geografie und Klima",
+        "description": "Der heutige Überblick in Karten widmet sich dem europäischen Teil Frankreichs (\"France métropolitaine\").",
+        "videoUrl": "https://www.youtube.com/watch?v=75A-1HX8x5Y",
+        "thumbnail": "https://i.ytimg.com/vi/75A-1HX8x5Y/hqdefault.jpg",
+        "youtubeVideoId": "75A-1HX8x5Y",
+        "publishedAt": "2023-03-12T09:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "2135956",
+      "osmType": "relation",
+      "level": "city",
+      "name": "Gemeinde Wiener Neustadt",
+      "center": [
+        16.236973,
+        47.808701
+      ]
+    },
+    "videos": [
+      {
+        "id": "za2uBk6b3FY",
+        "title": "Wien - Hauptstadt der Lebensqualität",
+        "description": "Wien ist die Hauptstadt Österreichs und zugleich eins der neun Bundesländer. Die Stadt liegt im Osten Österreichs an der Donau ...",
+        "videoUrl": "https://www.youtube.com/watch?v=za2uBk6b3FY",
+        "thumbnail": "https://i.ytimg.com/vi/za2uBk6b3FY/hqdefault.jpg",
+        "youtubeVideoId": "za2uBk6b3FY",
+        "publishedAt": "2025-01-12T09:30:23Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "28699",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Georgia",
+      "center": [
+        43.530739,
+        42.321152
+      ]
+    },
+    "videos": [
+      {
+        "id": "GCSz0Pw4PKE",
+        "title": "Georgien - Land im Kaukasus",
+        "description": "Georgien ist im südlichen Kaukasus, zwischen Russland um Norden und der Türkei um Süden gelegen. Außerdem grenzt es im ...",
+        "videoUrl": "https://www.youtube.com/watch?v=GCSz0Pw4PKE",
+        "thumbnail": "https://i.ytimg.com/vi/GCSz0Pw4PKE/hqdefault.jpg",
+        "youtubeVideoId": "GCSz0Pw4PKE",
+        "publishedAt": "2024-07-07T08:30:03Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "51477",
+      "osmType": "relation",
+      "level": "region",
+      "name": "Germany",
+      "center": [
+        10.591707,
+        51.185001
+      ]
+    },
+    "videos": [
+      {
+        "id": "bkq6ASbFRPk",
+        "title": "Hessen - Zwischen Rhein und Weser",
+        "description": "Hessen ist eins der 16 deutschen Bundesländer und hat eine Fläche von rund 21.000 Quadratkilometern, womit es flächenmäßig ...",
+        "videoUrl": "https://www.youtube.com/watch?v=bkq6ASbFRPk",
+        "thumbnail": "https://i.ytimg.com/vi/bkq6ASbFRPk/hqdefault.jpg",
+        "youtubeVideoId": "bkq6ASbFRPk",
+        "publishedAt": "2025-02-16T09:30:13Z"
+      },
+      {
+        "id": "dGGS6oTzZBA",
+        "title": "Deutschland - Tourismus in Karten",
+        "description": "Deutschland war mit über 34 Millionen internationalen Touristen im Jahr 2023 das acht meistbesuchte Land der Erde, hinter ...",
+        "videoUrl": "https://www.youtube.com/watch?v=dGGS6oTzZBA",
+        "thumbnail": "https://i.ytimg.com/vi/dGGS6oTzZBA/hqdefault.jpg",
+        "youtubeVideoId": "dGGS6oTzZBA",
+        "publishedAt": "2024-10-06T08:30:13Z"
+      },
+      {
+        "id": "D9YLPTwODXM",
+        "title": "Niedersachsen - Zwischen Harz und Nordsee",
+        "description": "Niedersachsen ist ein Bundesland im Nordwesten Deutschlands. Mit einer Fläche von rund 47.000 Quadratkilometern und etwa 8 ...",
+        "videoUrl": "https://www.youtube.com/watch?v=D9YLPTwODXM",
+        "thumbnail": "https://i.ytimg.com/vi/D9YLPTwODXM/hqdefault.jpg",
+        "youtubeVideoId": "D9YLPTwODXM",
+        "publishedAt": "2024-08-25T08:30:05Z"
+      },
+      {
+        "id": "PYZB8vyQLLo",
+        "title": "Deutschland - Überblick in Karten",
+        "description": "Überblick zu Geografie, Klima, Bevölkerung, Sprachen, Wirtschaft & Infrastruktur Deutschlands. Das Video basiert auf den drei ...",
+        "videoUrl": "https://www.youtube.com/watch?v=PYZB8vyQLLo",
+        "thumbnail": "https://i.ytimg.com/vi/PYZB8vyQLLo/hqdefault.jpg",
+        "youtubeVideoId": "PYZB8vyQLLo",
+        "publishedAt": "2023-10-03T08:30:10Z"
+      },
+      {
+        "id": "tqTy2bI-k5o",
+        "title": "Deutschland - Wirtschaft",
+        "description": "Im dritten Teil der Serie zu Deutschland geht es um die Wirtschaft des Landes.",
+        "videoUrl": "https://www.youtube.com/watch?v=tqTy2bI-k5o",
+        "thumbnail": "https://i.ytimg.com/vi/tqTy2bI-k5o/hqdefault.jpg",
+        "youtubeVideoId": "tqTy2bI-k5o",
+        "publishedAt": "2022-10-23T08:45:01Z"
+      },
+      {
+        "id": "GQ29n2oQPmM",
+        "title": "Deutschland - Bundesländer und Bevölkerung",
+        "description": "Am Vortag des Tags der Deutschen Einheit geht es wieder um Deutschland. Der zweite Teil der Serie beschäftigt sich mit den ...",
+        "videoUrl": "https://www.youtube.com/watch?v=GQ29n2oQPmM",
+        "thumbnail": "https://i.ytimg.com/vi/GQ29n2oQPmM/hqdefault.jpg",
+        "youtubeVideoId": "GQ29n2oQPmM",
+        "publishedAt": "2022-10-02T08:45:02Z"
+      },
+      {
+        "id": "TPEIVBJ_6sA",
+        "title": "Deutschland - Geografie und Klima",
+        "description": "Heute erscheint die erste Folge einer mehrteiligen Serie zu Deutschland. Die Folgevideos kommen demnächst.",
+        "videoUrl": "https://www.youtube.com/watch?v=TPEIVBJ_6sA",
+        "thumbnail": "https://i.ytimg.com/vi/TPEIVBJ_6sA/hqdefault.jpg",
+        "youtubeVideoId": "TPEIVBJ_6sA",
+        "publishedAt": "2022-09-11T08:45:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "2184073",
+      "osmType": "relation",
+      "level": "region",
+      "name": "Greenland",
+      "center": [
+        -38.856827,
+        71.831139
+      ]
+    },
+    "videos": [
+      {
+        "id": "AXmnRSomgRU",
+        "title": "Grönland - Die größte Insel der Erde",
+        "description": "Grönland ist ein zwischen Nordatlantik und Nordpolarmeer gelegener autonomer Teil des Königreichs Dänemark. Mit einer ...",
+        "videoUrl": "https://www.youtube.com/watch?v=AXmnRSomgRU",
+        "thumbnail": "https://i.ytimg.com/vi/AXmnRSomgRU/hqdefault.jpg",
+        "youtubeVideoId": "AXmnRSomgRU",
+        "publishedAt": "2025-05-04T08:30:06Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "911844",
+      "osmType": "relation",
+      "level": "region",
+      "name": "Guangdong",
+      "center": [
+        114.028381,
+        22.820551
+      ]
+    },
+    "videos": [
+      {
+        "id": "AhQDoxns0F4",
+        "title": "Wirtschaftsmotor Chinas: Guangdong und das Perlflussdelta",
+        "description": "Guangdong ist eine Provinz im Süden der Volksrepublik China, am Südchinesischen Meer. Mit rund 179.000 Quadratkilometern ...",
+        "videoUrl": "https://www.youtube.com/watch?v=AhQDoxns0F4",
+        "thumbnail": "https://i.ytimg.com/vi/AhQDoxns0F4/hqdefault.jpg",
+        "youtubeVideoId": "AhQDoxns0F4",
+        "publishedAt": "2025-06-15T08:30:12Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "244080458",
+      "osmType": "node",
+      "level": "city",
+      "name": "Hanzhong",
+      "center": [
+        107.030869,
+        33.082085
+      ]
+    },
+    "videos": [
+      {
+        "id": "qJZYzJKVM8s",
+        "title": "Hongkong - Tor zu China",
+        "description": "Hongkong in Karten: Heute geht es um die Stadt im Süden, die seit 1997 wieder Teil Chinas ist. Unterstütze den Kanal: ...",
+        "videoUrl": "https://www.youtube.com/watch?v=qJZYzJKVM8s",
+        "thumbnail": "https://i.ytimg.com/vi/qJZYzJKVM8s/hqdefault.jpg",
+        "youtubeVideoId": "qJZYzJKVM8s",
+        "publishedAt": "2023-07-02T08:45:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "1656096448",
+      "osmType": "node",
+      "level": "city",
+      "name": "Harburg",
+      "center": [
+        9.989014,
+        53.454174
+      ]
+    },
+    "videos": [
+      {
+        "id": "gdFLenw_daw",
+        "title": "Hamburg - Freie und Hansestadt in Karten",
+        "description": "Hamburg ist eine im Norden Deutschlands gelegene Stadt und Bundesland. Der Stadtstaat liegt zwischen Schleswig-Holstein im ...",
+        "videoUrl": "https://www.youtube.com/watch?v=gdFLenw_daw",
+        "thumbnail": "https://i.ytimg.com/vi/gdFLenw_daw/hqdefault.jpg",
+        "youtubeVideoId": "gdFLenw_daw",
+        "publishedAt": "2024-02-18T09:30:10Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "166563",
+      "osmType": "relation",
+      "level": "region",
+      "name": "Hawaii",
+      "center": [
+        -155.426895,
+        19.587267
+      ]
+    },
+    "videos": [
+      {
+        "id": "i-wXc-53YD0",
+        "title": "Hawaii - Inselparadies im Pazifik",
+        "description": "Hawaii ist ein im Pazifik gelegener Bundesstaat der USA und besteht aus einer Kette von 137 Inseln und Atollen, von denen die ...",
+        "videoUrl": "https://www.youtube.com/watch?v=i-wXc-53YD0",
+        "thumbnail": "https://i.ytimg.com/vi/i-wXc-53YD0/hqdefault.jpg",
+        "youtubeVideoId": "i-wXc-53YD0",
+        "publishedAt": "2025-03-23T09:30:17Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "3218753",
+      "osmType": "relation",
+      "level": "city",
+      "name": "Hiroshima",
+      "center": [
+        132.775116,
+        34.555984
+      ]
+    },
+    "videos": [
+      {
+        "id": "hWSoogs-rrI",
+        "title": "Atommächte - Das Zeitalter der Atombombe",
+        "description": "In Hiroshima und Nagasaki wurden erstmals Atombomben eingesetzt. Und nach dem 2. Weltkrieg kam es zum atomaren ...",
+        "videoUrl": "https://www.youtube.com/watch?v=hWSoogs-rrI",
+        "thumbnail": "https://i.ytimg.com/vi/hWSoogs-rrI/hqdefault.jpg",
+        "youtubeVideoId": "hWSoogs-rrI",
+        "publishedAt": "2022-05-01T08:45:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "4347988419",
+      "osmType": "node",
+      "level": "region",
+      "name": "Hokkaido",
+      "center": [
+        142.496246,
+        42.990349
+      ]
+    },
+    "videos": [
+      {
+        "id": "cypI5Bay6X0",
+        "title": "Japans kalter Norden: Hokkaido in Karten",
+        "description": "Alles Wichtige über Hokkaido – visuell erklärt in thematischen Karten: von der Geografie über die Bevölkerung bis hin zur ...",
+        "videoUrl": "https://www.youtube.com/watch?v=cypI5Bay6X0",
+        "thumbnail": "https://i.ytimg.com/vi/cypI5Bay6X0/hqdefault.jpg",
+        "youtubeVideoId": "cypI5Bay6X0",
+        "publishedAt": "2025-10-19T08:30:18Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "21335",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Hungary",
+      "center": [
+        19.135683,
+        47.161247
+      ]
+    },
+    "videos": [
+      {
+        "id": "dbR20W1eg-g",
+        "title": "Ungarn - Land der Magyaren",
+        "description": "Kurzer Überblick in Karten zum mitteleuropäischen Land. Unterstütze den Kanal: https://ko-fi.com/dieweltinkarten.",
+        "videoUrl": "https://www.youtube.com/watch?v=dbR20W1eg-g",
+        "thumbnail": "https://i.ytimg.com/vi/dbR20W1eg-g/hqdefault.jpg",
+        "youtubeVideoId": "dbR20W1eg-g",
+        "publishedAt": "2023-07-30T08:45:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "304716",
+      "osmType": "relation",
+      "level": "country",
+      "name": "India",
+      "center": [
+        79.022186,
+        21.761616
+      ]
+    },
+    "videos": [
+      {
+        "id": "GyrqM_116VU",
+        "title": "Indien - Überblick in Karten",
+        "description": "Indien liegt in Südasien auf dem indischen Subkontinent, hat eine Fläche von mehr als 3,2 Millionen Quadratkilometern und ist ...",
+        "videoUrl": "https://www.youtube.com/watch?v=GyrqM_116VU",
+        "thumbnail": "https://i.ytimg.com/vi/GyrqM_116VU/hqdefault.jpg",
+        "youtubeVideoId": "GyrqM_116VU",
+        "publishedAt": "2025-01-30T17:00:26Z"
+      },
+      {
+        "id": "etkFFpu1hb4",
+        "title": "Indien 3 - Wirtschaft &amp; Infrastruktur",
+        "description": "Im dritten und vorerst letzten Teil der Serie zu Indien geht es um Wirtschaft und Infrastruktur: Landwirtschaft, Industrie, ...",
+        "videoUrl": "https://www.youtube.com/watch?v=etkFFpu1hb4",
+        "thumbnail": "https://i.ytimg.com/vi/etkFFpu1hb4/hqdefault.jpg",
+        "youtubeVideoId": "etkFFpu1hb4",
+        "publishedAt": "2023-02-26T09:45:01Z"
+      },
+      {
+        "id": "GCuiISIzIvU",
+        "title": "Indien - Bevölkerung, Sprachen, Religionen",
+        "description": "Im zweiten Teil der Serie zu Indien geht es um die Bevölkerung, die Sprachen und Religionen des Landes.",
+        "videoUrl": "https://www.youtube.com/watch?v=GCuiISIzIvU",
+        "thumbnail": "https://i.ytimg.com/vi/GCuiISIzIvU/hqdefault.jpg",
+        "youtubeVideoId": "GCuiISIzIvU",
+        "publishedAt": "2022-12-11T09:45:00Z"
+      },
+      {
+        "id": "vB3FYho3lNE",
+        "title": "Indien - Geografie und Klima",
+        "description": "Im ersten Teil der Serie zu Indien geht es um Geografie und Klima dieses vielseitigen Landes: Berge, Flüsse, Klimazonen, Wald, ...",
+        "videoUrl": "https://www.youtube.com/watch?v=vB3FYho3lNE",
+        "thumbnail": "https://i.ytimg.com/vi/vB3FYho3lNE/hqdefault.jpg",
+        "youtubeVideoId": "vB3FYho3lNE",
+        "publishedAt": "2022-11-13T09:45:03Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "304751",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Indonesia",
+      "center": [
+        120.199806,
+        -2.49593
+      ]
+    },
+    "videos": [
+      {
+        "id": "kX4Pn5_hOOE",
+        "title": "Indonesien - Überblick in Karten",
+        "description": "Indonesien - Überblick in Karten: Indonesien ist der weltgrößte Inselstaat und liegt in Südostasien zwischen dem Indischen Ozean ...",
+        "videoUrl": "https://www.youtube.com/watch?v=kX4Pn5_hOOE",
+        "thumbnail": "https://i.ytimg.com/vi/kX4Pn5_hOOE/hqdefault.jpg",
+        "youtubeVideoId": "kX4Pn5_hOOE",
+        "publishedAt": "2023-12-17T09:30:18Z"
+      },
+      {
+        "id": "zK9A51PK7sI",
+        "title": "Indonesien - Unbekanntes Inselreich mit neuer Hauptstadt",
+        "description": "Was haben Java, Bali und Nasi Goreng gemeinsam? Sie sind indonesisch. Indonesien ist das viertbevölkerungsreichste Land ...",
+        "videoUrl": "https://www.youtube.com/watch?v=zK9A51PK7sI",
+        "thumbnail": "https://i.ytimg.com/vi/zK9A51PK7sI/hqdefault.jpg",
+        "youtubeVideoId": "zK9A51PK7sI",
+        "publishedAt": "2022-01-30T09:45:03Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "304938",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Iran",
+      "center": [
+        54.168835,
+        32.31414
+      ]
+    },
+    "videos": [
+      {
+        "id": "lIiVq2uMyhA",
+        "title": "Iran - Islamische Republik am Persischen Golf",
+        "description": "Heute geht es um den Iran, der im letzten Jahrzehnt oft wegen seinem Atomprogramm und den internationalen Sanktionen in den ...",
+        "videoUrl": "https://www.youtube.com/watch?v=lIiVq2uMyhA",
+        "thumbnail": "https://i.ytimg.com/vi/lIiVq2uMyhA/hqdefault.jpg",
+        "youtubeVideoId": "lIiVq2uMyhA",
+        "publishedAt": "2022-06-26T08:45:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "304934",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Iraq",
+      "center": [
+        42.514149,
+        33.221008
+      ]
+    },
+    "videos": [
+      {
+        "id": "kLIWDs9MbM4",
+        "title": "Irak - Zweistromland an Euphrat und Tigris",
+        "description": "Der Irak ist eine in Vorderasien gelegene Republik mit einer Fläche von rund 434 Tausend Quadratkilometern - womit das Land ...",
+        "videoUrl": "https://www.youtube.com/watch?v=kLIWDs9MbM4",
+        "thumbnail": "https://i.ytimg.com/vi/kLIWDs9MbM4/hqdefault.jpg",
+        "youtubeVideoId": "kLIWDs9MbM4",
+        "publishedAt": "2023-12-10T09:30:16Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "62273",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Ireland",
+      "center": [
+        -8.122748,
+        53.429501
+      ]
+    },
+    "videos": [
+      {
+        "id": "T7fkB11vlVU",
+        "title": "Irland - Grüne Insel &amp; Steueroase",
+        "description": "Die Republik Irland ist auf der gleichnamigen Insel zwischen dem Atlantik und der Irischen See gelegen, die sie von der Insel ...",
+        "videoUrl": "https://www.youtube.com/watch?v=T7fkB11vlVU",
+        "thumbnail": "https://i.ytimg.com/vi/T7fkB11vlVU/hqdefault.jpg",
+        "youtubeVideoId": "T7fkB11vlVU",
+        "publishedAt": "2025-03-09T09:30:11Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "1473946",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Israel",
+      "center": [
+        34.633583,
+        31.394573
+      ]
+    },
+    "videos": [
+      {
+        "id": "6FWfuNXT9-0",
+        "title": "Überblick in Karten: Israel &amp; Palästina",
+        "description": "Alles Wichtige über Israel und Palästina – visuell erklärt in thematischen Karten: von der Geografie über Geschichte bis hin zur ...",
+        "videoUrl": "https://www.youtube.com/watch?v=6FWfuNXT9-0",
+        "thumbnail": "https://i.ytimg.com/vi/6FWfuNXT9-0/hqdefault.jpg",
+        "youtubeVideoId": "6FWfuNXT9-0",
+        "publishedAt": "2025-07-20T08:30:06Z"
+      },
+      {
+        "id": "5-_l_WGTvbs",
+        "title": "Israel - Der jüdische Staat",
+        "description": "Im heutigen Video geht es um den einzigen mehrheitlich jüdischen Staat der Erde: Israel. Wie heißt die Hauptstadt Israels und ...",
+        "videoUrl": "https://www.youtube.com/watch?v=5-_l_WGTvbs",
+        "thumbnail": "https://i.ytimg.com/vi/5-_l_WGTvbs/hqdefault.jpg",
+        "youtubeVideoId": "5-_l_WGTvbs",
+        "publishedAt": "2022-05-22T08:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "365331",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Italy",
+      "center": [
+        14.188595,
+        41.703518
+      ]
+    },
+    "videos": [
+      {
+        "id": "intz1MFf5Hc",
+        "title": "Italiens Nord-Süd-Gefälle in Karten",
+        "description": "Rund 56 Prozent des italienischen BIPs werden im Norden erwirtschaftet. Zum Nord-Süd-Gefälle Italiens in Karten. Wenn dir die ...",
+        "videoUrl": "https://www.youtube.com/watch?v=intz1MFf5Hc",
+        "thumbnail": "https://i.ytimg.com/vi/intz1MFf5Hc/hqdefault.jpg",
+        "youtubeVideoId": "intz1MFf5Hc",
+        "publishedAt": "2025-08-03T08:30:19Z"
+      },
+      {
+        "id": "66HbNeHb6Nc",
+        "title": "Italien - Geografie, Bevölkerung, Wirtschaft",
+        "description": "Heute geht es um ein Land, das viele Deutsche aus dem Urlaub kennen: Italien - Geografie, Klima, Bevölkerung, Wirtschaft, ...",
+        "videoUrl": "https://www.youtube.com/watch?v=66HbNeHb6Nc",
+        "thumbnail": "https://i.ytimg.com/vi/66HbNeHb6Nc/hqdefault.jpg",
+        "youtubeVideoId": "66HbNeHb6Nc",
+        "publishedAt": "2022-10-09T08:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "382313",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Japan",
+      "center": [
+        142.951447,
+        43.433952
+      ]
+    },
+    "videos": [
+      {
+        "id": "p3wJygIoHhg",
+        "title": "Japan - Wirtschaft",
+        "description": "Dieses Video zu Japan beschäftigt sich mit der Wirtschaft des Landes.",
+        "videoUrl": "https://www.youtube.com/watch?v=p3wJygIoHhg",
+        "thumbnail": "https://i.ytimg.com/vi/p3wJygIoHhg/hqdefault.jpg",
+        "youtubeVideoId": "p3wJygIoHhg",
+        "publishedAt": "2022-09-18T08:45:01Z"
+      },
+      {
+        "id": "2Vp5nMLlaNA",
+        "title": "Japan - Geografie, Klima, Bevölkerung",
+        "description": "Das heutige Video gibt einen ersten Überblick über Japan, die Geografie des Landes, das Klima und die Bevölkerung.",
+        "videoUrl": "https://www.youtube.com/watch?v=2Vp5nMLlaNA",
+        "thumbnail": "https://i.ytimg.com/vi/2Vp5nMLlaNA/hqdefault.jpg",
+        "youtubeVideoId": "2Vp5nMLlaNA",
+        "publishedAt": "2022-07-17T08:45:00Z"
+      },
+      {
+        "id": "Zut_ywHzuNA",
+        "title": "Japan und der Shinkansen",
+        "description": "Wann fuhr der erste Shinkansen durch Japan? Wie hat sich das Streckennetz in den letzten Jahrzehnten entwickelt und wie sieht ...",
+        "videoUrl": "https://www.youtube.com/watch?v=Zut_ywHzuNA",
+        "thumbnail": "https://i.ytimg.com/vi/Zut_ywHzuNA/hqdefault.jpg",
+        "youtubeVideoId": "Zut_ywHzuNA",
+        "publishedAt": "2022-02-13T09:45:02Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "214665",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Kazakhstan",
+      "center": [
+        66.323166,
+        48.024406
+      ]
+    },
+    "videos": [
+      {
+        "id": "6KHhWCnMDGA",
+        "title": "Kasachstan - Land der Kasachen",
+        "description": "Kasachstan in Karten: Kasachstan ist in Zentralasien gelegen und mit rund 2,7 Millionen Quadratkilometern der neungrößte Staat ...",
+        "videoUrl": "https://www.youtube.com/watch?v=6KHhWCnMDGA",
+        "thumbnail": "https://i.ytimg.com/vi/6KHhWCnMDGA/hqdefault.jpg",
+        "youtubeVideoId": "6KHhWCnMDGA",
+        "publishedAt": "2023-11-26T09:30:03Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "1403293336",
+      "osmType": "node",
+      "level": "city",
+      "name": "Kelheim",
+      "center": [
+        11.872788,
+        48.918728
+      ]
+    },
+    "videos": [
+      {
+        "id": "z4Lb0xh_DH4",
+        "title": "Metropole am Rhein: Köln in Karten",
+        "description": "Alles Wichtige über Island – visuell erklärt in thematischen Karten: von der Geografie über Geschichte bis hin zur Bevölkerung ...",
+        "videoUrl": "https://www.youtube.com/watch?v=z4Lb0xh_DH4",
+        "thumbnail": "https://i.ytimg.com/vi/z4Lb0xh_DH4/hqdefault.jpg",
+        "youtubeVideoId": "z4Lb0xh_DH4",
+        "publishedAt": "2025-07-27T08:30:34Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "192798",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Kenya",
+      "center": [
+        37.490013,
+        -0.139272
+      ]
+    },
+    "videos": [
+      {
+        "id": "BNrsSSPyexU",
+        "title": "Kenia - Geografie, Bevölkerung &amp; Wirtschaft",
+        "description": "Kenia ist in Ostafrika am Indischen Ozean gelegen. Es hat eine Fläche von rund 580.000 Quadratkilometern und hat eine ...",
+        "videoUrl": "https://www.youtube.com/watch?v=BNrsSSPyexU",
+        "thumbnail": "https://i.ytimg.com/vi/BNrsSSPyexU/hqdefault.jpg",
+        "youtubeVideoId": "BNrsSSPyexU",
+        "publishedAt": "2024-08-04T08:30:02Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "178009",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Kyrgyzstan",
+      "center": [
+        74.977386,
+        41.219688
+      ]
+    },
+    "videos": [
+      {
+        "id": "PgAMBRZ8qIE",
+        "title": "Kirgisistan - In den Bergen Zentralasiens",
+        "description": "Kirgisistan, manchmal auch Kirgistan oder früher Kirgisien genannt, liegt in Zentralasien und erstreckt sich über eine Fläche von ...",
+        "videoUrl": "https://www.youtube.com/watch?v=PgAMBRZ8qIE",
+        "thumbnail": "https://i.ytimg.com/vi/PgAMBRZ8qIE/hqdefault.jpg",
+        "youtubeVideoId": "PgAMBRZ8qIE",
+        "publishedAt": "2024-10-27T09:30:07Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "49903",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Laos",
+      "center": [
+        104.693962,
+        18.209145
+      ]
+    },
+    "videos": [
+      {
+        "id": "re23wgBhzBk",
+        "title": "Laos - Binnenstaat in Südostasien",
+        "description": "Laos ist eins der weniger bekannten Länder in Südostasien, deshalb hier der kurze Überblick in Karten.",
+        "videoUrl": "https://www.youtube.com/watch?v=re23wgBhzBk",
+        "thumbnail": "https://i.ytimg.com/vi/re23wgBhzBk/hqdefault.jpg",
+        "youtubeVideoId": "re23wgBhzBk",
+        "publishedAt": "2023-06-25T08:45:02Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "1775821",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Latgale",
+      "center": [
+        27.354755,
+        56.522404
+      ]
+    },
+    "videos": [
+      {
+        "id": "nnPCxoiQSj0",
+        "title": "Lettland - Im Herzen des Baltikums",
+        "description": "Lettland ist im Baltikum an der Ostsee gelegen und mit einer Fläche von rund 64.000 Quadratkilometern ist es etwas kleiner als ...",
+        "videoUrl": "https://www.youtube.com/watch?v=nnPCxoiQSj0",
+        "thumbnail": "https://i.ytimg.com/vi/nnPCxoiQSj0/hqdefault.jpg",
+        "youtubeVideoId": "nnPCxoiQSj0",
+        "publishedAt": "2025-01-05T09:30:17Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "184843",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Lebanon",
+      "center": [
+        35.799744,
+        33.870693
+      ]
+    },
+    "videos": [
+      {
+        "id": "sqR3m1lHCm8",
+        "title": "Libanon - Land der Zeder",
+        "description": "Heute geht es um das kleine Land am östlichen Mittelmeer: Überblick über Geografie, Klima, Bevölkerung, Religionen und ...",
+        "videoUrl": "https://www.youtube.com/watch?v=sqR3m1lHCm8",
+        "thumbnail": "https://i.ytimg.com/vi/sqR3m1lHCm8/hqdefault.jpg",
+        "youtubeVideoId": "sqR3m1lHCm8",
+        "publishedAt": "2023-07-23T08:45:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "439670",
+      "osmType": "relation",
+      "level": "region",
+      "name": "Litoměřice",
+      "center": [
+        14.117942,
+        50.544037
+      ]
+    },
+    "videos": [
+      {
+        "id": "8wj3dYvRLm0",
+        "title": "Wo wird Spanisch gesprochen?",
+        "description": "Kurzer Überblick zur spanischen Sprache in Karten. Wenn dir die Videos gefallen und du meine Arbeit auf dem Kanal ...",
+        "videoUrl": "https://www.youtube.com/watch?v=8wj3dYvRLm0",
+        "thumbnail": "https://i.ytimg.com/vi/8wj3dYvRLm0/hqdefault.jpg",
+        "youtubeVideoId": "8wj3dYvRLm0",
+        "publishedAt": "2025-07-06T08:30:07Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "2171347",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Luxembourg",
+      "center": [
+        6.08663,
+        49.815338
+      ]
+    },
+    "videos": [
+      {
+        "id": "N_RfZZ-6ot8",
+        "title": "Luxemburg - Großherzogtum und Finanzplatz",
+        "description": "Luxemburg befindet am Übergang zwischen West- und Mitteleuropa zwischen Belgien, Deutschland und Frankreich, und hat eine ...",
+        "videoUrl": "https://www.youtube.com/watch?v=N_RfZZ-6ot8",
+        "thumbnail": "https://i.ytimg.com/vi/N_RfZZ-6ot8/hqdefault.jpg",
+        "youtubeVideoId": "N_RfZZ-6ot8",
+        "publishedAt": "2023-12-31T09:30:08Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "447325",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Madagascar",
+      "center": [
+        46.597324,
+        -18.756134
+      ]
+    },
+    "videos": [
+      {
+        "id": "sLiY72Fdz_M",
+        "title": "Madagaskar - Vanilleinsel im Indischen Ozean",
+        "description": "Heute gibt es einen kleinen Überblick zu Madagaskar: Geografie, Klima, Bevölkerung, Wirtschaft und Infrastruktur.",
+        "videoUrl": "https://www.youtube.com/watch?v=sLiY72Fdz_M",
+        "thumbnail": "https://i.ytimg.com/vi/sLiY72Fdz_M/hqdefault.jpg",
+        "youtubeVideoId": "sLiY72Fdz_M",
+        "publishedAt": "2022-12-04T09:45:03Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "2108121",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Malaysia",
+      "center": [
+        101.872169,
+        3.97387
+      ]
+    },
+    "videos": [
+      {
+        "id": "EVxJioJ5WNs",
+        "title": "Malaysia - Geografie, Klima, Bevölkerung, Wirtschaft, Infrastruktur",
+        "description": "Die Petronas Towers in Kuala Lumpur sind vielen bekannt, aber was passiert sonst in Malaysia? Hier ein kurzer Überblick zum ...",
+        "videoUrl": "https://www.youtube.com/watch?v=EVxJioJ5WNs",
+        "thumbnail": "https://i.ytimg.com/vi/EVxJioJ5WNs/hqdefault.jpg",
+        "youtubeVideoId": "EVxJioJ5WNs",
+        "publishedAt": "2023-02-05T09:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "76469",
+      "osmType": "relation",
+      "level": "city",
+      "name": "Marseille",
+      "center": [
+        5.448971,
+        43.294086
+      ]
+    },
+    "videos": [
+      {
+        "id": "oHn4t1TaEg0",
+        "title": "Marseille - Hoffnung für die Hafenstadt?",
+        "description": "Im September 2021 kündigte der französische Präsident Emmanuel Macron den Infrastrukturplan \"Marseille en Grand\". Was hat ...",
+        "videoUrl": "https://www.youtube.com/watch?v=oHn4t1TaEg0",
+        "thumbnail": "https://i.ytimg.com/vi/oHn4t1TaEg0/hqdefault.jpg",
+        "youtubeVideoId": "oHn4t1TaEg0",
+        "publishedAt": "2022-04-10T08:45:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "28322",
+      "osmType": "relation",
+      "level": "region",
+      "name": "Mecklenburg-Vorpommern",
+      "center": [
+        12.631358,
+        54.045712
+      ]
+    },
+    "videos": [
+      {
+        "id": "j-AW6MVvTFU",
+        "title": "Mecklenburg Vorpommern - Land der Seen und Küsten",
+        "description": "Mecklenburg Vorpommern ist ein im Nordosten Deutschlands an der Ostsee gelegenes Bundesland. Es hat eine Fläche von rund ...",
+        "videoUrl": "https://www.youtube.com/watch?v=j-AW6MVvTFU",
+        "thumbnail": "https://i.ytimg.com/vi/j-AW6MVvTFU/hqdefault.jpg",
+        "youtubeVideoId": "j-AW6MVvTFU",
+        "publishedAt": "2025-04-13T08:30:31Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "114686",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Mexico",
+      "center": [
+        -102.267517,
+        23.553574
+      ]
+    },
+    "videos": [
+      {
+        "id": "JkZBnfYallo",
+        "title": "Mexiko - Überblick in Karten",
+        "description": "Mexiko in Karten: Geografie, Klima, Flora & Fauna, Bevölkerung & Sprachen, Wirtschaft, Sicherheit und Infrastruktur. Unterstütze ...",
+        "videoUrl": "https://www.youtube.com/watch?v=JkZBnfYallo",
+        "thumbnail": "https://i.ytimg.com/vi/JkZBnfYallo/hqdefault.jpg",
+        "youtubeVideoId": "JkZBnfYallo",
+        "publishedAt": "2023-09-17T08:30:05Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "58974",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Moldova",
+      "center": [
+        28.846506,
+        46.978161
+      ]
+    },
+    "videos": [
+      {
+        "id": "24vjgGc8jpY",
+        "title": "Moldawien und Transnistrien",
+        "description": "Heute geht es um Moldawien, das eine starke historische Bindung zum Nachbarland Rumänien hat. Aber warum gehört ...",
+        "videoUrl": "https://www.youtube.com/watch?v=24vjgGc8jpY",
+        "thumbnail": "https://i.ytimg.com/vi/24vjgGc8jpY/hqdefault.jpg",
+        "youtubeVideoId": "24vjgGc8jpY",
+        "publishedAt": "2022-03-27T08:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "161033",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Mongolia",
+      "center": [
+        105.425201,
+        46.865623
+      ]
+    },
+    "videos": [
+      {
+        "id": "x9yZBFbLW54",
+        "title": "Mongolei - Land der Mongolen",
+        "description": "Die Mongolei liegt in Ostasien zwischen Russland im Norden und China im Süden. Die Hauptstadt der parlamentarischen ...",
+        "videoUrl": "https://www.youtube.com/watch?v=x9yZBFbLW54",
+        "thumbnail": "https://i.ytimg.com/vi/x9yZBFbLW54/hqdefault.jpg",
+        "youtubeVideoId": "x9yZBFbLW54",
+        "publishedAt": "2022-10-16T08:45:03Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "3630439",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Morocco",
+      "center": [
+        -10.049781,
+        28.690506
+      ]
+    },
+    "videos": [
+      {
+        "id": "myoN2D-2Uvg",
+        "title": "Marokko - Das Königreich und die Westsahara",
+        "description": "Marokko liegt in Nordwestafrika am Atlantik und beansprucht außerdem die Westsahara für sich. Mehr dazu im Video. Unterstütze ...",
+        "videoUrl": "https://www.youtube.com/watch?v=myoN2D-2Uvg",
+        "thumbnail": "https://i.ytimg.com/vi/myoN2D-2Uvg/hqdefault.jpg",
+        "youtubeVideoId": "myoN2D-2Uvg",
+        "publishedAt": "2023-10-01T08:30:19Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "658312593",
+      "osmType": "node",
+      "level": "region",
+      "name": "Moscow Oblast",
+      "center": [
+        38.035393,
+        55.504314
+      ]
+    },
+    "videos": [
+      {
+        "id": "4dgAbuFSDXc",
+        "title": "Kaliningrad - Russlands Exklave an der Ostsee",
+        "description": "Ihr habt abgestimmt (danke für die Teilnahme!) und deshalb geht es heute um die russische Exklave an der Ostsee.",
+        "videoUrl": "https://www.youtube.com/watch?v=4dgAbuFSDXc",
+        "thumbnail": "https://i.ytimg.com/vi/4dgAbuFSDXc/hqdefault.jpg",
+        "youtubeVideoId": "4dgAbuFSDXc",
+        "publishedAt": "2023-03-05T09:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "195273",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Mozambique",
+      "center": [
+        34.812042,
+        -18.62785
+      ]
+    },
+    "videos": [
+      {
+        "id": "FGpSE536HNM",
+        "title": "Mosambik - Geografie, Klima, Bevölkerung &amp; Wirtschaft",
+        "description": "Mosambik liegt in Südostafrika am Indischen Ozean. Mit einer Fläche von 801 Tausend Quadkilometern ist das Land rund ...",
+        "videoUrl": "https://www.youtube.com/watch?v=FGpSE536HNM",
+        "thumbnail": "https://i.ytimg.com/vi/FGpSE536HNM/hqdefault.jpg",
+        "youtubeVideoId": "FGpSE536HNM",
+        "publishedAt": "2024-03-31T08:30:04Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "50371",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Myanmar",
+      "center": [
+        95.462868,
+        19.042557
+      ]
+    },
+    "videos": [
+      {
+        "id": "6B1s2XUtfSA",
+        "title": "Wie Myanmar zwischen Militär und Konflikten zerrieben wird",
+        "description": "Alles Wichtige über Myanmar (oder Burma) – visuell erklärt in thematischen Karten: von der Geografie über die Bevölkerung bis ...",
+        "videoUrl": "https://www.youtube.com/watch?v=6B1s2XUtfSA",
+        "thumbnail": "https://i.ytimg.com/vi/6B1s2XUtfSA/hqdefault.jpg",
+        "youtubeVideoId": "6B1s2XUtfSA",
+        "publishedAt": "2025-11-02T09:30:03Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "195266",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Namibia",
+      "center": [
+        17.09396,
+        -22.974487
+      ]
+    },
+    "videos": [
+      {
+        "id": "xoR0IzdauWU",
+        "title": "Namibia - Geografie, Bevölkerung &amp; Wirtschaft",
+        "description": "Kurzer Überblick zu Namibia in Karten: Namibia liegt in Südwestafrika am Atlantischen Ozean. Das Land hat eine Fläche von ...",
+        "videoUrl": "https://www.youtube.com/watch?v=xoR0IzdauWU",
+        "thumbnail": "https://i.ytimg.com/vi/xoR0IzdauWU/hqdefault.jpg",
+        "youtubeVideoId": "xoR0IzdauWU",
+        "publishedAt": "2024-05-19T08:30:14Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "184633",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Nepal",
+      "center": [
+        83.09597,
+        28.395882
+      ]
+    },
+    "videos": [
+      {
+        "id": "BSjxbVIWfRs",
+        "title": "Nepal - Dach der Welt",
+        "description": "Nepal ist ein Binnenstaat in Südasien, der zwischen Indien im Süden und der Volksrepublik China im Norden liegt. Mit einer ...",
+        "videoUrl": "https://www.youtube.com/watch?v=BSjxbVIWfRs",
+        "thumbnail": "https://i.ytimg.com/vi/BSjxbVIWfRs/hqdefault.jpg",
+        "youtubeVideoId": "BSjxbVIWfRs",
+        "publishedAt": "2024-12-29T09:30:03Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "47796",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Netherlands",
+      "center": [
+        5.534607,
+        52.237988
+      ]
+    },
+    "videos": [
+      {
+        "id": "ZwldXX4meSA",
+        "title": "Niederlande - Überblick in Karten",
+        "description": "Überblick zu den Niederlanden in Karten: Geografie, Klima, Bevölkerung, Wirtschaft. Unterstütze den Kanal: ...",
+        "videoUrl": "https://www.youtube.com/watch?v=ZwldXX4meSA",
+        "thumbnail": "https://i.ytimg.com/vi/ZwldXX4meSA/hqdefault.jpg",
+        "youtubeVideoId": "ZwldXX4meSA",
+        "publishedAt": "2023-06-18T08:45:04Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "448018",
+      "osmType": "relation",
+      "level": "region",
+      "name": "Neuendorf-Sachsenbande",
+      "center": [
+        9.337543,
+        53.959408
+      ]
+    },
+    "videos": [
+      {
+        "id": "vGXluK6L_-8",
+        "title": "Sachsen - Freistaat in Karten",
+        "description": "Sachsen ist ein Bundesland im Osten Deutschlands. Der Freistaat hat eine Fläche von rund 18.000 Quadratkilometern und etwas ...",
+        "videoUrl": "https://www.youtube.com/watch?v=vGXluK6L_-8",
+        "thumbnail": "https://i.ytimg.com/vi/vGXluK6L_-8/hqdefault.jpg",
+        "youtubeVideoId": "vGXluK6L_-8",
+        "publishedAt": "2024-06-09T08:30:29Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "175905",
+      "osmType": "relation",
+      "level": "city",
+      "name": "New York City",
+      "center": [
+        -73.878418,
+        40.693073
+      ]
+    },
+    "videos": [
+      {
+        "id": "kp5icGPqwbI",
+        "title": "New York City - Weltstadt &amp; globales Zentrum",
+        "description": "New York gilt weithin als Inbegriff einer Weltstadt. Die an der Ostküste der Vereinigten Staaten gelegene Metropole ist globales ...",
+        "videoUrl": "https://www.youtube.com/watch?v=kp5icGPqwbI",
+        "thumbnail": "https://i.ytimg.com/vi/kp5icGPqwbI/hqdefault.jpg",
+        "youtubeVideoId": "kp5icGPqwbI",
+        "publishedAt": "2024-05-12T08:30:22Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "192786",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Niger",
+      "center": [
+        9.902054,
+        17.604937
+      ]
+    },
+    "videos": [
+      {
+        "id": "pT8-NS6UhZc",
+        "title": "Niger - Zwischen Sahel und Sahara",
+        "description": "Überblick in Karten zu Geografie, Klima, Bevölkerung, Sprachen und Wirtschaft des westafrikanischen Landes Niger.",
+        "videoUrl": "https://www.youtube.com/watch?v=pT8-NS6UhZc",
+        "thumbnail": "https://i.ytimg.com/vi/pT8-NS6UhZc/hqdefault.jpg",
+        "youtubeVideoId": "pT8-NS6UhZc",
+        "publishedAt": "2023-09-10T08:45:03Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "192787",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Nigeria",
+      "center": [
+        7.807711,
+        8.977178
+      ]
+    },
+    "videos": [
+      {
+        "id": "0BUKC94x2UY",
+        "title": "Nigeria - Gigant Afrikas",
+        "description": "Heute geht es nach Westafrika: Nigeria ist nicht nur das bevölkerungsreichste Land Afrikas, sondern auch Zentrum einer großen ...",
+        "videoUrl": "https://www.youtube.com/watch?v=0BUKC94x2UY",
+        "thumbnail": "https://i.ytimg.com/vi/0BUKC94x2UY/hqdefault.jpg",
+        "youtubeVideoId": "0BUKC94x2UY",
+        "publishedAt": "2022-09-25T08:45:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "192734",
+      "osmType": "relation",
+      "level": "country",
+      "name": "North Korea",
+      "center": [
+        126.977974,
+        40.318077
+      ]
+    },
+    "videos": [
+      {
+        "id": "bdjib-oXfSY",
+        "title": "Nordkorea - Das andere Korea",
+        "description": "Nordkorea in Karten - Geografie, Klima, Bevölkerung, Wirtschaft & Infrastruktur. Du möchtest den Kanal unterstützen? Klicke hier ...",
+        "videoUrl": "https://www.youtube.com/watch?v=bdjib-oXfSY",
+        "thumbnail": "https://i.ytimg.com/vi/bdjib-oXfSY/hqdefault.jpg",
+        "youtubeVideoId": "bdjib-oXfSY",
+        "publishedAt": "2023-10-15T08:30:07Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "62761",
+      "osmType": "relation",
+      "level": "region",
+      "name": "North Rhine-Westphalia",
+      "center": [
+        7.580386,
+        51.42691
+      ]
+    },
+    "videos": [
+      {
+        "id": "9N_1Hdf8SCI",
+        "title": "Ruhrgebiet - Deutschlands größter Ballungsraum",
+        "description": "Überblick in Karten zu Geografie, Städten, Wirtschaft und Infrastruktur. Das Ruhrgebiet bezeichnet eine stark verstädterte Region ...",
+        "videoUrl": "https://www.youtube.com/watch?v=9N_1Hdf8SCI",
+        "thumbnail": "https://i.ytimg.com/vi/9N_1Hdf8SCI/hqdefault.jpg",
+        "youtubeVideoId": "9N_1Hdf8SCI",
+        "publishedAt": "2024-04-14T08:30:05Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "1059668",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Norway",
+      "center": [
+        11.528036,
+        64.573151
+      ]
+    },
+    "videos": [
+      {
+        "id": "JY4jiFOFT7I",
+        "title": "Norwegen - Im Norden Europas",
+        "description": "Der heutige Überblick in Karten befasst sich mit Norwegen - Geografie, Klima, Bevölkerung & Wirtschaft. Unterstütze den Kanal: ...",
+        "videoUrl": "https://www.youtube.com/watch?v=JY4jiFOFT7I",
+        "thumbnail": "https://i.ytimg.com/vi/JY4jiFOFT7I/hqdefault.jpg",
+        "youtubeVideoId": "JY4jiFOFT7I",
+        "publishedAt": "2023-09-24T08:30:06Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "240072040",
+      "osmType": "node",
+      "level": "city",
+      "name": "Offenbach am Main",
+      "center": [
+        8.766286,
+        50.088764
+      ]
+    },
+    "videos": [
+      {
+        "id": "kLbGQf-zuOs",
+        "title": "Frankfurt - Europas neue Finanzhauptstadt?",
+        "description": "Frankfurt am Main und das Rhein-Maingebiet sind einer der wirtschaftsstärksten Regionen Europas und wichtiger Finanzplatz.",
+        "videoUrl": "https://www.youtube.com/watch?v=kLbGQf-zuOs",
+        "thumbnail": "https://i.ytimg.com/vi/kLbGQf-zuOs/hqdefault.jpg",
+        "youtubeVideoId": "kLbGQf-zuOs",
+        "publishedAt": "2023-04-23T08:45:02Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "305138",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Oman",
+      "center": [
+        57.182976,
+        20.750557
+      ]
+    },
+    "videos": [
+      {
+        "id": "hHRKuNMYBc8",
+        "title": "Oman - Rohstoffreiches Sultanat",
+        "description": "Oman liegt im Osten der Arabischen Halbinsel am Indischen Ozean und hat eine Fläche von rund 310 Tausend ...",
+        "videoUrl": "https://www.youtube.com/watch?v=hHRKuNMYBc8",
+        "thumbnail": "https://i.ytimg.com/vi/hHRKuNMYBc8/hqdefault.jpg",
+        "youtubeVideoId": "hHRKuNMYBc8",
+        "publishedAt": "2025-05-18T08:30:31Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "1707656",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Oromia",
+      "center": [
+        40.416786,
+        6.952268
+      ]
+    },
+    "videos": [
+      {
+        "id": "TGXdqAOA5jA",
+        "title": "Äthiopien - Wiege des Kaffees",
+        "description": "Im heutigen kurzen Überblick in Karten geht es um Äthiopien, das als Ursprungsland des Kaffees gilt: Äthiopien ist ein ...",
+        "videoUrl": "https://www.youtube.com/watch?v=TGXdqAOA5jA",
+        "thumbnail": "https://i.ytimg.com/vi/TGXdqAOA5jA/hqdefault.jpg",
+        "youtubeVideoId": "TGXdqAOA5jA",
+        "publishedAt": "2023-10-29T09:30:06Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "307573",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Pakistan",
+      "center": [
+        70.138199,
+        30.311913
+      ]
+    },
+    "videos": [
+      {
+        "id": "Ss4S03FKzQ8",
+        "title": "Pakistan - Islamische Republik am Indus",
+        "description": "Pakistan liegt in Südasien und ist mit einer Fläche von 796 Tausend Quadratkilometern rund doppelt so groß wie Deutschland.",
+        "videoUrl": "https://www.youtube.com/watch?v=Ss4S03FKzQ8",
+        "thumbnail": "https://i.ytimg.com/vi/Ss4S03FKzQ8/hqdefault.jpg",
+        "youtubeVideoId": "Ss4S03FKzQ8",
+        "publishedAt": "2024-02-25T09:30:12Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "307866",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Papua New Guinea",
+      "center": [
+        146.051239,
+        -6.210041
+      ]
+    },
+    "videos": [
+      {
+        "id": "RRCRAIJpUmI",
+        "title": "Papua Neuguinea - Land der 800 Sprachen",
+        "description": "Papua-Neuguinea ist ein Inselstaat im Pazifik, der den östlichen Teil der Insel Neuguinea und mehrere kleinere Inselgruppen ...",
+        "videoUrl": "https://www.youtube.com/watch?v=RRCRAIJpUmI",
+        "thumbnail": "https://i.ytimg.com/vi/RRCRAIJpUmI/hqdefault.jpg",
+        "youtubeVideoId": "RRCRAIJpUmI",
+        "publishedAt": "2024-10-13T08:30:14Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "71525",
+      "osmType": "relation",
+      "level": "city",
+      "name": "Paris",
+      "center": [
+        2.320031,
+        48.85881
+      ]
+    },
+    "videos": [
+      {
+        "id": "49yabsVbH2U",
+        "title": "Paris - Weltstadt und Drehkreuz",
+        "description": "Die französische Hauptstadt gilt als Weltstadt und ist wichtigstes Verkehrsdrehkreuz Frankreichs. Hier ein kurzer Überblick mit ...",
+        "videoUrl": "https://www.youtube.com/watch?v=49yabsVbH2U",
+        "thumbnail": "https://i.ytimg.com/vi/49yabsVbH2U/hqdefault.jpg",
+        "youtubeVideoId": "49yabsVbH2U",
+        "publishedAt": "2023-01-29T09:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "4495892",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Peloponnese, West Greece and Ionian Sea",
+      "center": [
+        22.174835,
+        37.730503
+      ]
+    },
+    "videos": [
+      {
+        "id": "DNRznj3ZBCw",
+        "title": "Griechenland - Inselreich im Mittelmeer",
+        "description": "Kurzer Überblick in Karten zu Griechenland - Geografie, Klima, Bevölkerung & Wirtschaft. Unterstütze den Kanal: ...",
+        "videoUrl": "https://www.youtube.com/watch?v=DNRznj3ZBCw",
+        "thumbnail": "https://i.ytimg.com/vi/DNRznj3ZBCw/hqdefault.jpg",
+        "youtubeVideoId": "DNRznj3ZBCw",
+        "publishedAt": "2023-11-05T09:30:05Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "288247",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Peru",
+      "center": [
+        -76.27755,
+        -10.139941
+      ]
+    },
+    "videos": [
+      {
+        "id": "rCJf-qIEBBU",
+        "title": "Peru - Pazifik, Anden, Amazonien",
+        "description": "Überblick in Karten zum südamerikanischen Land: Geografie, Klima, Bevölkerung & Wirtschaft. Unterstütze den Kanal: ...",
+        "videoUrl": "https://www.youtube.com/watch?v=rCJf-qIEBBU",
+        "thumbnail": "https://i.ytimg.com/vi/rCJf-qIEBBU/hqdefault.jpg",
+        "youtubeVideoId": "rCJf-qIEBBU",
+        "publishedAt": "2023-08-13T08:45:05Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "49715",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Poland",
+      "center": [
+        19.195473,
+        52.017937
+      ]
+    },
+    "videos": [
+      {
+        "id": "sNUrHB_oeec",
+        "title": "Polen - Verkehrsknotenpunkt Mitteleuropas",
+        "description": "Unweit von Warschau ist aktuell eins der größten Infrastrukturprojekte Europas geplant - Centralny Port Komunikacyjny (CPK).",
+        "videoUrl": "https://www.youtube.com/watch?v=sNUrHB_oeec",
+        "thumbnail": "https://i.ytimg.com/vi/sNUrHB_oeec/hqdefault.jpg",
+        "youtubeVideoId": "sNUrHB_oeec",
+        "publishedAt": "2025-05-25T08:30:33Z"
+      },
+      {
+        "id": "MtBjjh8yHX8",
+        "title": "Polen - Zwischen Ostsee und Karpaten",
+        "description": "Das heutige Video beschäftigt sich mit Polen: Geografie, Klima, Bevölkerung, Wirtschaft und Tourismus.",
+        "videoUrl": "https://www.youtube.com/watch?v=MtBjjh8yHX8",
+        "thumbnail": "https://i.ytimg.com/vi/MtBjjh8yHX8/hqdefault.jpg",
+        "youtubeVideoId": "MtBjjh8yHX8",
+        "publishedAt": "2022-11-27T09:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "295480",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Portugal",
+      "center": [
+        -8.560792,
+        39.430126
+      ]
+    },
+    "videos": [
+      {
+        "id": "PBjgGpwl5DY",
+        "title": "Portugal - Ganz im Westen Europas",
+        "description": "Kurzübersicht zu Portugal, das kleine Land am westlichen Rand Europas: Geografie, Klima, Bevölkerung, Wirtschaft und ...",
+        "videoUrl": "https://www.youtube.com/watch?v=PBjgGpwl5DY",
+        "thumbnail": "https://i.ytimg.com/vi/PBjgGpwl5DY/hqdefault.jpg",
+        "youtubeVideoId": "PBjgGpwl5DY",
+        "publishedAt": "2023-04-16T08:45:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "305095",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Qatar",
+      "center": [
+        51.216438,
+        25.428953
+      ]
+    },
+    "videos": [
+      {
+        "id": "eA-ADxgo0RM",
+        "title": "Katar - Emirat am Persischen Golf",
+        "description": "Heute geht es um Katar und Geografie, Klima, Bevölkerung und Wirtschaft des Landes.",
+        "videoUrl": "https://www.youtube.com/watch?v=eA-ADxgo0RM",
+        "thumbnail": "https://i.ytimg.com/vi/eA-ADxgo0RM/hqdefault.jpg",
+        "youtubeVideoId": "eA-ADxgo0RM",
+        "publishedAt": "2022-11-20T09:45:02Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "62341",
+      "osmType": "relation",
+      "level": "region",
+      "name": "Rhineland-Palatinate",
+      "center": [
+        7.274426,
+        49.954391
+      ]
+    },
+    "videos": [
+      {
+        "id": "JFc7K8DnLAk",
+        "title": "Mosel, Rhein und Wein: Rheinland-Pfalz in Karten",
+        "description": "Rheinland-Pfalz ist ein im Südwesten Deutschlands gelegenes Bundesland. Es hat rund 19.850 Quadratkilometern und 4,1 ...",
+        "videoUrl": "https://www.youtube.com/watch?v=JFc7K8DnLAk",
+        "thumbnail": "https://i.ytimg.com/vi/JFc7K8DnLAk/hqdefault.jpg",
+        "youtubeVideoId": "JFc7K8DnLAk",
+        "publishedAt": "2025-06-08T08:30:18Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "204331242",
+      "osmType": "way",
+      "level": "country",
+      "name": "Rodovia Antônio Machado Sant'Anna",
+      "center": [
+        -48.061432,
+        -21.746618
+      ]
+    },
+    "videos": [
+      {
+        "id": "bggANCwcgB4",
+        "title": "Brasilien - Bevölkerung &amp; Wirtschaft",
+        "description": "Überblick über die Bevölkerung und Wirtschaft Brasiliens.",
+        "videoUrl": "https://www.youtube.com/watch?v=bggANCwcgB4",
+        "thumbnail": "https://i.ytimg.com/vi/bggANCwcgB4/hqdefault.jpg",
+        "youtubeVideoId": "bggANCwcgB4",
+        "publishedAt": "2023-01-22T09:45:03Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "90689",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Romania",
+      "center": [
+        24.303024,
+        45.941044
+      ]
+    },
+    "videos": [
+      {
+        "id": "KlCihAm3F68",
+        "title": "Rumänien - Zwischen Karpaten und Schwarzem Meer",
+        "description": "Rumänien liegt im Südosten Europas und ist seit 2007 EU-Mitglied. Wie heißt die Hauptstadt Rumäniens und welche bekannte ...",
+        "videoUrl": "https://www.youtube.com/watch?v=KlCihAm3F68",
+        "thumbnail": "https://i.ytimg.com/vi/KlCihAm3F68/hqdefault.jpg",
+        "youtubeVideoId": "KlCihAm3F68",
+        "publishedAt": "2022-03-20T09:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "60189",
+      "osmType": "relation",
+      "level": "region",
+      "name": "Russia",
+      "center": [
+        93.21302,
+        61.335209
+      ]
+    },
+    "videos": [
+      {
+        "id": "NB8C1UgPv_w",
+        "title": "Vielseitiger Süden Russlands: Nordkaukasus",
+        "description": "Alles Wichtige über den russischen Föderationskreis Nordkaukasus – visuell erklärt in thematischen Karten: von der Geografie ...",
+        "videoUrl": "https://www.youtube.com/watch?v=NB8C1UgPv_w",
+        "thumbnail": "https://i.ytimg.com/vi/NB8C1UgPv_w/hqdefault.jpg",
+        "youtubeVideoId": "NB8C1UgPv_w",
+        "publishedAt": "2025-09-28T08:30:22Z"
+      },
+      {
+        "id": "KI-erWZbS3k",
+        "title": "Moskau - Zentrum Russlands",
+        "description": "Moskau ist die Hauptstadt Russlands und zugleich das wirtschaftliche und kulturelle Zentrum des Landes. Mit 13 Millionen ...",
+        "videoUrl": "https://www.youtube.com/watch?v=KI-erWZbS3k",
+        "thumbnail": "https://i.ytimg.com/vi/KI-erWZbS3k/hqdefault.jpg",
+        "youtubeVideoId": "KI-erWZbS3k",
+        "publishedAt": "2024-12-22T09:30:04Z"
+      },
+      {
+        "id": "GFvWdJCXsUc",
+        "title": "Karibik - Westindische Inseln",
+        "description": "Die Karibik bezeichnet ein Weltregion zwischen Nord- und Südamerika, die am Karibischen Meer gelegen ist. Im engeren Sinne ...",
+        "videoUrl": "https://www.youtube.com/watch?v=GFvWdJCXsUc",
+        "thumbnail": "https://i.ytimg.com/vi/GFvWdJCXsUc/hqdefault.jpg",
+        "youtubeVideoId": "GFvWdJCXsUc",
+        "publishedAt": "2024-03-24T09:30:06Z"
+      },
+      {
+        "id": "D5ZZudWJZS4",
+        "title": "Russland - Überblick in Karten",
+        "description": "Russland erstreckt sich im Norden des eurasischen Doppelkontinents - von Osteuropa nach Ostasien. Im Norden wird es durch ...",
+        "videoUrl": "https://www.youtube.com/watch?v=D5ZZudWJZS4",
+        "thumbnail": "https://i.ytimg.com/vi/D5ZZudWJZS4/hqdefault.jpg",
+        "youtubeVideoId": "D5ZZudWJZS4",
+        "publishedAt": "2024-03-14T17:00:07Z"
+      },
+      {
+        "id": "hk2xxG6o_xA",
+        "title": "Russland - Ein Vielvölkerstaat?",
+        "description": "Welche verschiedenen Völker leben in Russland? Das heutige Video gibt einen kurzen Überblick in Karten.",
+        "videoUrl": "https://www.youtube.com/watch?v=hk2xxG6o_xA",
+        "thumbnail": "https://i.ytimg.com/vi/hk2xxG6o_xA/hqdefault.jpg",
+        "youtubeVideoId": "hk2xxG6o_xA",
+        "publishedAt": "2023-05-21T08:45:04Z"
+      },
+      {
+        "id": "P7ewXuskwj0",
+        "title": "Russland - Wirtschaft und Infrastruktur",
+        "description": "Hier kommt der zweite Teil zu Russland - in diesem Video geht es un Wirtschaft und Infrastruktur. Welche Rohstoffe besitzt das ...",
+        "videoUrl": "https://www.youtube.com/watch?v=P7ewXuskwj0",
+        "thumbnail": "https://i.ytimg.com/vi/P7ewXuskwj0/hqdefault.jpg",
+        "youtubeVideoId": "P7ewXuskwj0",
+        "publishedAt": "2022-03-06T09:45:01Z"
+      },
+      {
+        "id": "PInpillmgsU",
+        "title": "Russland - Zwischen Europa und Asien",
+        "description": "Kurze Einleitung zum flächenmäßig größten Staat der Erde, der sich von Osteuropa bis nach Ostasien erstreckt: Russland.",
+        "videoUrl": "https://www.youtube.com/watch?v=PInpillmgsU",
+        "thumbnail": "https://i.ytimg.com/vi/PInpillmgsU/hqdefault.jpg",
+        "youtubeVideoId": "PInpillmgsU",
+        "publishedAt": "2022-02-06T09:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "893364560",
+      "osmType": "node",
+      "level": "region",
+      "name": "Sahel",
+      "center": [
+        -0.364628,
+        14.359554
+      ]
+    },
+    "videos": [
+      {
+        "id": "utT_A7MKG2g",
+        "title": "Sahel-Allianz - Mali, Burkina Faso &amp; Niger",
+        "description": "Im September 2023 schlossen die drei westafrikanischen Staaten Mali, Niger und Burkina Faso einen Verteidigungspakt.",
+        "videoUrl": "https://www.youtube.com/watch?v=utT_A7MKG2g",
+        "thumbnail": "https://i.ytimg.com/vi/utT_A7MKG2g/hqdefault.jpg",
+        "youtubeVideoId": "utT_A7MKG2g",
+        "publishedAt": "2025-03-02T09:30:30Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "307584",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Saudi Arabia",
+      "center": [
+        44.322216,
+        24.217621
+      ]
+    },
+    "videos": [
+      {
+        "id": "mUqtgisg4bA",
+        "title": "Saudi-Arabien - Königreich auf der Arabischen Halbinsel",
+        "description": "Heute geht es um den weltgrößten Erdölexporteur: Saudi-Arabien. Überblick über Geografie, Klima, Bevölkerung, Wirtschaft, ...",
+        "videoUrl": "https://www.youtube.com/watch?v=mUqtgisg4bA",
+        "thumbnail": "https://i.ytimg.com/vi/mUqtgisg4bA/hqdefault.jpg",
+        "youtubeVideoId": "mUqtgisg4bA",
+        "publishedAt": "2023-03-19T09:45:04Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "4263794139",
+      "osmType": "node",
+      "level": "city",
+      "name": "Sennan",
+      "center": [
+        135.283661,
+        34.358173
+      ]
+    },
+    "videos": [
+      {
+        "id": "LkyK2tIBlkw",
+        "title": "Osaka - Westjapans Metropole",
+        "description": "Osaka liegt in der Region Kansai, auch als Kinki bekannt, und bildet das Zentrum des zweitgrößten Ballungsraum Japans, der ...",
+        "videoUrl": "https://www.youtube.com/watch?v=LkyK2tIBlkw",
+        "thumbnail": "https://i.ytimg.com/vi/LkyK2tIBlkw/hqdefault.jpg",
+        "youtubeVideoId": "LkyK2tIBlkw",
+        "publishedAt": "2025-02-02T09:30:09Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "1741311",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Serbia",
+      "center": [
+        21.009235,
+        44.211086
+      ]
+    },
+    "videos": [
+      {
+        "id": "lSgtLE4KiLs",
+        "title": "Serbien - Im Herzen des Balkans",
+        "description": "Serbien liegt im Südosten Europas auf der Balkanhalbinsel. Es hat eine Fläche von rund 88.000 Quadratkilometern - was knapp ...",
+        "videoUrl": "https://www.youtube.com/watch?v=lSgtLE4KiLs",
+        "thumbnail": "https://i.ytimg.com/vi/lSgtLE4KiLs/hqdefault.jpg",
+        "youtubeVideoId": "lSgtLE4KiLs",
+        "publishedAt": "2024-09-08T08:30:17Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "364077",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Shirak Province",
+      "center": [
+        43.879871,
+        40.814007
+      ]
+    },
+    "videos": [
+      {
+        "id": "dktkxDM7mmQ",
+        "title": "Armenien - Binnenstaat im Kaukasus",
+        "description": "Armenien: Kurzüberblick in Karten: Geografie, Klima, Bevölkerung & Wirtschaft. Falls du den Kanal unterstützen möchtest: ...",
+        "videoUrl": "https://www.youtube.com/watch?v=dktkxDM7mmQ",
+        "thumbnail": "https://i.ytimg.com/vi/dktkxDM7mmQ/hqdefault.jpg",
+        "youtubeVideoId": "dktkxDM7mmQ",
+        "publishedAt": "2023-10-22T08:30:09Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "536780",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Singapore",
+      "center": [
+        103.863228,
+        1.300424
+      ]
+    },
+    "videos": [
+      {
+        "id": "hPmPsFKI8x8",
+        "title": "Singapur - Stadt- und Tigerstaat",
+        "description": "Singapur ist ein Stadtstaat in Südostasien und wird zu den asiatischen Tigerstaaten gezählt. Überblick in Karten. Unterstütze den ...",
+        "videoUrl": "https://www.youtube.com/watch?v=hPmPsFKI8x8",
+        "thumbnail": "https://i.ytimg.com/vi/hPmPsFKI8x8/hqdefault.jpg",
+        "youtubeVideoId": "hPmPsFKI8x8",
+        "publishedAt": "2023-05-28T08:45:03Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "14296",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Slovakia",
+      "center": [
+        19.636795,
+        48.672699
+      ]
+    },
+    "videos": [
+      {
+        "id": "sh6G4Pcxb54",
+        "title": "Zwischen Donau und Karpaten: Slowakei",
+        "description": "Überblick in Karten zu Geografie, Bevölkerung und Wirtschaft der Slowakei. Wenn dir die Videos gefallen und du meine Arbeit auf ...",
+        "videoUrl": "https://www.youtube.com/watch?v=sh6G4Pcxb54",
+        "thumbnail": "https://i.ytimg.com/vi/sh6G4Pcxb54/hqdefault.jpg",
+        "youtubeVideoId": "sh6G4Pcxb54",
+        "publishedAt": "2025-06-22T08:30:26Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "218657",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Slovenia",
+      "center": [
+        14.626326,
+        46.149033
+      ]
+    },
+    "videos": [
+      {
+        "id": "2MqErgYk-0k",
+        "title": "Zwischen Alpen und Adria: Slowenien",
+        "description": "Alles Wichtige über Slowenien – visuell erklärt in thematischen Karten: von der Geografie über die Bevölkerung bis hin zur ...",
+        "videoUrl": "https://www.youtube.com/watch?v=2MqErgYk-0k",
+        "thumbnail": "https://i.ytimg.com/vi/2MqErgYk-0k/hqdefault.jpg",
+        "youtubeVideoId": "2MqErgYk-0k",
+        "publishedAt": "2025-09-14T08:30:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "30097996",
+      "osmType": "node",
+      "level": "city",
+      "name": "Södertälje",
+      "center": [
+        17.627167,
+        59.19643
+      ]
+    },
+    "videos": [
+      {
+        "id": "-jPjyjEUprY",
+        "title": "Stockholm - IT-Hauptstadt Skandinaviens",
+        "description": "Stockholm liegt im Osten Schwedens zwischen dem Mälarsee und der Ostsee. Die Stadt ist das politische, kulturelle und ...",
+        "videoUrl": "https://www.youtube.com/watch?v=-jPjyjEUprY",
+        "thumbnail": "https://i.ytimg.com/vi/-jPjyjEUprY/hqdefault.jpg",
+        "youtubeVideoId": "-jPjyjEUprY",
+        "publishedAt": "2025-03-30T08:30:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "192799",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Somalia",
+      "center": [
+        46.924583,
+        5.197803
+      ]
+    },
+    "videos": [
+      {
+        "id": "UkFt6sPwX7g",
+        "title": "Ein Land, das es nicht mehr gibt: Somalia",
+        "description": "Alles Wichtige über Somalia – visuell erklärt in thematischen Karten: von der Geografie über die Bevölkerung bis hin zur ...",
+        "videoUrl": "https://www.youtube.com/watch?v=UkFt6sPwX7g",
+        "thumbnail": "https://i.ytimg.com/vi/UkFt6sPwX7g/hqdefault.jpg",
+        "youtubeVideoId": "UkFt6sPwX7g",
+        "publishedAt": "2025-10-12T08:30:17Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "87565",
+      "osmType": "relation",
+      "level": "country",
+      "name": "South Africa",
+      "center": [
+        24.086807,
+        -28.579409
+      ]
+    },
+    "videos": [
+      {
+        "id": "kJPAvGJPCxI",
+        "title": "Südafrika - Die Regenbogennation",
+        "description": "Wie heißt die Hauptstadt Südafrikas? Die Antwort auf diese und weitere Fragen gibt's im Video.",
+        "videoUrl": "https://www.youtube.com/watch?v=kJPAvGJPCxI",
+        "thumbnail": "https://i.ytimg.com/vi/kJPAvGJPCxI/hqdefault.jpg",
+        "youtubeVideoId": "kJPAvGJPCxI",
+        "publishedAt": "2022-08-21T08:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "307756",
+      "osmType": "relation",
+      "level": "country",
+      "name": "South Korea",
+      "center": [
+        127.79715,
+        35.760971
+      ]
+    },
+    "videos": [
+      {
+        "id": "gEeV54FClz4",
+        "title": "Südkorea - Tigerstaat auf der koreanischen Halbinsel",
+        "description": "Das heutige Video gibt einen Überblick zu Südkorea: Geografie, Klima, Bevölkerung, Wirtschaft und Infrastruktur.",
+        "videoUrl": "https://www.youtube.com/watch?v=gEeV54FClz4",
+        "thumbnail": "https://i.ytimg.com/vi/gEeV54FClz4/hqdefault.jpg",
+        "youtubeVideoId": "gEeV54FClz4",
+        "publishedAt": "2022-12-25T09:45:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "1311341",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Spain",
+      "center": [
+        -2.945928,
+        39.964863
+      ]
+    },
+    "videos": [
+      {
+        "id": "QfN40yOuyts",
+        "title": "Spanien - Überblick in Karten",
+        "description": "Spanien ist größtenteils auf der iberischen Halbinsel gelegen, hat nicht nur eine Küste am Atlantik und am Mittelmeer, sondern ...",
+        "videoUrl": "https://www.youtube.com/watch?v=QfN40yOuyts",
+        "thumbnail": "https://i.ytimg.com/vi/QfN40yOuyts/hqdefault.jpg",
+        "youtubeVideoId": "QfN40yOuyts",
+        "publishedAt": "2025-04-27T08:30:12Z"
+      },
+      {
+        "id": "RKt5QLafJ3Q",
+        "title": "Spanien - An der Sonne des Mittelmeers",
+        "description": "Bei Spanien denken viele an Urlaub auf den Balearen oder Kanaren. Das Klima des Landes ist aber auch für den Anbau von ...",
+        "videoUrl": "https://www.youtube.com/watch?v=RKt5QLafJ3Q",
+        "thumbnail": "https://i.ytimg.com/vi/RKt5QLafJ3Q/hqdefault.jpg",
+        "youtubeVideoId": "RKt5QLafJ3Q",
+        "publishedAt": "2022-07-03T08:45:02Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "536807",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Sri Lanka",
+      "center": [
+        80.703827,
+        7.878
+      ]
+    },
+    "videos": [
+      {
+        "id": "A2NCapqQfWY",
+        "title": "Sri Lanka - Heimat des Ceylon-Tees",
+        "description": "Heute geht es um die Insel im Indischen Ozean, die südöstlich von Indien liegt und besonders für ihre Teesorten bekannt ist.",
+        "videoUrl": "https://www.youtube.com/watch?v=A2NCapqQfWY",
+        "thumbnail": "https://i.ytimg.com/vi/A2NCapqQfWY/hqdefault.jpg",
+        "youtubeVideoId": "A2NCapqQfWY",
+        "publishedAt": "2022-07-31T08:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "52822",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Sweden",
+      "center": [
+        15.187164,
+        62.092411
+      ]
+    },
+    "videos": [
+      {
+        "id": "8eiLdGCbTSk",
+        "title": "Schweden - Im Herzen Skandinaviens",
+        "description": "Heute geht es nach Skandinavien, genauer gesagt nach Schweden. Das Land ist für seine Natur, seine Möbelhäuser, aber auch ...",
+        "videoUrl": "https://www.youtube.com/watch?v=8eiLdGCbTSk",
+        "thumbnail": "https://i.ytimg.com/vi/8eiLdGCbTSk/hqdefault.jpg",
+        "youtubeVideoId": "8eiLdGCbTSk",
+        "publishedAt": "2022-08-14T08:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "51701",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Switzerland",
+      "center": [
+        8.444947,
+        46.813332
+      ]
+    },
+    "videos": [
+      {
+        "id": "7z3T9o3aOQM",
+        "title": "Schweiz - Überblick in Karten",
+        "description": "Am 1. August ist Bundesfeiertag, deshalb gibt es passend dazu den Überblick in Karten: Die Schweiz ist Mitteleuropa gelegen hat ...",
+        "videoUrl": "https://www.youtube.com/watch?v=7z3T9o3aOQM",
+        "thumbnail": "https://i.ytimg.com/vi/7z3T9o3aOQM/hqdefault.jpg",
+        "youtubeVideoId": "7z3T9o3aOQM",
+        "publishedAt": "2024-07-31T16:00:11Z"
+      },
+      {
+        "id": "WZj6tsoZtKQ",
+        "title": "Schweiz - Im Herzen Europas",
+        "description": "Die Schweiz ist zentral in Europa gelegen, jedoch nicht Mitglied der EU. In diesem Video gibt es einen kleinen Überblick zum ...",
+        "videoUrl": "https://www.youtube.com/watch?v=WZj6tsoZtKQ",
+        "thumbnail": "https://i.ytimg.com/vi/WZj6tsoZtKQ/hqdefault.jpg",
+        "youtubeVideoId": "WZj6tsoZtKQ",
+        "publishedAt": "2023-01-01T09:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "449220",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Taiwan",
+      "center": [
+        120.52388,
+        23.704399
+      ]
+    },
+    "videos": [
+      {
+        "id": "flwnB9mhAtE",
+        "title": "Taiwan - Republik China",
+        "description": "Auf der Insel Taiwan, früher auch als Formosa bekannt, liegt die Republik China. Überblick in Karten. Unterstütze den Kanal: ...",
+        "videoUrl": "https://www.youtube.com/watch?v=flwnB9mhAtE",
+        "thumbnail": "https://i.ytimg.com/vi/flwnB9mhAtE/hqdefault.jpg",
+        "youtubeVideoId": "flwnB9mhAtE",
+        "publishedAt": "2023-05-14T08:45:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "195270",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Tanzania",
+      "center": [
+        34.71344,
+        -6.372361
+      ]
+    },
+    "videos": [
+      {
+        "id": "KNayRmdnmdQ",
+        "title": "Tansania - Vielfalt Ostafrikas",
+        "description": "Der heutige Überblick in Karten widmet sich Tansania: Geografie, Klima, Bevölkerung, Wirtschaft.",
+        "videoUrl": "https://www.youtube.com/watch?v=KNayRmdnmdQ",
+        "thumbnail": "https://i.ytimg.com/vi/KNayRmdnmdQ/hqdefault.jpg",
+        "youtubeVideoId": "KNayRmdnmdQ",
+        "publishedAt": "2023-04-02T08:45:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "114690",
+      "osmType": "relation",
+      "level": "region",
+      "name": "Texas",
+      "center": [
+        -99.682953,
+        31.16857
+      ]
+    },
+    "videos": [
+      {
+        "id": "0JplWxrtegc",
+        "title": "Texas - Geografie, Klima, Bevölkerung &amp; Wirtschaft",
+        "description": "Texas ist ein Bundesstaat im Süden der Vereinigten Staaten, am Golf von Mexiko. Mit einer Fläche von über 695 Tausend ...",
+        "videoUrl": "https://www.youtube.com/watch?v=0JplWxrtegc",
+        "thumbnail": "https://i.ytimg.com/vi/0JplWxrtegc/hqdefault.jpg",
+        "youtubeVideoId": "0JplWxrtegc",
+        "publishedAt": "2024-03-10T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "2067731",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Thailand",
+      "center": [
+        100.803268,
+        13.03884
+      ]
+    },
+    "videos": [
+      {
+        "id": "0tGcKzpdRqA",
+        "title": "Thailand - Tourismushochburg in Südostasien",
+        "description": "Thailand ist vor allem als Urlaubsziel mit bildschönen Stränden und der Metropole Bangkok bekannt. Das heutige Video stellt das ...",
+        "videoUrl": "https://www.youtube.com/watch?v=0tGcKzpdRqA",
+        "thumbnail": "https://i.ytimg.com/vi/0tGcKzpdRqA/hqdefault.jpg",
+        "youtubeVideoId": "0tGcKzpdRqA",
+        "publishedAt": "2022-05-15T08:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "1250106",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Tiranë",
+      "center": [
+        19.830103,
+        41.331474
+      ]
+    },
+    "videos": [
+      {
+        "id": "6xjpOZ6Bec0",
+        "title": "Albanien - Von der Küste bis zum Korab",
+        "description": "Übersicht zu Albanien: Geografie, Klima, Bevölkerung, Wirtschaft und Infrastruktur.",
+        "videoUrl": "https://www.youtube.com/watch?v=6xjpOZ6Bec0",
+        "thumbnail": "https://i.ytimg.com/vi/6xjpOZ6Bec0/hqdefault.jpg",
+        "youtubeVideoId": "6xjpOZ6Bec0",
+        "publishedAt": "2023-02-12T09:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "1543125",
+      "osmType": "relation",
+      "level": "city",
+      "name": "Tokyo",
+      "center": [
+        139.294769,
+        34.225582
+      ]
+    },
+    "videos": [
+      {
+        "id": "A6SjU2iY21Y",
+        "title": "Tokios U-Bahn in Karten",
+        "description": "Tokio ist mit über 37 Millionen Einwohnern die bevölkerungsreichste Metropolregion der Welt und die U-Bahn der Stadt gilt als ...",
+        "videoUrl": "https://www.youtube.com/watch?v=A6SjU2iY21Y",
+        "thumbnail": "https://i.ytimg.com/vi/A6SjU2iY21Y/hqdefault.jpg",
+        "youtubeVideoId": "A6SjU2iY21Y",
+        "publishedAt": "2025-05-11T08:30:05Z"
+      },
+      {
+        "id": "6hm9WIE-k0A",
+        "title": "Tokio - Japans Weltstadt",
+        "description": "Tokio und die japanische Hauptstadtregion Kanto gelten als größte Stadt der Welt. Hier kommt der Überblick in Karten.",
+        "videoUrl": "https://www.youtube.com/watch?v=6hm9WIE-k0A",
+        "thumbnail": "https://i.ytimg.com/vi/6hm9WIE-k0A/hqdefault.jpg",
+        "youtubeVideoId": "6hm9WIE-k0A",
+        "publishedAt": "2023-07-16T08:45:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "45757",
+      "osmType": "relation",
+      "level": "region",
+      "name": "Trentino-Alto Adige/Südtirol",
+      "center": [
+        11.221917,
+        46.382565
+      ]
+    },
+    "videos": [
+      {
+        "id": "Er1B_TXQXEM",
+        "title": "Südtirol - An der Spitze Italiens",
+        "description": "Trentino-Südtirol ist die nördlichste Region Italiens, deren Kompetenzen jedoch im Jahr 1972 weitgehend auf die beiden ...",
+        "videoUrl": "https://www.youtube.com/watch?v=Er1B_TXQXEM",
+        "thumbnail": "https://i.ytimg.com/vi/Er1B_TXQXEM/hqdefault.jpg",
+        "youtubeVideoId": "Er1B_TXQXEM",
+        "publishedAt": "2024-08-11T08:30:02Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "192757",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Tunisia",
+      "center": [
+        9.367098,
+        33.994953
+      ]
+    },
+    "videos": [
+      {
+        "id": "6E8Y11_u6BA",
+        "title": "Tunesien - Geografie, Bevölkerung, Wirtschaft",
+        "description": "Tunesien liegt in Nordafrika am südlichen Mittelmeer und wird neben Marokko und Algerien zu den Maghreb-Staaten gezählt.",
+        "videoUrl": "https://www.youtube.com/watch?v=6E8Y11_u6BA",
+        "thumbnail": "https://i.ytimg.com/vi/6E8Y11_u6BA/hqdefault.jpg",
+        "youtubeVideoId": "6E8Y11_u6BA",
+        "publishedAt": "2024-02-11T09:30:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "174737",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Turkey",
+      "center": [
+        35.449501,
+        39.052097
+      ]
+    },
+    "videos": [
+      {
+        "id": "b1-u-CMf320",
+        "title": "Türkei - Zwischen Europa und Asien",
+        "description": "Das heutige Video gibt einen kleinen Überblick zur Türkei: Geografie, Klima, Bevölkerung, größte Städte, Wirtschaft, Tourismus ...",
+        "videoUrl": "https://www.youtube.com/watch?v=b1-u-CMf320",
+        "thumbnail": "https://i.ytimg.com/vi/b1-u-CMf320/hqdefault.jpg",
+        "youtubeVideoId": "b1-u-CMf320",
+        "publishedAt": "2022-11-06T09:45:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "192796",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Uganda",
+      "center": [
+        32.723911,
+        1.376975
+      ]
+    },
+    "videos": [
+      {
+        "id": "CSHui-FnRmk",
+        "title": "Uganda - Perle Afrikas",
+        "description": "Uganda ist ein am Äquator gelegener Binnenstaat in Ostafrika. Das Land hat eine Fläche von rund 241 Tausend ...",
+        "videoUrl": "https://www.youtube.com/watch?v=CSHui-FnRmk",
+        "thumbnail": "https://i.ytimg.com/vi/CSHui-FnRmk/hqdefault.jpg",
+        "youtubeVideoId": "CSHui-FnRmk",
+        "publishedAt": "2025-02-09T09:30:02Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "60199",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Ukraine",
+      "center": [
+        34.002861,
+        48.281837
+      ]
+    },
+    "videos": [
+      {
+        "id": "rTKAMyQ_Bqs",
+        "title": "Ukraine - Geografie, Klima, Bevölkerung",
+        "description": "Die heutige Folge beschäftigt sich mit der Ukraine. Das Land ist aus offensichtlichen Gründen derzeit im Fokus der medialen ...",
+        "videoUrl": "https://www.youtube.com/watch?v=rTKAMyQ_Bqs",
+        "thumbnail": "https://i.ytimg.com/vi/rTKAMyQ_Bqs/hqdefault.jpg",
+        "youtubeVideoId": "rTKAMyQ_Bqs",
+        "publishedAt": "2022-05-08T08:45:02Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "307763",
+      "osmType": "relation",
+      "level": "country",
+      "name": "United Arab Emirates",
+      "center": [
+        53.635349,
+        24.378073
+      ]
+    },
+    "videos": [
+      {
+        "id": "Ee4Yisu1ooQ",
+        "title": "Wüste, Ölreichtum und Tourismus: V.A.E.",
+        "description": "Kurzer Überblick in Karten zu den Vereinigten Arabischen Emiraten. Wenn dir die Videos gefallen und du meine Arbeit auf dem ...",
+        "videoUrl": "https://www.youtube.com/watch?v=Ee4Yisu1ooQ",
+        "thumbnail": "https://i.ytimg.com/vi/Ee4Yisu1ooQ/hqdefault.jpg",
+        "youtubeVideoId": "Ee4Yisu1ooQ",
+        "publishedAt": "2025-08-24T08:30:06Z"
+      },
+      {
+        "id": "isf-cMGE8Ow",
+        "title": "Arabische Welt - Welche Länder gehören dazu?",
+        "description": "Die Arabische Welt: Arabische Liga, Arabische Sprache und der Islam? Überblick über in Karten zu dieser Weltregion.",
+        "videoUrl": "https://www.youtube.com/watch?v=isf-cMGE8Ow",
+        "thumbnail": "https://i.ytimg.com/vi/isf-cMGE8Ow/hqdefault.jpg",
+        "youtubeVideoId": "isf-cMGE8Ow",
+        "publishedAt": "2023-04-30T08:45:04Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "62149",
+      "osmType": "relation",
+      "level": "country",
+      "name": "United Kingdom",
+      "center": [
+        -3.961418,
+        55.367001
+      ]
+    },
+    "videos": [
+      {
+        "id": "MOWyyxKs27g",
+        "title": "Vereinigtes Königreich - Großbritannien und Nordirland",
+        "description": "Meist auch einfach nur Großbritannien - der Überblick in Karten zu Geografie, Klima, Bevölkerung und Wirtschaft. Unterstütze den ...",
+        "videoUrl": "https://www.youtube.com/watch?v=MOWyyxKs27g",
+        "thumbnail": "https://i.ytimg.com/vi/MOWyyxKs27g/hqdefault.jpg",
+        "youtubeVideoId": "MOWyyxKs27g",
+        "publishedAt": "2023-10-08T08:30:11Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "148838",
+      "osmType": "relation",
+      "level": "region",
+      "name": "United States of America",
+      "center": [
+        -99.009064,
+        36.818432
+      ]
+    },
+    "videos": [
+      {
+        "id": "VMBUYcrTCpk",
+        "title": "Washington - Grüner Nordwesten der USA",
+        "description": "Washington ist ein an der Pazifikküste gelegener Bundesstaat im Nordwesten der USA. Im Norden grenzt er an Kanada, im Osten ...",
+        "videoUrl": "https://www.youtube.com/watch?v=VMBUYcrTCpk",
+        "thumbnail": "https://i.ytimg.com/vi/VMBUYcrTCpk/hqdefault.jpg",
+        "youtubeVideoId": "VMBUYcrTCpk",
+        "publishedAt": "2024-07-21T08:30:10Z"
+      },
+      {
+        "id": "BFkvGfedshA",
+        "title": "USA - Überblick in Karten",
+        "description": "Die Vereinigten Staaten in Karten - Geografie, Klima, Bevölkerung & Wirtschaft. Das Video basiert auf den drei bisher von mir zu ...",
+        "videoUrl": "https://www.youtube.com/watch?v=BFkvGfedshA",
+        "thumbnail": "https://i.ytimg.com/vi/BFkvGfedshA/hqdefault.jpg",
+        "youtubeVideoId": "BFkvGfedshA",
+        "publishedAt": "2023-07-04T10:00:13Z"
+      },
+      {
+        "id": "YMCs2q3Hl2U",
+        "title": "USA - Wirtschaft",
+        "description": "Der Schwerpunkt des heutigen Videos der Serie zur USA liegt auf den verschiedenen Wirtschaftsregionen der Vereinigten ...",
+        "videoUrl": "https://www.youtube.com/watch?v=YMCs2q3Hl2U",
+        "thumbnail": "https://i.ytimg.com/vi/YMCs2q3Hl2U/hqdefault.jpg",
+        "youtubeVideoId": "YMCs2q3Hl2U",
+        "publishedAt": "2022-09-04T08:45:01Z"
+      },
+      {
+        "id": "f6HQ9QYVnNo",
+        "title": "USA - Bevölkerung",
+        "description": "Heute geht es um die Bevölkerung der Vereinigten Staaten von Amerika - von den Metropolen New York und Los Angeles bis zu ...",
+        "videoUrl": "https://www.youtube.com/watch?v=f6HQ9QYVnNo",
+        "thumbnail": "https://i.ytimg.com/vi/f6HQ9QYVnNo/hqdefault.jpg",
+        "youtubeVideoId": "f6HQ9QYVnNo",
+        "publishedAt": "2022-07-24T08:45:03Z"
+      },
+      {
+        "id": "x5ZJosqkX-I",
+        "title": "USA - Geografie und Klima",
+        "description": "Die Vereinigten Staaten von Amerika sind aufgrund ihrer Größe äußerst vielfältig. Hier ein Überblick über Geografie und die ...",
+        "videoUrl": "https://www.youtube.com/watch?v=x5ZJosqkX-I",
+        "thumbnail": "https://i.ytimg.com/vi/x5ZJosqkX-I/hqdefault.jpg",
+        "youtubeVideoId": "x5ZJosqkX-I",
+        "publishedAt": "2022-06-19T08:45:01Z"
+      },
+      {
+        "id": "7YKWLYLhl3M",
+        "title": "Weltsprache Englisch",
+        "description": "Englisch ist in aller Munde. Aber wo wird Englisch eigentlich genau gesprochen? UK, USA, Kanada ... und sonst? Warum gilt es ...",
+        "videoUrl": "https://www.youtube.com/watch?v=7YKWLYLhl3M",
+        "thumbnail": "https://i.ytimg.com/vi/7YKWLYLhl3M/hqdefault.jpg",
+        "youtubeVideoId": "7YKWLYLhl3M",
+        "publishedAt": "2022-02-20T09:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "287072",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Uruguay",
+      "center": [
+        -55.679798,
+        -32.933205
+      ]
+    },
+    "videos": [
+      {
+        "id": "TUI3bUAaF5U",
+        "title": "Uruguay - Geografie, Bevölkerung &amp; Wirtschaft",
+        "description": "Uruguay liegt im Südosten Südamerikas am Atlantik, zwischen Brasilien im Norden und Argentinien im Westen. Das Land hat ...",
+        "videoUrl": "https://www.youtube.com/watch?v=TUI3bUAaF5U",
+        "thumbnail": "https://i.ytimg.com/vi/TUI3bUAaF5U/hqdefault.jpg",
+        "youtubeVideoId": "TUI3bUAaF5U",
+        "publishedAt": "2024-09-15T08:30:14Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "196240",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Uzbekistan",
+      "center": [
+        63.390732,
+        41.383945
+      ]
+    },
+    "videos": [
+      {
+        "id": "9bBisFn4K9I",
+        "title": "Usbekistan - Land der Usbeken",
+        "description": "Heute geht es um das bevölkerungsreichste Land Zentralasiens. Mehr dazu im Video. Unterstütze den Kanal: ...",
+        "videoUrl": "https://www.youtube.com/watch?v=9bBisFn4K9I",
+        "thumbnail": "https://i.ytimg.com/vi/9bBisFn4K9I/hqdefault.jpg",
+        "youtubeVideoId": "9bBisFn4K9I",
+        "publishedAt": "2023-07-09T08:45:00Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "272644",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Venezuela",
+      "center": [
+        -65.522438,
+        6.681952
+      ]
+    },
+    "videos": [
+      {
+        "id": "KvSBoJn-xnY",
+        "title": "Venezuela - Ölstaat in der Krise",
+        "description": "Venezuela liegt im nördlichen Südamerika am Karibischen Meer. Das Land hat eine Fläche von rund 912 Tausend ...",
+        "videoUrl": "https://www.youtube.com/watch?v=KvSBoJn-xnY",
+        "thumbnail": "https://i.ytimg.com/vi/KvSBoJn-xnY/hqdefault.jpg",
+        "youtubeVideoId": "KvSBoJn-xnY",
+        "publishedAt": "2024-01-21T09:30:04Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "49915",
+      "osmType": "relation",
+      "level": "country",
+      "name": "Vietnam",
+      "center": [
+        108.131187,
+        15.786854
+      ]
+    },
+    "videos": [
+      {
+        "id": "zeJ4nnmYkxo",
+        "title": "Vietnam - Geografie, Bevölkerung &amp; Wirtschaft",
+        "description": "Vietnam ist in Südostasien am Südchinesischen Meer gelegen. Es hat eine Fläche von rund 331 Tausend Quadratkilometern und ...",
+        "videoUrl": "https://www.youtube.com/watch?v=zeJ4nnmYkxo",
+        "thumbnail": "https://i.ytimg.com/vi/zeJ4nnmYkxo/hqdefault.jpg",
+        "youtubeVideoId": "zeJ4nnmYkxo",
+        "publishedAt": "2024-04-28T08:30:14Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "25956812",
+      "osmType": "node",
+      "level": "city",
+      "name": "Wachau",
+      "center": [
+        12.429841,
+        51.2757
+      ]
+    },
+    "videos": [
+      {
+        "id": "2LurAI4r4_g",
+        "title": "Wachsende Stadt im Osten: Leipzig",
+        "description": "Alles Wichtige über Sachsen – visuell erklärt in thematischen Karten: von der Geografie über die Bevölkerung bis hin zur ...",
+        "videoUrl": "https://www.youtube.com/watch?v=2LurAI4r4_g",
+        "thumbnail": "https://i.ytimg.com/vi/2LurAI4r4_g/hqdefault.jpg",
+        "youtubeVideoId": "2LurAI4r4_g",
+        "publishedAt": "2025-08-31T08:30:01Z"
+      }
+    ]
+  },
+  {
+    "feature": {
+      "osmId": "535021",
+      "osmType": "relation",
+      "level": "region",
+      "name": "Weltersburg",
+      "center": [
+        7.961888,
+        50.52523
+      ]
+    },
+    "videos": [
+      {
+        "id": "qZwUm3lWe94",
+        "title": "Die anderen großen Sprachen: Regionale Verkehrssprachen weltweit",
+        "description": "Eine Reihe von Sprachen fungieren über Landesgrenzen hinweg als wichtige Verständigungssprachen. Solche regionalen ...",
+        "videoUrl": "https://www.youtube.com/watch?v=qZwUm3lWe94",
+        "thumbnail": "https://i.ytimg.com/vi/qZwUm3lWe94/hqdefault.jpg",
+        "youtubeVideoId": "qZwUm3lWe94",
+        "publishedAt": "2025-10-05T08:30:24Z"
+      },
+      {
+        "id": "H9mTnnwaUOM",
+        "title": "Mais ernährt die Welt",
+        "description": "Mais ist mit einer weltweiten jährlichen Produktion (2022) von rund 1,2 Milliarden Tonnen hinter Zuckerrohr die zweit meist ...",
+        "videoUrl": "https://www.youtube.com/watch?v=H9mTnnwaUOM",
+        "thumbnail": "https://i.ytimg.com/vi/H9mTnnwaUOM/hqdefault.jpg",
+        "youtubeVideoId": "H9mTnnwaUOM",
+        "publishedAt": "2025-06-01T08:30:06Z"
+      }
+    ]
+  }
+]

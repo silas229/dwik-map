@@ -1,0 +1,154 @@
+# dwik-map
+
+Curated video explorer layered on top of an interactive MapLibre map. Countries, regions, and cities unlock playlists that play inline inside a reusable modal component.
+
+## Quick start
+
+```bash
+npm install
+npm run dev
+```
+
+The dev server serves the static JSON dataset from `data/videos.json`. Vite copies it into the build automatically via `new URL(..., import.meta.url)` imports.
+
+Sync the dataset from the YouTube channel feed with OSMNames-backed geometry when needed:
+
+```bash
+npm run data:sync
+```
+
+## Project layout
+
+```text
+├── data/
+│   └── videos.json          # Primary dataset (OSM references + metadata)
+├── public/
+│   └── icons/               # Marker and UI assets surfaced to the map
+├── src/
+│   ├── data/videos.ts       # Fetch helper + Map-compatible grouping utilities
+│   ├── map/
+│   │   ├── layers.ts        # Layer/source registration + zoom toggles
+│   │   └── style.json       # Minimal vector base style (water, land, borders)
+│   ├── ui/
+│   │   ├── markers.ts       # DOM-backed MapLibre markers for city-level entries
+│   │   └── video-modal.ts   # Native dialog modal with playlist swapping
+│   ├── types.ts             # Shared TypeScript types (VideoEntry, FeatureKey, etc.)
+│   └── main.ts              # Bootstraps MapLibre, wires data + UI interactions
+└── README.md
+```
+
+## Data model
+
+`data/videos.json` is the single source of truth. Each entry must include:
+
+| Field | Type | Notes |
+| ----- | ---- | ----- |
+| `id` | string | Unique per video entry |
+| `title` | string | Display name in modal and marker tooltips |
+| `description` | string? | Optional short copy rendered under the player |
+| `videoUrl` | string | YouTube watch URL for the video |
+| `thumbnail` | string | Image URL used for modal playlist |
+| `osmId` | string | OpenStreetMap element ID |
+| `osmType` | relation • way • node | OSM element type |
+| `level` | country • region • city | Drives zoom gating + styling |
+| `language` | string? | ISO 639-1 preferred |
+| `tags` | string[]? | Arbitrary taxonomy; used for future filtering |
+| `center` | `[lon, lat]?` | Optional fallback centroid if geometry lookup is pending |
+| `youtubeVideoId` | string? | Used to build the embedded player URL |
+| `publishedAt` | ISO datetime? | Channel publish timestamp; optional for UI sorting |
+
+Entries with a shared `${osmType}:${osmId}` key become a playlist inside the modal.
+
+### Data sourcing
+
+- `data/video-locations.json` maps YouTube video ids to OSM identifiers, levels, and metadata (language, tags). Extend this file when new videos appear on the channel.
+- `scripts/generate-videos.ts` fetches the latest uploads via the YouTube Data API, merges them with the mapping file, and resolves the referenced OSM features through the OSMNames search API to obtain centroids. The script writes the result back to `data/videos.json`. All generated entries target YouTube playback.
+- OSMNames responses are cached in-memory during a single run to minimise duplicate lookups.
+
+## Map behavior
+
+- Base style lives in `src/map/style.json` and renders MapLibre's demo vector tiles with water (#589ED5), land (#808080), and highlighted borders (#CBC9CA).
+- `layers.ts` registers GeoJSON sources for countries and regions; data is derived from the JSON dataset and rendered as circle highlights while true polygons are still pending.
+- Zoom thresholds (`<4` countries only, `4–6.99` adds regions, `≥7` unlocks city markers) are enforced via `setLayoutProperty` and a shared `CITY_MARKER_THRESHOLD` constant. City markers use simple white DOM squares to match the minimalist base style.
+- `VideoModal` relies on the native `<dialog>` element, autoplays YouTube iframes (muted), and pauses playback on tab blur.
+
+## Testing
+
+Vitest is installed. Add suites under `src/**/*.test.ts` to cover grouping logic and layer visibility helpers. Run tests with:
+
+```bash
+npm run test
+```
+
+## Environment
+
+The default tile style uses public OSM raster endpoints. If you switch to a provider that requires credentials, surface keys in `.env`, document them here, and consume them via Vite's `import.meta.env`. Avoid hardcoding secrets in the repo.
+
+- `VITE_MAP_STYLE_URL` — optional override for the bundled `src/map/style.json`. Useful when pointing at hosted MapLibre styles or when rate limiting requires self-hosted tiles. Ensure the replacement style provides land, border, and water layers comparable to the bundled demo tiles.
+
+## API credentials
+
+The dataset sync script (`npm run data:sync`) contacts three external services (YouTube Data API, OpenAI, and OSMNames). Provide the following secrets before running it locally or via the scheduled GitHub Action.
+
+### YouTube Data API v3
+
+1. Visit the [Google Cloud Console](https://console.cloud.google.com/) and create (or select) a project.
+2. From **APIs & Services → Library**, enable [**YouTube Data API v3**](https://console.cloud.google.com/apis/library/youtube.googleapis.com) for that project.
+3. Navigate to [**APIs & Services → Credentials**](https://console.cloud.google.com/apis/credentials) and create an **API key**. Store the generated key somewhere secure.
+4. (Recommended) Use the **API restrictions** panel to allow only the YouTube Data API and lock the key to known domains or IPs as appropriate.
+
+Set the key as the `YOUTUBE_API_KEY` environment variable. The workflow also accepts an optional `YOUTUBE_CHANNEL_ID`; if omitted, it defaults to the main `@dieweltinkarten` channel (`UCpowGd5wTdcU3a926YehtUg`).
+
+### OpenAI API access
+
+1. Sign in at [platform.openai.com](https://platform.openai.com/).
+2. Create a [new API key](https://platform.openai.com/account/api-keys) with permission to call the Chat Completions API.
+3. Copy the key and store it securely; the UI only shows it once.
+
+Expose the value as `OPENAI_API_KEY`. You can optionally override the model (`OPENAI_MODEL`, default `gpt-5-nano`) or the base URL (`OPENAI_API_URL`, default `https://api.openai.com/v1/chat/completions`) when pointing at compatible gateways.
+
+### OSMNames access
+
+1. Request an API key from the [OSMNames search service](https://search.osmnames.org/).
+2. Store the key as `OSMNAMES_API_KEY`.
+3. (Optional) Override the base URL via `OSMNAMES_BASE_URL` if you operate a private mirror.
+
+### Local development
+
+Export the credentials before running the sync:
+
+```bash
+export YOUTUBE_API_KEY=your-google-cloud-key
+export OPENAI_API_KEY=your-openai-key
+# Optional overrides
+# export YOUTUBE_CHANNEL_ID=custom-channel-id
+# export OPENAI_MODEL=gpt-5-nano
+# export OPENAI_API_URL=https://api.openai.com/v1/chat/completions
+# export OSMNAMES_API_KEY=your-osmnames-key
+# export OSMNAMES_BASE_URL=https://search.osmnames.org
+
+npm run data:sync
+```
+
+Alternatively, prefix the command with the variables in a single line. Avoid committing `.env` files that contain secrets.
+
+### GitHub Actions secrets
+
+To keep the scheduled workflow working, add the following repository secrets under **Settings → Secrets and variables → Actions**:
+
+- `YOUTUBE_API_KEY` (required)
+- `OPENAI_API_KEY` (required)
+- `YOUTUBE_CHANNEL_ID` (optional override)
+- `OPENAI_MODEL` (optional)
+- `OPENAI_API_URL` (optional)
+- `OSMNAMES_API_KEY` (required)
+- `OSMNAMES_BASE_URL` (optional)
+
+The composite action skips the sync if either required secret is missing, so the build continues without updating `data/videos.json`.
+
+## Contributing
+
+- Update `data/videos.json` whenever you add or remove playable content.
+- Keep modal/marker styles aligned with the CSS variables declared in `:root`.
+- If you introduce new MapLibre sources or layers, extend `layers.ts` so zoom toggles stay centralized.
+- Refresh `.github/copilot-instructions.md` when the architecture diverges from the outline.

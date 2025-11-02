@@ -1,0 +1,73 @@
+{
+  "version": 8,
+  "name": "dwik-map",
+  "glyphs": "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
+  "sources": {
+    "dwik-base": {
+      "type": "vector",
+      "tiles": ["https://demotiles.maplibre.org/tiles/{z}/{x}/{y}.pbf"],
+      "minzoom": 0,
+      "maxzoom": 6,
+      "attribution": "© MapLibre"
+    }
+  },
+  "projection": {
+    "type": "globe"
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#589ED5"
+      }
+    },
+    {
+      "id": "coastline-glow",
+      "type": "line",
+      "source": "dwik-base",
+      "source-layer": "countries",
+      "paint": {
+        "line-color": "#ffffff",
+        "line-opacity": 0.45,
+        "line-width": {
+          "stops": [
+            [0, 4],
+            [6, 9],
+            [14, 16],
+            [22, 24]
+          ]
+        },
+        "line-blur": 10
+      },
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "dwik-land",
+      "type": "fill",
+      "source": "dwik-base",
+      "source-layer": "countries",
+      "paint": {
+        "fill-color": "#808080"
+      }
+    },
+    {
+      "id": "dwik-borders",
+      "type": "line",
+      "source": "dwik-base",
+      "source-layer": "countries",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#CBC9CA",
+        "line-width": 2.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "dwik-map",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "data:sync": "tsx scripts/generate-videos.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.9.2",
+    "@vitest/coverage-v8": "^4.0.6",
+    "fast-xml-parser": "^4.5.0",
+    "jsdom": "^27.1.0",
+    "tsx": "^4.19.0",
+    "typescript": "~5.9.3",
+    "vite": "npm:rolldown-vite@7.1.14",
+    "vitest": "^4.0.6"
+  },
+  "overrides": {
+    "vite": "npm:rolldown-vite@7.1.14"
+  },
+  "dependencies": {
+    "@types/geojson": "^7946.0.16",
+    "maplibre-gl": "^5.10.0"
+  }
+}

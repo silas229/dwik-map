@@ -1,0 +1,65 @@
+name: Run data sync script
+description: Execute the dataset generation script with provided credentials
+inputs:
+  youtube-api-key:
+    description: YouTube Data API key
+    required: true
+  youtube-channel-id:
+    description: Optional override for the YouTube channel id
+    required: false
+  openai-api-key:
+    description: OpenAI API key
+    required: true
+  openai-model:
+    description: Optional override for the model name
+    required: false
+  openai-api-url:
+    description: Optional override for the OpenAI base URL
+    required: false
+  osmnames-api-key:
+    description: OSMNames API key
+    required: true
+  osmnames-base-url:
+    description: Optional override for the OSMNames base URL
+    required: false
+runs:
+  using: composite
+  steps:
+    - name: Generate videos dataset
+      shell: bash
+      env:
+        YOUTUBE_API_KEY: ${{ inputs.youtube-api-key }}
+        YOUTUBE_CHANNEL_ID: ${{ inputs.youtube-channel-id }}
+        OPENAI_API_KEY: ${{ inputs.openai-api-key }}
+        OPENAI_MODEL: ${{ inputs.openai-model }}
+        OPENAI_API_URL: ${{ inputs.openai-api-url }}
+        OSMNAMES_API_KEY: ${{ inputs.osmnames-api-key }}
+        OSMNAMES_BASE_URL: ${{ inputs.osmnames-base-url }}
+      run: |
+        if [ -z "${YOUTUBE_API_KEY}" ] || [ -z "${OPENAI_API_KEY}" ]; then
+          echo "Missing required secrets. Skipping dataset generation."
+          exit 0
+        fi
+
+        if [ -z "${YOUTUBE_CHANNEL_ID}" ]; then
+          unset YOUTUBE_CHANNEL_ID
+        fi
+
+        if [ -z "${OPENAI_MODEL}" ]; then
+          unset OPENAI_MODEL
+        fi
+
+        if [ -z "${OPENAI_API_URL}" ]; then
+          unset OPENAI_API_URL
+        fi
+
+        if [ -z "${OSMNAMES_API_KEY}" ]; then
+          echo "Missing OSMNames API key. Skipping dataset generation."
+          exit 0
+        fi
+
+        if [ -z "${OSMNAMES_BASE_URL}" ]; then
+          unset OSMNAMES_BASE_URL
+        fi
+
+        npm run data:sync
