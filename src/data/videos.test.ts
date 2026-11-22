@@ -4,7 +4,11 @@ import countryIsoCodesJson from "../../data/country-iso-codes.json?raw";
 import type { Map as MapLibreMap, GeoJSONSource } from "maplibre-gl";
 import type { FeatureCollection, Point } from "geojson";
 
-import { buildVideoLookup, loadVideos } from "./videos";
+import {
+  buildVideoLookup,
+  countryFeatureKeyForIso3,
+  loadVideos,
+} from "./videos";
 import {
   COUNTRY_AREA_LAYER_ID,
   REGION_SOURCE_ID,
@@ -209,9 +213,96 @@ describe("loadVideos", () => {
       });
     });
     vi.stubGlobal("fetch", fetchMock);
-
     try {
       await expect(loadVideos()).rejects.toThrow(/does not match.*AFG/i);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+  it.each([
+    { osmType: "relation" as const, mappings: {}, suppliedIso3: "AFG" },
+    { osmType: "relation" as const, mappings: {}, suppliedIso3: "invalid" },
+    { osmType: "way" as const, mappings: { "100": "AFG" }, suppliedIso3: "AFG" },
+    { osmType: "node" as const, mappings: { "100": "AFG" }, suppliedIso3: "AFG" },
+  ])(
+    "skips a supplied country ISO-3 without a verified $osmType mapping",
+    async ({ osmType, mappings, suppliedIso3 }) => {
+      const inputGroups = structuredClone(sampleGroups.slice(0, 1));
+      const countryFeature = inputGroups[0].feature;
+      if (countryFeature.level !== "country") {
+        throw new Error("Missing country fixture");
+      }
+      countryFeature.osmType = osmType;
+      countryFeature.countryIso3 = suppliedIso3;
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (input: RequestInfo | URL) =>
+          new Response(JSON.stringify(
+            String(input).endsWith("country-iso-codes.json")
+              ? mappings
+              : inputGroups
+          ))
+        )
+      );
+      const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+      try {
+        const groups = await loadVideos();
+        const lookup = buildVideoLookup(groups);
+        const mapStub = {
+          getSource: vi.fn(() => undefined),
+          getLayer: vi.fn(() => ({})),
+          setFilter: vi.fn(),
+          setPaintProperty: vi.fn(),
+        } as unknown as MapLibreMap;
+        updateFeatureData(mapStub, lookup);
+
+        expect(Reflect.get(groups[0].feature, "countryIso3")).toBeUndefined();
+        expect(warning).toHaveBeenCalledWith(
+          expect.stringContaining(
+            `No ISO-3 mapping for country feature ${osmType}:100`
+          )
+        );
+        expect(countryFeatureKeyForIso3("AFG", lookup)).toBeUndefined();
+        expect(mapStub.setFilter).toHaveBeenCalledWith(
+          COUNTRY_AREA_LAYER_ID,
+          ["==", ["get", "ADM0_A3"], ""]
+        );
+      } finally {
+        warning.mockRestore();
+        vi.unstubAllGlobals();
+      }
+    }
+  );
+
+  it("uses a supplied country ISO-3 when its relation mapping verifies it", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) =>
+        new Response(JSON.stringify(
+          String(input).endsWith("country-iso-codes.json")
+            ? { "100": "AFG" }
+            : sampleGroups.slice(0, 1)
+        ))
+      )
+    );
+
+    try {
+      const groups = await loadVideos();
+      const lookup = buildVideoLookup(groups);
+      expect(groups[0].feature).toMatchObject({ countryIso3: "AFG" });
+      expect(countryFeatureKeyForIso3("AFG", lookup)).toBe("relation:100");
+      const mapStub = {
+        getSource: vi.fn(() => undefined),
+        getLayer: vi.fn(() => ({})),
+        setFilter: vi.fn(),
+        setPaintProperty: vi.fn(),
+      } as unknown as MapLibreMap;
+      updateFeatureData(mapStub, lookup);
+      expect(mapStub.setFilter).toHaveBeenCalledWith(
+        COUNTRY_AREA_LAYER_ID,
+        ["match", ["get", "ADM0_A3"], ["AFG"], true, false]
+      );
     } finally {
       vi.unstubAllGlobals();
     }

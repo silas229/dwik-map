@@ -45,6 +45,16 @@ export async function loadVideos(): Promise<LoadedFeatureVideos[]> {
       feature.osmType === "relation"
         ? countryIsoCodes[feature.osmId]
         : undefined;
+    if (!verifiedIso3) {
+      console.warn(
+        `No ISO-3 mapping for country feature ${feature.osmType}:${feature.osmId} (${feature.name}); polygon highlight skipped.`
+      );
+      return {
+        ...group,
+        feature: { ...feature, countryIso3: undefined },
+      };
+    }
+
     const suppliedIso3 = feature.countryIso3;
     if (suppliedIso3 && !/^[A-Z]{3}$/.test(suppliedIso3)) {
       throw new Error(
@@ -57,14 +67,7 @@ export async function loadVideos(): Promise<LoadedFeatureVideos[]> {
       );
     }
 
-    const countryIso3 = suppliedIso3 ?? verifiedIso3;
-    if (!countryIso3) {
-      console.warn(
-        `No ISO-3 mapping for country feature ${feature.osmType}:${feature.osmId} (${feature.name}); polygon highlight skipped.`
-      );
-      return group;
-    }
-
+    const countryIso3 = verifiedIso3;
     const previousOsmId = countryOsmIdsByIso3.get(countryIso3);
     if (previousOsmId && previousOsmId !== feature.osmId) {
       throw new Error(
