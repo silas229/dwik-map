@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest",
     "test:coverage": "vitest run --coverage",
-    "data:sync": "tsx scripts/generate-videos.ts"
+    "data:sync": "tsx scripts/generate-videos.ts",
+    "data:reclassify": "tsx scripts/reclassify-videos.ts"
   },
   "devDependencies": {
     "@types/node": "^24.9.2",
