@@ -223,7 +223,8 @@ export function createOsmFeatureResolver(
   const featureCache = new Map<string, OsmFeature>();
 
   return async (query) => {
-    const searchQuery = query.searchQuery.trim() || query.name;
+    const searchQuery =
+      query.searchQuery.trim().replace(/^q=/i, "").trim() || query.name;
     const normalizedCountry = query.countryCode?.trim().toLowerCase();
     const cacheKey = `${query.level}|${normalizedCountry ?? ""}|${searchQuery.toLowerCase()}`;
     const cached = featureCache.get(cacheKey);
