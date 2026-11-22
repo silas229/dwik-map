@@ -60,6 +60,15 @@ describe("video list", () => {
     expect(listVideos(groups, { query: "deutschland", sort: "country", unmappedOnly: false }).map(x => x.video.id)).toEqual(["a", "b"]);
   });
 
+  it("links to the YouTube channel in a new tab", () => {
+    const root = createVideoList(groups, vi.fn());
+    const link = root.querySelector<HTMLAnchorElement>(".video-library__channel")!;
+    expect(link.href).toBe("https://www.youtube.com/@dieweltinkarten");
+    expect(link.textContent).toBe("YouTube-Kanal");
+    expect(link.target).toBe("_blank");
+    expect(link.rel).toBe("noopener noreferrer");
+  });
+
   it("opens the exact selected playlist entry and renders unsafe titles as text", () => {
     const select = vi.fn();
     const root = createVideoList(groups, select);

@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Walkway Black";
+  src: url("/fonts/walkway-black.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
 :root {
   font-family:
     "Inter",
@@ -102,6 +110,27 @@ body:has(.video-library--collapsed) #map {
 .video-library h1 {
   margin: 0;
   font-size: 1.3rem;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.video-dialog__title,
+.video-marker__label {
+  font-family: "Walkway Black", sans-serif;
+  font-weight: 900;
+}
+.video-library__channel {
+  color: inherit;
+  font-size: 0.9rem;
+  text-underline-offset: 0.15em;
+}
+.video-library__channel:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 .video-library label {
   display: grid;
@@ -232,6 +261,23 @@ body:has(.video-library--collapsed) #map {
 .video-marker:focus-visible {
   outline: 3px solid rgba(15, 23, 42, 0.8);
   outline-offset: 2px;
+}
+
+.maplibregl-ctrl-attrib-button {
+  background-image: none;
+}
+.maplibregl-ctrl-attrib-button::before {
+  content: "i";
+  position: absolute;
+  inset: 3px;
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: "Walkway Black", sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
 }
 
 .video-dialog {

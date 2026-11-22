@@ -115,6 +115,12 @@ export function createVideoList(
   });
   const heading = document.createElement("h1");
   heading.textContent = "Videos entdecken";
+  const channelLink = document.createElement("a");
+  channelLink.className = "video-library__channel";
+  channelLink.href = "https://www.youtube.com/@dieweltinkarten";
+  channelLink.target = "_blank";
+  channelLink.rel = "noopener noreferrer";
+  channelLink.textContent = "YouTube-Kanal";
   const searchLabel = document.createElement("label");
   searchLabel.textContent = "Suche";
   const search = document.createElement("input");
@@ -203,7 +209,7 @@ export function createVideoList(
     render();
   });
   filter.addEventListener("change", render);
-  content.append(heading, searchLabel, sortLabel, filterLabel, count, list);
+  content.append(heading, channelLink, searchLabel, sortLabel, filterLabel, count, list);
   aside.append(toggle, content);
   render();
   return aside;
