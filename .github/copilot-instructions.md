@@ -9,14 +9,14 @@
 ## Getting oriented
 
 - Install once with `npm install`; run locally via `npm run dev`. Production bundle: `npm run build`, preview with `npm run preview`. Tests: `npm run test` / `npm run test:coverage` (Vitest + jsdom).
-- `npm run data:sync` pulls channel uploads through the YouTube Data API, enriches entries via OpenAI (default `gpt-5-nano`) + OSMNames, and rewrites `data/videos.json` based on mappings in `data/video-locations.json`. Set `YOUTUBE_API_KEY`, `OPENAI_API_KEY`, and `OSMNAMES_API_KEY` before running.
+- `npm run data:sync` pulls channel uploads through the YouTube Data API, enriches entries via OpenAI (default `gpt-5-nano`) + OSMNames, and rewrites `data/videos.json`. Set `YOUTUBE_API_KEY`, `OPENAI_API_KEY`, and `OSMNAMES_API_KEY` before running.
 - Map style falls back to `src/map/style.json`; override per-environment using `VITE_MAP_STYLE_URL` (see `.env.example`).
 - Static assets (icons, thumbnails) live in `public/`; Vite copies `data/videos.json` automatically because it’s imported via `new URL(..., import.meta.url)`.
 
 ## Architecture highlights
 
 - `src/data/videos.ts`: fetches the JSON dataset and groups entries into a `Map<FeatureKey, VideoEntry[]>` keyed by `${osmType}:${osmId}`. Every entry is assumed to originate from YouTube.
-- `src/map/layers.ts`: registers GeoJSON sources/layers, exposes `updateLayerVisibility`, `updateFeatureData`, and `setActiveFeature`. Layers currently use circle markers anchored on `VideoEntry.center` until polygon geometry is added.
+- `src/map/layers.ts`: renders country fills from the basemap's `countries` vector layer joined by `ADM0_A3`, keeps region highlights as GeoJSON circle markers, and exposes `updateLayerVisibility`, `updateFeatureData`, and `setActiveFeature`.
 - `src/ui/video-modal.ts`: native `<dialog>` modal that autoplays muted YouTube embeds, pauses on tab blur, and handles playlist switching.
 - `src/ui/markers.ts`: DOM-based city markers rendered as minimalist white squares, gated by zoom level.
 - `src/types.ts`: canonical types (OSM identifiers, playlist structures, optional `center` fallback for geometry).
@@ -31,7 +31,6 @@
 ## Data expectations
 
 - `data/videos.json` drives everything. Required fields: `id`, `title`, `videoUrl`, `thumbnail`, `osmId`, `osmType (relation|way|node)`, `level (country|region|city)`. Optional: `description`, `language`, `tags`, `center` (fallback `[lon, lat]`), `youtubeVideoId`, `publishedAt`.
-- `data/video-locations.json` links YouTube ids to OSM features + metadata consumed by the sync script.
 - Entries sharing an OSM feature key become a playlist inside the modal. Provide at least one media entry per feature to avoid empty UI states.
 - Keep thumbnails either in `public/` or from stable CDNs; they are used for both modal playlist and marker overlays.
 

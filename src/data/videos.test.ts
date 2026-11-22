@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import videosJson from "../../data/videos.json?raw";
 import type { Map as MapLibreMap, GeoJSONSource } from "maplibre-gl";
 import type { FeatureCollection, Point } from "geojson";
 
@@ -99,6 +100,19 @@ describe("buildVideoLookup", () => {
     expect(lookup.size).toBe(3);
     expect(lookup.get("relation:100")?.videos).toHaveLength(1);
     expect(lookup.get("relation:300")?.videos).toHaveLength(2);
+  });
+});
+
+it("classifies Germany as a country for polygon highlighting", () => {
+  const groups = JSON.parse(videosJson) as FeatureVideos[];
+  const germany = groups.find(
+    ({ feature }) =>
+      feature.osmType === "relation" && feature.osmId === "51477"
+  );
+
+  expect(germany?.feature).toMatchObject({
+    level: "country",
+    name: "Germany",
   });
 });
 

@@ -1081,7 +1081,7 @@
     "feature": {
       "osmId": "51477",
       "osmType": "relation",
-      "level": "region",
+      "level": "country",
       "name": "Germany",
       "center": [
         10.591707,
