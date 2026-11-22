@@ -2,7 +2,11 @@ import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 
 import "./style.css";
-import { loadVideos, buildVideoLookup } from "./data/videos";
+import {
+  buildVideoLookup,
+  countryFeatureKeyForIso3,
+  loadVideos,
+} from "./data/videos";
 import {
   createCityMarkers,
   destroyMarkers,
@@ -16,9 +20,8 @@ import {
   setActiveFeature,
   updateFeatureData,
   updateLayerVisibility,
-  COUNTRY_LAYER_ID,
+  COUNTRY_AREA_LAYER_ID,
   REGION_LAYER_ID,
-  COUNTRY_SOURCE_ID,
   REGION_SOURCE_ID,
 } from "./map/layers";
 import type { FeatureKey } from "./types";
@@ -66,7 +69,14 @@ async function bootstrap() {
     });
   });
 
-  const handleFeatureClick = (featureKey: FeatureKey | undefined) => {
+  const handleFeatureClick = (
+    featureKey: FeatureKey | undefined,
+    activeTarget?: {
+      sourceId: string;
+      featureId: string | number;
+      sourceLayer?: string;
+    }
+  ) => {
     if (!featureKey) {
       return;
     }
@@ -74,21 +84,18 @@ async function bootstrap() {
     if (!group) {
       return;
     }
-    const sourceId =
-      group.feature.level === "region" ? REGION_SOURCE_ID : COUNTRY_SOURCE_ID;
-    setActiveFeature(map, sourceId, featureKey);
+    if (activeTarget) {
+      setActiveFeature(
+        map,
+        activeTarget.sourceId,
+        activeTarget.featureId,
+        activeTarget.sourceLayer
+      );
+    }
     modal.open(group);
   };
 
-  const attachLayerInteractions = (layerId: string) => {
-    map.on("click", layerId, (event) => {
-      const feature = event.features?.[0];
-      const featureKey = feature?.properties?.featureKey as
-        | FeatureKey
-        | undefined;
-      handleFeatureClick(featureKey);
-    });
-
+  const attachLayerCursorInteractions = (layerId: string) => {
     map.on("mouseenter", layerId, () => {
       map.getCanvas().style.cursor = "pointer";
     });
@@ -98,7 +105,51 @@ async function bootstrap() {
     });
   };
 
-  attachLayerInteractions(COUNTRY_LAYER_ID);
+  map.on("click", COUNTRY_AREA_LAYER_ID, (event) => {
+    const feature = event.features?.[0];
+    const isoA3 = feature?.properties?.ADM0_A3;
+    const featureKey = countryFeatureKeyForIso3(
+      typeof isoA3 === "string" ? isoA3 : undefined,
+      lookup
+    );
+    if (!featureKey) {
+      return;
+    }
+
+    const activeTarget =
+      typeof feature?.id === "string" || typeof feature?.id === "number"
+        ? {
+            sourceId: "dwik-base",
+            featureId: feature.id,
+            sourceLayer: "countries",
+          }
+        : undefined;
+    if (!activeTarget) {
+      console.warn(
+        `Country polygon ${isoA3} has no vector feature ID; selection state was not set.`
+      );
+    }
+    handleFeatureClick(featureKey, activeTarget);
+  });
+  attachLayerCursorInteractions(COUNTRY_AREA_LAYER_ID);
+
+  const attachLayerInteractions = (layerId: string) => {
+    map.on("click", layerId, (event) => {
+      const feature = event.features?.[0];
+      const featureKey = feature?.properties?.featureKey as
+        | FeatureKey
+        | undefined;
+      if (featureKey) {
+        handleFeatureClick(featureKey, {
+          sourceId: REGION_SOURCE_ID,
+          featureId: featureKey,
+        });
+      }
+    });
+
+    attachLayerCursorInteractions(layerId);
+  };
+
   attachLayerInteractions(REGION_LAYER_ID);
 
   map.on("zoomend", () => {

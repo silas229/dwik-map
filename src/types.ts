@@ -17,6 +17,7 @@ export interface OsmFeature {
   osmType: OSMType;
   level: VideoLevel;
   name: string;
+  isoA3?: string;
   center?: [number, number];
 }
 

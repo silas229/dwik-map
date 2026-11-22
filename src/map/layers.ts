@@ -1,4 +1,8 @@
-import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
+import type {
+  GeoJSONSource,
+  Map as MapLibreMap,
+  FilterSpecification,
+} from "maplibre-gl";
 import type {
   Feature,
   FeatureCollection,
@@ -8,10 +12,21 @@ import type {
 } from "geojson";
 import type { FeatureKey, VideoLookupMap } from "../types";
 
-export const COUNTRY_LAYER_ID = "dwik-countries-fill";
 export const REGION_LAYER_ID = "dwik-regions-fill";
-export const COUNTRY_SOURCE_ID = "dwik-countries";
 export const REGION_SOURCE_ID = "dwik-regions";
+export const COUNTRY_AREA_LAYER_ID = "wik-country-areas";
+const BASE_SOURCE_ID = "dwik-base";
+const BASE_COUNTRY_LAYER = "countries";
+const COUNTRY_PALETTE = [
+  "#F8B4B4",
+  "#FFD6A5",
+  "#FDFFB6",
+  "#CAFFBF",
+  "#9BF6FF",
+  "#A0C4FF",
+  "#BDB2FF",
+  "#FFC6FF",
+] as const;
 
 const EMPTY_FEATURE_COLLECTION: FeatureCollection<Geometry, GeoJsonProperties> =
   {
@@ -33,35 +48,7 @@ export const ZOOM_THRESHOLDS = {
 export const CITY_MARKER_THRESHOLD = ZOOM_THRESHOLDS.cities;
 
 export function ensureFeatureLayers(map: MapLibreMap) {
-  if (!map.getSource(COUNTRY_SOURCE_ID)) {
-    const fillColor = resolveCssToken(
-      "--dwik-country-fill",
-      "rgba(56, 189, 248, 0.3)"
-    );
-    const strokeColor = resolveCssToken(
-      "--dwik-country-outline",
-      "rgba(56, 189, 248, 0.9)"
-    );
-
-    map.addSource(COUNTRY_SOURCE_ID, {
-      type: "geojson",
-      promoteId: "id",
-      data: EMPTY_FEATURE_COLLECTION,
-    });
-
-    map.addLayer({
-      id: COUNTRY_LAYER_ID,
-      type: "circle",
-      source: COUNTRY_SOURCE_ID,
-      paint: {
-        "circle-color": fillColor,
-        "circle-stroke-color": strokeColor,
-        "circle-stroke-width": 2,
-        "circle-radius": 16,
-      },
-      layout: { visibility: "visible" },
-    });
-  }
+  ensureCountryAreaLayer(map);
 
   if (!map.getSource(REGION_SOURCE_ID)) {
     const fillColor = resolveCssToken(
@@ -94,12 +81,39 @@ export function ensureFeatureLayers(map: MapLibreMap) {
   }
 }
 
+function ensureCountryAreaLayer(map: MapLibreMap) {
+  if (map.getLayer(COUNTRY_AREA_LAYER_ID)) {
+    return;
+  }
+
+  const beforeLayer = map.getLayer("dwik-borders") ? "dwik-borders" : undefined;
+
+  map.addLayer(
+    {
+      id: COUNTRY_AREA_LAYER_ID,
+      type: "fill",
+      source: BASE_SOURCE_ID,
+      "source-layer": BASE_COUNTRY_LAYER,
+      paint: {
+        "fill-color": "rgba(0, 0, 0, 0)",
+        "fill-opacity": [
+          "case",
+          ["boolean", ["feature-state", "selected"], false],
+          0.55,
+          0.35,
+        ],
+      },
+      layout: {
+        visibility: "visible",
+      },
+      filter: ["==", ["get", "ADM0_A3"], ""],
+    },
+    beforeLayer
+  );
+}
+
 export function updateLayerVisibility(map: MapLibreMap) {
   const zoom = map.getZoom();
-
-  if (map.getLayer(COUNTRY_LAYER_ID)) {
-    map.setLayoutProperty(COUNTRY_LAYER_ID, "visibility", "visible");
-  }
 
   if (map.getLayer(REGION_LAYER_ID)) {
     const showRegions = zoom >= ZOOM_THRESHOLDS.regions;
@@ -113,7 +127,6 @@ export function updateLayerVisibility(map: MapLibreMap) {
 
 function toPointFeature(
   featureKey: FeatureKey,
-  level: "country" | "region",
   title: string,
   coordinates: [number, number]
 ): Feature<Point, GeoJsonProperties> {
@@ -126,7 +139,7 @@ function toPointFeature(
     },
     properties: {
       featureKey,
-      level,
+      level: "region",
       title,
     },
   };
@@ -136,41 +149,28 @@ export function updateFeatureData(
   map: MapLibreMap,
   groupedVideos: VideoLookupMap
 ) {
-  const countryFeatures: Feature<Point, GeoJsonProperties>[] = [];
   const regionFeatures: Feature<Point, GeoJsonProperties>[] = [];
+  const countryIsoA3s: string[] = [];
 
   groupedVideos.forEach((group, featureKey) => {
     const { feature } = group;
-    if (!feature.center) {
-      return;
-    }
-
     switch (feature.level) {
       case "country":
-        countryFeatures.push(
-          toPointFeature(featureKey, "country", feature.name, feature.center)
-        );
+        if (feature.osmType === "relation" && feature.isoA3) {
+          countryIsoA3s.push(feature.isoA3);
+        }
         break;
       case "region":
-        regionFeatures.push(
-          toPointFeature(featureKey, "region", feature.name, feature.center)
-        );
+        if (feature.center) {
+          regionFeatures.push(
+            toPointFeature(featureKey, feature.name, feature.center)
+          );
+        }
         break;
       default:
         break;
     }
   });
-
-  const countrySource = map.getSource(COUNTRY_SOURCE_ID) as
-    | GeoJSONSource
-    | undefined;
-  if (countrySource) {
-    const collection: FeatureCollection<Point, GeoJsonProperties> = {
-      type: "FeatureCollection",
-      features: countryFeatures,
-    };
-    countrySource.setData(collection);
-  }
 
   const regionSource = map.getSource(REGION_SOURCE_ID) as
     | GeoJSONSource
@@ -182,19 +182,73 @@ export function updateFeatureData(
     };
     regionSource.setData(collection);
   }
+
+  const uniqueCountryIsoA3s = Array.from(new Set(countryIsoA3s));
+  applyCountryAreaFilter(map, uniqueCountryIsoA3s);
+  if (map.getLayer(COUNTRY_AREA_LAYER_ID)) {
+    map.setPaintProperty(
+      COUNTRY_AREA_LAYER_ID,
+      "fill-color",
+      buildCountryColorExpression(uniqueCountryIsoA3s)
+    );
+  }
 }
 
-let activeFeature: { sourceId: string; id: FeatureKey } | undefined;
+export function countryColorForIso3(isoA3: string): string {
+  const hash = Array.from(isoA3).reduce(
+    (sum, character) => sum + character.charCodeAt(0),
+    0
+  );
+  return COUNTRY_PALETTE[hash % COUNTRY_PALETTE.length];
+}
+
+export function buildCountryColorExpression(codes: string[]): unknown[] {
+  return [
+    "match",
+    ["get", "ADM0_A3"],
+    ...codes.flatMap((code) => [code, countryColorForIso3(code)]),
+    "rgba(0, 0, 0, 0)",
+  ];
+}
+
+let activeFeature:
+  | { sourceId: string; sourceLayer?: string; id: string | number }
+  | undefined;
+
+function applyCountryAreaFilter(map: MapLibreMap, codes: string[]) {
+  if (!map.getLayer(COUNTRY_AREA_LAYER_ID)) {
+    return;
+  }
+
+  const filter: FilterSpecification = codes.length
+    ? ([
+        "match",
+        ["get", "ADM0_A3"],
+        codes,
+        true,
+        false,
+      ] as FilterSpecification)
+    : (["==", ["get", "ADM0_A3"], ""] as FilterSpecification);
+
+  map.setFilter(COUNTRY_AREA_LAYER_ID, filter);
+}
 
 export function setActiveFeature(
   map: MapLibreMap,
   sourceId: string,
-  featureId: FeatureKey
+  featureId: string | number,
+  sourceLayer?: string
 ) {
   if (activeFeature) {
     try {
       map.setFeatureState(
-        { source: activeFeature.sourceId, id: activeFeature.id },
+        {
+          source: activeFeature.sourceId,
+          ...(activeFeature.sourceLayer
+            ? { sourceLayer: activeFeature.sourceLayer }
+            : {}),
+          id: activeFeature.id,
+        },
         { selected: false }
       );
     } catch {
@@ -202,11 +256,15 @@ export function setActiveFeature(
     }
   }
 
-  activeFeature = { sourceId, id: featureId };
+  activeFeature = { sourceId, sourceLayer, id: featureId };
 
   try {
     map.setFeatureState(
-      { source: sourceId, id: featureId },
+      {
+        source: sourceId,
+        ...(sourceLayer ? { sourceLayer } : {}),
+        id: featureId,
+      },
       { selected: true }
     );
   } catch {
@@ -219,7 +277,13 @@ export function clearActiveFeature(map: MapLibreMap) {
 
   try {
     map.setFeatureState(
-      { source: activeFeature.sourceId, id: activeFeature.id },
+      {
+        source: activeFeature.sourceId,
+        ...(activeFeature.sourceLayer
+          ? { sourceLayer: activeFeature.sourceLayer }
+          : {}),
+        id: activeFeature.id,
+      },
       { selected: false }
     );
   } catch {

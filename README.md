@@ -21,7 +21,8 @@ npm run data:sync
 
 ```text
 ├── data/
-│   └── videos.json          # Primary dataset (OSM references + metadata)
+│   ├── videos.json           # Primary dataset (OSM references + metadata)
+│   └── country-iso-codes.json # OSM country relation IDs mapped to ISO-3
 ├── public/
 │   └── icons/               # Marker and UI assets surfaced to the map
 ├── src/
@@ -62,13 +63,14 @@ Entries with a shared `${osmType}:${osmId}` key become a playlist inside the mod
 ### Data sourcing
 
 - `data/video-locations.json` maps YouTube video ids to OSM identifiers, levels, and metadata (language, tags). Extend this file when new videos appear on the channel.
+- `data/country-iso-codes.json` maps country-level OSM relation IDs to ISO 3166-1 alpha-3 codes. The bundled vector source exposes these as `ADM0_A3`; add a verified mapping for each new country-level entry. The app does not match countries by name.
 - `scripts/generate-videos.ts` fetches the latest uploads via the YouTube Data API, merges them with the mapping file, and resolves the referenced OSM features through the OSMNames search API to obtain centroids. The script writes the result back to `data/videos.json`. All generated entries target YouTube playback.
 - OSMNames responses are cached in-memory during a single run to minimise duplicate lookups.
 
 ## Map behavior
 
 - Base style lives in `src/map/style.json` and renders MapLibre's demo vector tiles with water (#589ED5), land (#808080), and highlighted borders (#CBC9CA).
-- `layers.ts` registers GeoJSON sources for countries and regions; data is derived from the JSON dataset and rendered as circle highlights while true polygons are still pending.
+- `layers.ts` renders country-level entries as pastel fills on the bundled `countries` vector layer, joined through `ADM0_A3` and the explicit `data/country-iso-codes.json` mapping. The fill uses the same geometry as the basemap and is drawn below country borders. Regions remain GeoJSON circle highlights.
 - Zoom thresholds (`<4` countries only, `4–6.99` adds regions, `≥7` unlocks city markers) are enforced via `setLayoutProperty` and a shared `CITY_MARKER_THRESHOLD` constant. City markers use simple white DOM squares to match the minimalist base style.
 - `VideoModal` relies on the native `<dialog>` element, autoplays YouTube iframes (muted), and pauses playback on tab blur.
 
