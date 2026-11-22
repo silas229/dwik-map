@@ -106,7 +106,10 @@ Node.js 22. It does not sync the catalog or require API credentials.
 The Vite build uses relative asset paths, so it works at both the domain root
 and a repository subdirectory. Push the repository to GitHub and select
 **Settings → Pages → Build and deployment → GitHub Actions**. The Pages
-workflow deploys pushes to the default branch and can also be run manually.
+workflow builds and deploys only after CI succeeds for a push or manual CI run
+on the default branch. It checks out the exact commit verified by CI;
+pull-request CI runs do not deploy. To deploy manually, run the CI workflow
+on the default branch instead of starting Pages directly.
 
 ## Environment
 
