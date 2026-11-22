@@ -22,7 +22,10 @@ const query = {
 
 describe("createOsmFeatureResolver", () => {
   it("resolves the best matching OSMNames result", async () => {
-    const fetchImpl = vi.fn(async () => new Response(JSON.stringify([cityResult])));
+    const fetchImpl = vi.fn(
+      async (_input: RequestInfo | URL) =>
+        new Response(JSON.stringify([cityResult]))
+    );
     const resolve = createOsmFeatureResolver({
       apiKey: "test-key",
       baseUrl: "https://osmnames.test/",
