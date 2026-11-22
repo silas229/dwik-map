@@ -43,7 +43,7 @@ function resolveCssToken(name: string, fallback: string): string {
 
 export const ZOOM_THRESHOLDS = {
   regions: 4,
-  cities: 7,
+  cities: 5,
 } as const;
 
 export const CITY_MARKER_THRESHOLD = ZOOM_THRESHOLDS.cities;
@@ -54,11 +54,11 @@ export function ensureFeatureLayers(map: MapLibreMap) {
   if (!map.getSource(REGION_SOURCE_ID)) {
     const fillColor = resolveCssToken(
       "--dwik-region-fill",
-      "rgba(249, 115, 22, 0.3)"
+      "rgba(249, 115, 22, 0.3)",
     );
     const strokeColor = resolveCssToken(
       "--dwik-region-outline",
-      "rgba(249, 115, 22, 0.95)"
+      "rgba(249, 115, 22, 0.95)",
     );
 
     map.addSource(REGION_SOURCE_ID, {
@@ -111,7 +111,7 @@ function ensureCountryAreaLayer(map: MapLibreMap) {
       },
       filter: ["==", ["get", "ADM0_A3"], ""],
     },
-    beforeLayer
+    beforeLayer,
   );
 }
 
@@ -123,7 +123,7 @@ export function updateLayerVisibility(map: MapLibreMap) {
     map.setLayoutProperty(
       REGION_LAYER_ID,
       "visibility",
-      showRegions ? "visible" : "none"
+      showRegions ? "visible" : "none",
     );
   }
 }
@@ -131,7 +131,7 @@ export function updateLayerVisibility(map: MapLibreMap) {
 function toPointFeature(
   featureKey: FeatureKey,
   title: string,
-  coordinates: [number, number]
+  coordinates: [number, number],
 ): Feature<Point, GeoJsonProperties> {
   return {
     type: "Feature",
@@ -150,7 +150,7 @@ function toPointFeature(
 
 export function updateFeatureData(
   map: MapLibreMap,
-  groupedVideos: VideoLookupMap
+  groupedVideos: VideoLookupMap,
 ) {
   const regionFeatures: Feature<Point, GeoJsonProperties>[] = [];
   const countryIso3s: string[] = [];
@@ -166,7 +166,7 @@ export function updateFeatureData(
       case "region":
         if (isFeatureMappable(feature) && feature.center) {
           regionFeatures.push(
-            toPointFeature(featureKey, feature.name, feature.center)
+            toPointFeature(featureKey, feature.name, feature.center),
           );
         }
         break;
@@ -192,7 +192,7 @@ export function updateFeatureData(
     map.setPaintProperty(
       COUNTRY_AREA_LAYER_ID,
       "fill-color",
-      buildCountryColorExpression(uniqueCountryIso3s)
+      buildCountryColorExpression(uniqueCountryIso3s),
     );
   }
 }
@@ -200,7 +200,7 @@ export function updateFeatureData(
 export function countryColorForIso3(isoA3: string): string {
   const hash = Array.from(isoA3).reduce(
     (sum, character) => sum + character.charCodeAt(0),
-    0
+    0,
   );
   return COUNTRY_PALETTE[hash % COUNTRY_PALETTE.length];
 }
@@ -224,13 +224,7 @@ function applyCountryAreaFilter(map: MapLibreMap, codes: string[]) {
   }
 
   const filter: FilterSpecification = codes.length
-    ? ([
-        "match",
-        ["get", "ADM0_A3"],
-        codes,
-        true,
-        false,
-      ] as FilterSpecification)
+    ? (["match", ["get", "ADM0_A3"], codes, true, false] as FilterSpecification)
     : (["==", ["get", "ADM0_A3"], ""] as FilterSpecification);
 
   map.setFilter(COUNTRY_AREA_LAYER_ID, filter);
@@ -240,7 +234,7 @@ export function setActiveFeature(
   map: MapLibreMap,
   sourceId: string,
   featureId: string | number,
-  sourceLayer?: string
+  sourceLayer?: string,
 ) {
   if (activeFeature) {
     try {
@@ -252,7 +246,7 @@ export function setActiveFeature(
             : {}),
           id: activeFeature.id,
         },
-        { selected: false }
+        { selected: false },
       );
     } catch {
       // Feature might not exist yet; ignore.
@@ -268,7 +262,7 @@ export function setActiveFeature(
         ...(sourceLayer ? { sourceLayer } : {}),
         id: featureId,
       },
-      { selected: true }
+      { selected: true },
     );
   } catch {
     // Safe no-op until real geometry is loaded.
@@ -287,7 +281,7 @@ export function clearActiveFeature(map: MapLibreMap) {
           : {}),
         id: activeFeature.id,
       },
-      { selected: false }
+      { selected: false },
     );
   } catch {
     // ignore

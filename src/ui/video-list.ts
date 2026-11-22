@@ -17,7 +17,10 @@ interface ListEntry {
   continent?: string;
 }
 
-export function listVideos(groups: readonly LoadedFeatureVideos[], options: ListOptions): ListEntry[] {
+export function listVideos(
+  groups: readonly LoadedFeatureVideos[],
+  options: ListOptions,
+): ListEntry[] {
   const countryNames = new Map<string, string>();
   groups.forEach(({ feature }) => {
     if (feature.level === "country" && feature.countryIso3) {
@@ -25,39 +28,70 @@ export function listVideos(groups: readonly LoadedFeatureVideos[], options: List
     }
   });
   const query = options.query.trim().toLocaleLowerCase("de");
-  const entries = groups.flatMap((group) => {
-    const feature = group.feature;
-    const broad = feature.level === "world" || feature.level === "continent";
-    if (options.unmappedOnly && isFeatureMappable(feature)) return [];
-    const country = !broad && feature.countryIso3
-      ? countryName(feature.countryIso3) ?? countryNames.get(feature.countryIso3) ?? feature.countryIso3
-      : undefined;
-    const continent = feature.level === "world" ? undefined : continentName(feature.continent);
-    return group.videos.map((video, index) => ({ group, video, index, country, continent }));
-  }).filter(({ group, video, country, continent }) =>
-    [video.title, video.description, group.feature.name, featureName(group.feature), country, continent,
-      group.feature.level === "world" ? undefined : group.feature.continent]
-      .some(value => value?.toLocaleLowerCase("de").includes(query))
-  );
+  const entries = groups
+    .flatMap((group) => {
+      const feature = group.feature;
+      const broad = feature.level === "world" || feature.level === "continent";
+      if (options.unmappedOnly && isFeatureMappable(feature)) return [];
+      const country =
+        !broad && feature.countryIso3
+          ? (countryName(feature.countryIso3) ??
+            countryNames.get(feature.countryIso3) ??
+            feature.countryIso3)
+          : undefined;
+      const continent =
+        feature.level === "world"
+          ? undefined
+          : continentName(feature.continent);
+      return group.videos.map((video, index) => ({
+        group,
+        video,
+        index,
+        country,
+        continent,
+      }));
+    })
+    .filter(({ group, video, country, continent }) =>
+      [
+        video.title,
+        video.description,
+        group.feature.name,
+        featureName(group.feature),
+        country,
+        continent,
+        group.feature.level === "world" ? undefined : group.feature.continent,
+      ].some((value) => value?.toLocaleLowerCase("de").includes(query)),
+    );
   const compare = (a: string | undefined, b: string | undefined) =>
     a && b ? a.localeCompare(b, "de") : a ? -1 : b ? 1 : 0;
   return entries.sort((a, b) => {
     if (options.sort === "date") {
       const dateA = Date.parse(a.video.publishedAt ?? "");
       const dateB = Date.parse(b.video.publishedAt ?? "");
-      return (Number.isFinite(dateB) ? dateB : -Infinity) - (Number.isFinite(dateA) ? dateA : -Infinity) || 0;
+      return (
+        (Number.isFinite(dateB) ? dateB : -Infinity) -
+          (Number.isFinite(dateA) ? dateA : -Infinity) || 0
+      );
     }
     if (options.sort === "continent") return compare(a.continent, b.continent);
-    const rank = (entry: ListEntry) => entry.country ? 0
-      : entry.group.feature.level === "world" || entry.group.feature.level === "continent" ? 1 : 2;
-    return rank(a) - rank(b) || compare(a.country, b.country)
-      || (rank(a) === 1 ? compare(a.continent, b.continent) : 0);
+    const rank = (entry: ListEntry) =>
+      entry.country
+        ? 0
+        : entry.group.feature.level === "world" ||
+            entry.group.feature.level === "continent"
+          ? 1
+          : 2;
+    return (
+      rank(a) - rank(b) ||
+      compare(a.country, b.country) ||
+      (rank(a) === 1 ? compare(a.continent, b.continent) : 0)
+    );
   });
 }
 
 export function createVideoList(
   groups: readonly LoadedFeatureVideos[],
-  onSelect: (group: LoadedFeatureVideos, index: number) => void
+  onSelect: (group: LoadedFeatureVideos, index: number) => void,
 ): HTMLElement {
   const aside = document.createElement("aside");
   aside.className = "video-library";
@@ -90,14 +124,22 @@ export function createVideoList(
   const sortLabel = document.createElement("label");
   sortLabel.textContent = "Sortieren nach";
   const sort = document.createElement("select");
-  for (const [value, label] of [["country", "Land"], ["continent", "Kontinent"], ["date", "Uploaddatum (neueste zuerst)"]]) {
+  for (const [value, label] of [
+    ["date", "Uploaddatum (neueste zuerst)"],
+    ["country", "Land"],
+    ["continent", "Kontinent"],
+  ]) {
     const option = document.createElement("option");
     option.value = value;
     option.textContent = label;
     sort.append(option);
   }
   const savedSort = readPreference(preferenceKeys.listSort);
-  if (savedSort === "country" || savedSort === "continent" || savedSort === "date") {
+  if (
+    savedSort === "date" ||
+    savedSort === "country" ||
+    savedSort === "continent"
+  ) {
     sort.value = savedSort;
   }
   sortLabel.append(sort);
@@ -105,14 +147,23 @@ export function createVideoList(
   filterLabel.className = "video-library__filter";
   const filter = document.createElement("input");
   filter.type = "checkbox";
-  filterLabel.append(filter, document.createTextNode(" Nur Videos, die nicht auf der Karte angezeigt werden"));
+  filterLabel.append(
+    filter,
+    document.createTextNode(
+      " Nur Videos, die nicht auf der Karte angezeigt werden",
+    ),
+  );
   const count = document.createElement("p");
   count.className = "video-library__count";
   count.setAttribute("aria-live", "polite");
   const list = document.createElement("ul");
   list.className = "video-library__list";
   const render = () => {
-    const entries = listVideos(groups, { query: search.value, sort: sort.value as SortOrder, unmappedOnly: filter.checked });
+    const entries = listVideos(groups, {
+      query: search.value,
+      sort: sort.value as SortOrder,
+      unmappedOnly: filter.checked,
+    });
     count.textContent = `${entries.length} ${entries.length === 1 ? "Video" : "Videos"}`;
     list.replaceChildren();
     entries.forEach(({ group, video, index, country, continent }) => {
@@ -123,9 +174,18 @@ export function createVideoList(
       const title = document.createElement("strong");
       title.textContent = video.title;
       const location = document.createElement("span");
-      location.textContent = [featureName(group.feature), country, continent].filter((value, i, all) => value && all.indexOf(value) === i).join(" · ")
-        + (!country && group.feature.level !== "world" && group.feature.level !== "continent" ? " · Land unbekannt" : "")
-        + (!continent && group.feature.level !== "world" ? " · Kontinent unbekannt" : "");
+      location.textContent =
+        [featureName(group.feature), country, continent]
+          .filter((value, i, all) => value && all.indexOf(value) === i)
+          .join(" · ") +
+        (!country &&
+        group.feature.level !== "world" &&
+        group.feature.level !== "continent"
+          ? " · Land unbekannt"
+          : "") +
+        (!continent && group.feature.level !== "world"
+          ? " · Kontinent unbekannt"
+          : "");
       const date = document.createElement("span");
       const timestamp = Date.parse(video.publishedAt ?? "");
       date.textContent = Number.isFinite(timestamp)
