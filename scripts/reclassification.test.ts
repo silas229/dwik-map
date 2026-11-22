@@ -1,6 +1,13 @@
 // @vitest-environment node
 import { randomUUID } from "node:crypto";
-import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import {
+  mkdir,
+  readFile,
+  readdir,
+  rename,
+  rm,
+  writeFile,
+} from "node:fs/promises";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -19,6 +26,15 @@ import {
   type ReclassificationServices,
   type VideoClassification,
 } from "./reclassification";
+
+vi.mock("node:fs/promises", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("node:fs/promises")>();
+  return {
+    ...actual,
+    writeFile: vi.fn(actual.writeFile),
+    rename: vi.fn(actual.rename),
+  };
+});
 
 type LegacyVideo = VideoEntry & {
   youtubeVideoId: string;
@@ -94,6 +110,10 @@ const mappedClassification: VideoClassification = {
 const temporaryDirectories: string[] = [];
 
 afterEach(async () => {
+  const actual =
+    await vi.importActual<typeof import("node:fs/promises")>("node:fs/promises");
+  vi.mocked(writeFile).mockReset().mockImplementation(actual.writeFile);
+  vi.mocked(rename).mockReset().mockImplementation(actual.rename);
   await Promise.all(
     temporaryDirectories.splice(0).map((directory) =>
       rm(directory, { recursive: true, force: true })
@@ -196,12 +216,53 @@ describe("reclassifyCatalog", () => {
     const unresolved = services(mappedClassification, null);
 
     await expect(reclassifyCatalog(groups, classifierFailure)).rejects.toThrow(
-      "classifier failed"
+      /abcdefghijk.*classifier failed/i
     );
     await expect(reclassifyCatalog(groups, unresolved)).rejects.toThrow(
       /could not resolve/i
     );
     expect(groups).toEqual(before);
+  });
+
+  it("includes the video ID and preserves the cause when classification throws", async () => {
+    const failure = new Error("classifier unavailable");
+    const api: ReclassificationServices = {
+      classify: vi.fn(async () => {
+        throw failure;
+      }),
+      resolveOsmFeature: vi.fn(async () => null),
+    };
+
+    await expect(reclassifyCatalog(legacyGroups(), api)).rejects.toMatchObject({
+      message: expect.stringMatching(/abcdefghijk.*classifier unavailable/i),
+      cause: failure,
+    });
+  });
+
+  it("includes the video ID and preserves the cause when OSM resolution throws", async () => {
+    const failure = new Error("OSM service unavailable");
+    const api: ReclassificationServices = {
+      classify: vi.fn(async () => mappedClassification),
+      resolveOsmFeature: vi.fn(async () => {
+        throw failure;
+      }),
+    };
+
+    await expect(reclassifyCatalog(legacyGroups(), api)).rejects.toMatchObject({
+      message: expect.stringMatching(/abcdefghijk.*OSM service unavailable/i),
+      cause: failure,
+    });
+  });
+
+  it("includes the video ID when the classifier returns an invalid shape", async () => {
+    const api = services(
+      { level: "city", name: "" } as unknown as VideoClassification
+    );
+
+    await expect(reclassifyCatalog(legacyGroups(), api)).rejects.toThrow(
+      /abcdefghijk.*invalid.*classification/i
+    );
+    expect(api.resolveOsmFeature).not.toHaveBeenCalled();
   });
 
   it("isolates input groups from a classifier that mutates its arguments and fails", async () => {
@@ -271,7 +332,9 @@ describe("validateReclassifiedCatalog", () => {
       osmType: "relation",
     });
 
-    await expect(reclassifyCatalog(before, api)).rejects.toThrow(/level/i);
+    await expect(reclassifyCatalog(before, api)).rejects.toThrow(
+      /abcdefghijk.*level/i
+    );
   });
 
   it("rejects inconsistent country or continent metadata for one OSM key", async () => {
@@ -302,7 +365,7 @@ describe("validateReclassifiedCatalog", () => {
     };
 
     await expect(reclassifyCatalog(groups, api)).rejects.toThrow(
-      /country\/continent metadata/i
+      /lmnopqrstuv.*country\/continent metadata/i
     );
   });
 
@@ -377,6 +440,35 @@ describe("writeReclassifiedCatalog", () => {
     expect(await readFile(target, "utf8")).toBe(original);
     expect(await readdir(directory)).toEqual(["videos.json"]);
   });
+
+  it.each(["write", "rename"] as const)(
+    "leaves existing file bytes unchanged when atomic %s fails",
+    async (failure) => {
+      const actual =
+        await vi.importActual<typeof import("node:fs/promises")>("node:fs/promises");
+      const { directory, target, original } = await createCatalogFile();
+      const strictResult: FeatureVideos[] = [
+        { feature: mappedFeature(), videos: [strictVideo("abcdefghijk")] },
+      ];
+      vi.mocked(writeFile).mockImplementation(async (...args) => {
+        await actual.writeFile(...args);
+        if (failure === "write") throw new Error("write failed");
+      });
+      vi.mocked(rename).mockImplementation(async (...args) => {
+        if (failure === "rename") {
+          throw Object.assign(new Error("rename failed"), { code: "EEXIST" });
+        }
+        await actual.rename(...args);
+      });
+
+      await expect(
+        writeReclassifiedCatalog(target, legacyGroups(), strictResult)
+      ).rejects.toThrow(`${failure} failed`);
+
+      expect(await readFile(target, "utf8")).toBe(original);
+      expect(await readdir(directory)).toEqual(["videos.json"]);
+    }
+  );
 
   it("atomically replaces the file with the validated strict catalog", async () => {
     const { directory, target } = await createCatalogFile();

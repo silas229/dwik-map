@@ -11,7 +11,7 @@ import {
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { writeCatalogAtomic } from "./generate-videos";
+import { writeJsonAtomic } from "./write-json-atomic";
 
 vi.mock("node:fs/promises", async (importOriginal) => {
   const actual = await importOriginal<typeof import("node:fs/promises")>();
@@ -32,7 +32,7 @@ afterEach(async () => {
   await rm(directory, { recursive: true, force: true });
 });
 
-describe("writeCatalogAtomic", () => {
+describe("writeJsonAtomic", () => {
   it.each(["write", "rename"] as const)(
     "preserves the original and cleans up after a %s failure",
     async (failure) => {
@@ -51,7 +51,7 @@ describe("writeCatalogAtomic", () => {
         await actual.rename(...args);
       });
 
-      await expect(writeCatalogAtomic(target, [])).rejects.toThrow(
+      await expect(writeJsonAtomic(target, [])).rejects.toThrow(
         `${failure} failed`
       );
       expect(await readFile(target, "utf8")).toBe(original);
@@ -67,7 +67,7 @@ describe("writeCatalogAtomic", () => {
     vi.mocked(writeFile).mockImplementation(actual.writeFile);
     vi.mocked(rename).mockImplementation(actual.rename);
 
-    await writeCatalogAtomic(target, []);
+    await writeJsonAtomic(target, []);
     expect(await readFile(target, "utf8")).toBe("[]\n");
     expect(await readdir(directory)).toEqual(["videos.json"]);
   });

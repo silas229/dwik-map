@@ -1,7 +1,4 @@
-import { randomUUID } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
-import { rename, rm, writeFile } from "node:fs/promises";
-import path from "node:path";
 
 import { featureKeyFor } from "../src/data/feature-key";
 import type {
@@ -17,6 +14,7 @@ import type {
   VideoEntry,
 } from "../src/types";
 import type { OsmFeatureQuery } from "./osmnames";
+import { writeJsonAtomic } from "./write-json-atomic";
 
 export type VideoClassification =
   | { level: "world"; name: string }
@@ -69,6 +67,48 @@ function isMappedLevel(value: unknown): value is MappedVideoLevel {
   return (
     typeof value === "string" &&
     MAPPED_LEVELS.includes(value as MappedVideoLevel)
+  );
+}
+
+function hasOnlyFields(
+  record: Record<string, unknown>,
+  allowedFields: readonly string[]
+): boolean {
+  return Object.keys(record).every((key) => allowedFields.includes(key));
+}
+
+function isVideoClassification(value: unknown): value is VideoClassification {
+  if (!isRecord(value) || typeof value.name !== "string" || !value.name.trim()) {
+    return false;
+  }
+
+  if (value.level === "world") {
+    return hasOnlyFields(value, ["level", "name"]);
+  }
+  if (value.level === "continent") {
+    return (
+      isContinent(value.continent) &&
+      hasOnlyFields(value, ["level", "name", "continent"])
+    );
+  }
+  return (
+    isMappedLevel(value.level) &&
+    typeof value.searchQuery === "string" &&
+    value.searchQuery.trim().length > 0 &&
+    typeof value.countryIso3 === "string" &&
+    /^[A-Z]{3}$/.test(value.countryIso3) &&
+    isContinent(value.continent) &&
+    (value.countryCode === undefined ||
+      (typeof value.countryCode === "string" &&
+        /^[A-Za-z]{2}$/.test(value.countryCode))) &&
+    hasOnlyFields(value, [
+      "level",
+      "name",
+      "searchQuery",
+      "countryIso3",
+      "continent",
+      "countryCode",
+    ])
   );
 }
 
@@ -229,16 +269,20 @@ function copyFeature(
   resolved: OsmFeature,
   classification: Extract<VideoClassification, { level: MappedVideoLevel }>
 ): MappedFeature {
+  const feature = {
+    ...resolved,
+    countryIso3: classification.countryIso3,
+    continent: classification.continent,
+  };
+  if (!featureShapeIsValid(feature)) {
+    throw new Error("Invalid OSM feature shape");
+  }
   if (resolved.level !== classification.level) {
     throw new Error(
       `Resolved OSM feature level ${resolved.level} does not match requested level ${classification.level}`
     );
   }
-  return {
-    ...resolved,
-    countryIso3: classification.countryIso3,
-    continent: classification.continent,
-  };
+  return feature;
 }
 
 function assertCompatibleFeature(
@@ -280,58 +324,67 @@ export async function reclassifyCatalog(
 
   for (const group of groups) {
     for (const inputVideo of group.videos) {
-      const currentFeature = structuredClone(
-        group.feature
-      ) as RuntimeGeographicFeature;
-      const classification = await services.classify(
-        structuredClone(inputVideo),
-        currentFeature
-      );
-      let feature: GeographicFeature;
+      try {
+        const currentFeature = structuredClone(
+          group.feature
+        ) as RuntimeGeographicFeature;
+        const classification: unknown = await services.classify(
+          structuredClone(inputVideo),
+          currentFeature
+        );
+        if (!isVideoClassification(classification)) {
+          throw new Error("Invalid geographic classification shape");
+        }
 
-      switch (classification.level) {
-        case "world":
-          feature = { level: "world", name: classification.name };
-          break;
-        case "continent":
-          feature = {
-            level: "continent",
-            name: classification.name,
-            continent: classification.continent,
-          };
-          break;
-        case "country":
-        case "region":
-        case "city": {
-          const query: OsmFeatureQuery = {
-            searchQuery: classification.searchQuery,
-            name: classification.name,
-            level: classification.level,
-            countryCode: classification.countryCode,
-          };
-          const resolved = await services.resolveOsmFeature(query);
-          if (!resolved) {
-            throw new Error(
-              `Could not resolve OSM feature for video ${inputVideo.id}`
-            );
+        let feature: GeographicFeature;
+        switch (classification.level) {
+          case "world":
+            feature = { level: "world", name: classification.name };
+            break;
+          case "continent":
+            feature = {
+              level: "continent",
+              name: classification.name,
+              continent: classification.continent,
+            };
+            break;
+          case "country":
+          case "region":
+          case "city": {
+            const query: OsmFeatureQuery = {
+              searchQuery: classification.searchQuery,
+              name: classification.name,
+              level: classification.level,
+              countryCode: classification.countryCode,
+            };
+            const resolved = await services.resolveOsmFeature(query);
+            if (!resolved) {
+              throw new Error("Could not resolve OSM feature");
+            }
+            feature = copyFeature(resolved, classification);
+            break;
           }
-          feature = copyFeature(resolved, classification);
-          break;
         }
-      }
 
-      const key = featureKeyFor(feature);
-      const existing = outputByKey.get(key);
-      if (existing) {
-        if (feature.level !== "world" && feature.level !== "continent") {
-          assertCompatibleFeature(existing.feature, feature);
+        const key = featureKeyFor(feature);
+        const existing = outputByKey.get(key);
+        if (existing) {
+          if (feature.level !== "world" && feature.level !== "continent") {
+            assertCompatibleFeature(existing.feature, feature);
+          }
+          existing.videos.push(copyWithoutLegacyYoutubeId(inputVideo));
+        } else {
+          outputByKey.set(key, {
+            feature,
+            videos: [copyWithoutLegacyYoutubeId(inputVideo)],
+          });
         }
-        existing.videos.push(copyWithoutLegacyYoutubeId(inputVideo));
-      } else {
-        outputByKey.set(key, {
-          feature,
-          videos: [copyWithoutLegacyYoutubeId(inputVideo)],
-        });
+      } catch (cause) {
+        const detail = cause instanceof Error ? cause.message : String(cause);
+        throw new Error(
+          `Failed to reclassify video ${inputVideo.id}: ${detail}`,
+          { cause }
+        );
       }
     }
   }
@@ -361,29 +414,5 @@ export async function writeReclassifiedCatalog(
   after: FeatureVideos[]
 ): Promise<void> {
   validateReclassifiedCatalog(before, after);
-
-  const content = `${JSON.stringify(after, null, 2)}\n`;
-  const tempPath = path.join(
-    path.dirname(outputPath),
-    `.${path.basename(outputPath)}.${randomUUID()}.tmp`
-  );
-  let writeCompleted = false;
-  try {
-    await writeFile(tempPath, content, { encoding: "utf-8", flag: "wx" });
-    writeCompleted = true;
-    await rename(tempPath, outputPath);
-  } catch (error) {
-    if (
-      writeCompleted ||
-      !(
-        error &&
-        typeof error === "object" &&
-        "code" in error &&
-        error.code === "EEXIST"
-      )
-    ) {
-      await rm(tempPath, { force: true });
-    }
-    throw error;
-  }
+  await writeJsonAtomic(outputPath, after);
 }

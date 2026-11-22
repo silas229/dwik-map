@@ -1,5 +1,4 @@
-import { randomUUID } from "node:crypto";
-import { readFile, rename, rm, writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -11,6 +10,7 @@ import type {
 import { syncVideoCatalog } from "./catalog-sync";
 import type { CatalogVideo, VideoClassification } from "./catalog-sync";
 import { createOsmFeatureResolver } from "./osmnames";
+import { writeJsonAtomic } from "./write-json-atomic";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -285,30 +285,7 @@ export async function writeCatalogAtomic(
   outputPath: string,
   groups: VideoDatasetGroup[]
 ): Promise<void> {
-  const content = `${JSON.stringify(groups, null, 2)}\n`;
-  const tempPath = path.join(
-    path.dirname(outputPath),
-    `.${path.basename(outputPath)}.${randomUUID()}.tmp`
-  );
-  let writeCompleted = false;
-  try {
-    await writeFile(tempPath, content, { encoding: "utf-8", flag: "wx" });
-    writeCompleted = true;
-    await rename(tempPath, outputPath);
-  } catch (error) {
-    if (
-      writeCompleted ||
-      !(
-        error &&
-        typeof error === "object" &&
-        "code" in error &&
-        error.code === "EEXIST"
-      )
-    ) {
-      await rm(tempPath, { force: true });
-    }
-    throw error;
-  }
+  await writeJsonAtomic(outputPath, groups);
 }
 
 async function run(): Promise<void> {
