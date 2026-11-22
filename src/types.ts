@@ -1,6 +1,25 @@
 export type OSMType = "relation" | "way" | "node";
 
-export type VideoLevel = "country" | "region" | "city";
+export type VideoLevel =
+  | "world"
+  | "continent"
+  | "country"
+  | "region"
+  | "city";
+
+export type MappedVideoLevel = Extract<
+  VideoLevel,
+  "country" | "region" | "city"
+>;
+
+export type Continent =
+  | "Africa"
+  | "Antarctica"
+  | "Asia"
+  | "Europe"
+  | "North America"
+  | "Oceania"
+  | "South America";
 
 export interface VideoEntry {
   id: string;
@@ -15,19 +34,50 @@ export interface VideoEntry {
 export interface OsmFeature {
   osmId: string;
   osmType: OSMType;
-  level: VideoLevel;
+  level: MappedVideoLevel;
   name: string;
-  isoA3?: string;
   center?: [number, number];
 }
 
-export type FeatureKey = `${OSMType}:${string}`;
+export interface MappedFeature extends OsmFeature {
+  countryIso3: string;
+  continent: Continent;
+}
+
+export type GeographicFeature =
+  | MappedFeature
+  | { level: "continent"; name: string; continent: Continent }
+  | { level: "world"; name: string };
+
+export type FeatureKey =
+  | `${OSMType}:${string}`
+  | "scope:world"
+  | `scope:continent:${Continent}`;
 
 export interface FeatureVideos {
-  feature: OsmFeature;
+  feature: GeographicFeature;
+  videos: VideoEntry[];
+}
+
+export type LegacyMappedFeature = OsmFeature & {
+  countryIso3?: string;
+  continent?: Continent;
+};
+
+export interface LegacyFeatureVideos {
+  feature: LegacyMappedFeature;
+  videos: VideoEntry[];
+}
+
+export type VideoDatasetGroup = FeatureVideos | LegacyFeatureVideos;
+
+export type RuntimeGeographicFeature = GeographicFeature | LegacyMappedFeature;
+
+export interface LoadedFeatureVideos {
+  feature: RuntimeGeographicFeature;
   videos: VideoEntry[];
 }
 
 export type VideoLibrary = FeatureVideos[];
 
-export type VideoLookupMap = Map<FeatureKey, FeatureVideos>;
+export type VideoLookupMap = Map<FeatureKey, LoadedFeatureVideos>;

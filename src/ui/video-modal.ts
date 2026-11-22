@@ -1,4 +1,4 @@
-import type { FeatureVideos, VideoEntry } from "../types";
+import type { LoadedFeatureVideos, VideoEntry } from "../types";
 
 interface VideoModalOptions {
   onClose?: () => void;
@@ -15,7 +15,7 @@ export class VideoModal {
   private videos: VideoEntry[] = [];
   private activeIndex = 0;
   private opts: VideoModalOptions;
-  private group: FeatureVideos | null = null;
+  private group: LoadedFeatureVideos | null = null;
 
   constructor(options: VideoModalOptions = {}) {
     this.opts = options;
@@ -79,7 +79,7 @@ export class VideoModal {
     this.opts.onClose = handler;
   }
 
-  open(group: FeatureVideos, initialIndex = 0) {
+  open(group: LoadedFeatureVideos, initialIndex = 0) {
     if (!group.videos.length) {
       throw new Error("Cannot open video modal with no videos");
     }

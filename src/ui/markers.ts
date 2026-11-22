@@ -1,5 +1,5 @@
 import maplibregl, { type Map as MapLibreMap, type Marker } from "maplibre-gl";
-import type { FeatureKey, FeatureVideos } from "../types";
+import type { FeatureKey, LoadedFeatureVideos } from "../types";
 
 export interface MarkerHandle {
   key: FeatureKey;
@@ -18,7 +18,7 @@ function createMarkerElement(title: string): HTMLElement {
 
 export function createCityMarkers(
   map: MapLibreMap,
-  groupedVideos: Map<FeatureKey, FeatureVideos>,
+  groupedVideos: Map<FeatureKey, LoadedFeatureVideos>,
   onSelect: MarkerSelectHandler
 ): MarkerHandle[] {
   const handles: MarkerHandle[] = [];

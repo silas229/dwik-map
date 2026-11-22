@@ -1,4 +1,10 @@
-import type { FeatureKey, FeatureVideos, VideoLookupMap } from "../types";
+import { featureKeyFor } from "./feature-key";
+import type {
+  FeatureKey,
+  LoadedFeatureVideos,
+  VideoDatasetGroup,
+  VideoLookupMap,
+} from "../types";
 
 const videosDataUrl = new URL("../../data/videos.json", import.meta.url);
 const countryIsoCodesUrl = new URL(
@@ -6,7 +12,7 @@ const countryIsoCodesUrl = new URL(
   import.meta.url
 );
 
-export async function loadVideos(): Promise<FeatureVideos[]> {
+export async function loadVideos(): Promise<LoadedFeatureVideos[]> {
   const [videosResponse, isoCodesResponse] = await Promise.all([
     fetch(videosDataUrl.href),
     fetch(countryIsoCodesUrl.href),
@@ -23,11 +29,11 @@ export async function loadVideos(): Promise<FeatureVideos[]> {
   }
 
   const [groups, rawIsoCodes] = await Promise.all([
-    videosResponse.json() as Promise<FeatureVideos[]>,
+    videosResponse.json() as Promise<VideoDatasetGroup[]>,
     isoCodesResponse.json() as Promise<unknown>,
   ]);
   const countryIsoCodes = parseCountryIsoCodes(rawIsoCodes);
-  const codesByIsoA3 = new Map<string, string>();
+  const countryOsmIdsByIso3 = new Map<string, string>();
 
   return groups.map((group) => {
     const { feature } = group;
@@ -35,40 +41,55 @@ export async function loadVideos(): Promise<FeatureVideos[]> {
       return group;
     }
 
-    const isoA3 =
+    const verifiedIso3 =
       feature.osmType === "relation"
         ? countryIsoCodes[feature.osmId]
         : undefined;
-    if (!isoA3) {
+    const suppliedIso3 = feature.countryIso3;
+    if (suppliedIso3 && !/^[A-Z]{3}$/.test(suppliedIso3)) {
+      throw new Error(
+        `Invalid country ISO-3 code ${suppliedIso3} for ${feature.osmType}:${feature.osmId}.`
+      );
+    }
+    if (suppliedIso3 && verifiedIso3 && suppliedIso3 !== verifiedIso3) {
+      throw new Error(
+        `Country feature ${feature.osmType}:${feature.osmId} countryIso3 ${suppliedIso3} does not match verified relation mapping ${verifiedIso3}.`
+      );
+    }
+
+    const countryIso3 = suppliedIso3 ?? verifiedIso3;
+    if (!countryIso3) {
       console.warn(
         `No ISO-3 mapping for country feature ${feature.osmType}:${feature.osmId} (${feature.name}); polygon highlight skipped.`
       );
       return group;
     }
 
-    const previousOsmId = codesByIsoA3.get(isoA3);
+    const previousOsmId = countryOsmIdsByIso3.get(countryIso3);
     if (previousOsmId && previousOsmId !== feature.osmId) {
       throw new Error(
-        `Country features ${previousOsmId} and ${feature.osmId} both map to ISO-3 code ${isoA3}.`
+        `Country features ${previousOsmId} and ${feature.osmId} both map to ISO-3 code ${countryIso3}.`
       );
     }
-    codesByIsoA3.set(isoA3, feature.osmId);
+    countryOsmIdsByIso3.set(countryIso3, feature.osmId);
 
     return {
       ...group,
       feature: {
         ...feature,
-        isoA3,
+        countryIso3,
       },
     };
   });
 }
 
-export function buildVideoLookup(groups: FeatureVideos[]): VideoLookupMap {
+export function buildVideoLookup(
+  groups: readonly (VideoDatasetGroup | LoadedFeatureVideos)[]
+): VideoLookupMap {
   const lookup: VideoLookupMap = new Map();
 
   for (const group of groups) {
-    const key: FeatureKey = `${group.feature.osmType}:${group.feature.osmId}`;
+    const key = featureKeyFor(group.feature);
     lookup.set(key, group);
   }
 
@@ -76,15 +97,18 @@ export function buildVideoLookup(groups: FeatureVideos[]): VideoLookupMap {
 }
 
 export function countryFeatureKeyForIso3(
-  isoA3: string | undefined,
+  countryIso3: string | undefined,
   groupedVideos: VideoLookupMap
 ): FeatureKey | undefined {
-  if (!isoA3) {
+  if (!countryIso3) {
     return undefined;
   }
 
   for (const [featureKey, group] of groupedVideos) {
-    if (group.feature.level === "country" && group.feature.isoA3 === isoA3) {
+    if (
+      group.feature.level === "country" &&
+      group.feature.countryIso3 === countryIso3
+    ) {
       return featureKey;
     }
   }

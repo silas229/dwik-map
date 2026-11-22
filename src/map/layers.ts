@@ -150,14 +150,14 @@ export function updateFeatureData(
   groupedVideos: VideoLookupMap
 ) {
   const regionFeatures: Feature<Point, GeoJsonProperties>[] = [];
-  const countryIsoA3s: string[] = [];
+  const countryIso3s: string[] = [];
 
   groupedVideos.forEach((group, featureKey) => {
     const { feature } = group;
     switch (feature.level) {
       case "country":
-        if (feature.osmType === "relation" && feature.isoA3) {
-          countryIsoA3s.push(feature.isoA3);
+        if (feature.countryIso3) {
+          countryIso3s.push(feature.countryIso3);
         }
         break;
       case "region":
@@ -183,13 +183,13 @@ export function updateFeatureData(
     regionSource.setData(collection);
   }
 
-  const uniqueCountryIsoA3s = Array.from(new Set(countryIsoA3s));
-  applyCountryAreaFilter(map, uniqueCountryIsoA3s);
+  const uniqueCountryIso3s = Array.from(new Set(countryIso3s));
+  applyCountryAreaFilter(map, uniqueCountryIso3s);
   if (map.getLayer(COUNTRY_AREA_LAYER_ID)) {
     map.setPaintProperty(
       COUNTRY_AREA_LAYER_ID,
       "fill-color",
-      buildCountryColorExpression(uniqueCountryIsoA3s)
+      buildCountryColorExpression(uniqueCountryIso3s)
     );
   }
 }

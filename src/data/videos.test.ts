@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import videosJson from "../../data/videos.json?raw";
+import countryIsoCodesJson from "../../data/country-iso-codes.json?raw";
 import type { Map as MapLibreMap, GeoJSONSource } from "maplibre-gl";
 import type { FeatureCollection, Point } from "geojson";
 
@@ -36,7 +37,8 @@ const sampleGroups: FeatureVideos[] = [
       osmType: "relation",
       level: "country",
       name: "Sample Country",
-      isoA3: "AFG",
+      countryIso3: "AFG",
+      continent: "Asia",
       center: [10, 20],
     },
     videos: [
@@ -55,6 +57,8 @@ const sampleGroups: FeatureVideos[] = [
       osmType: "relation",
       level: "city",
       name: "Sample City",
+      countryIso3: "AFG",
+      continent: "Asia",
       center: [30, 40],
     },
     videos: [
@@ -73,6 +77,8 @@ const sampleGroups: FeatureVideos[] = [
       osmType: "relation",
       level: "region",
       name: "Sample Region",
+      countryIso3: "AFG",
+      continent: "Asia",
       center: [50, 60],
     },
     videos: [
@@ -101,18 +107,114 @@ describe("buildVideoLookup", () => {
     expect(lookup.get("relation:100")?.videos).toHaveLength(1);
     expect(lookup.get("relation:300")?.videos).toHaveLength(2);
   });
+
+  it("uses stable synthetic keys for world and continent scopes", () => {
+    const broadGroups: FeatureVideos[] = [
+      {
+        feature: { level: "world", name: "World" },
+        videos: [createVideo({ id: "world111111" })],
+      },
+      {
+        feature: {
+          level: "continent",
+          name: "Europe",
+          continent: "Europe",
+        },
+        videos: [createVideo({ id: "europe11111" })],
+      },
+    ];
+
+    const lookup = buildVideoLookup(broadGroups);
+    expect(lookup.get("scope:world")?.videos).toHaveLength(1);
+    expect(lookup.get("scope:continent:Europe")?.videos).toHaveLength(1);
+  });
 });
 
-it("classifies Germany as a country for polygon highlighting", () => {
-  const groups = JSON.parse(videosJson) as FeatureVideos[];
-  const germany = groups.find(
-    ({ feature }) =>
-      feature.osmType === "relation" && feature.osmId === "51477"
-  );
+describe("loadVideos", () => {
+  it("resolves Germany's country polygon from the actual legacy dataset", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const body = String(input).endsWith("country-iso-codes.json")
+        ? JSON.parse(countryIsoCodesJson)
+        : JSON.parse(videosJson);
+      return new Response(JSON.stringify(body), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
 
-  expect(germany?.feature).toMatchObject({
-    level: "country",
-    name: "Germany",
+    try {
+      const groups = await loadVideos();
+      const germany = groups.find(
+        ({ feature }) =>
+          feature.level === "country" &&
+          feature.osmType === "relation" &&
+          feature.osmId === "51477"
+      );
+
+      expect(germany?.feature).toMatchObject({
+        level: "country",
+        name: "Germany",
+        countryIso3: "DEU",
+      });
+      expect(
+        germany && Reflect.get(germany.feature, "continent")
+      ).toBeUndefined();
+      expect(
+        buildVideoLookup(groups).get("relation:51477")?.feature
+      ).toMatchObject({
+        countryIso3: "DEU",
+      });
+      const setFilter = vi.fn();
+      const mapStub = {
+        getSource: vi.fn(() => undefined),
+        getLayer: vi.fn((id: string) =>
+          id === COUNTRY_AREA_LAYER_ID ? {} : undefined
+        ),
+        setFilter,
+        setPaintProperty: vi.fn(),
+      } as unknown as MapLibreMap;
+      updateFeatureData(mapStub, buildVideoLookup(groups));
+      const [[, countryFilter]] = setFilter.mock.calls as unknown as [
+        [string, unknown[]],
+      ];
+      expect(countryFilter).toEqual([
+        "match",
+        ["get", "ADM0_A3"],
+        expect.arrayContaining(["DEU"]),
+        true,
+        false,
+      ]);
+    } finally {
+      warning.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("rejects a country ISO-3 value that disagrees with its verified relation", async () => {
+    const inputGroups = structuredClone(sampleGroups);
+    const countryFeature = inputGroups[0].feature;
+    if (countryFeature.level !== "country") {
+      throw new Error("Missing country fixture");
+    }
+    countryFeature.countryIso3 = "DEU";
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const body = String(input).endsWith("country-iso-codes.json")
+        ? { "100": "AFG" }
+        : inputGroups;
+      return new Response(JSON.stringify(body), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    try {
+      await expect(loadVideos()).rejects.toThrow(/does not match.*AFG/i);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
 
@@ -164,7 +266,22 @@ describe("updateFeatureData", () => {
       setPaintProperty: vi.fn(),
     } as unknown as MapLibreMap;
 
-    const lookup = buildVideoLookup(structuredClone(sampleGroups));
+    const broadGroups: FeatureVideos[] = [
+      ...structuredClone(sampleGroups),
+      {
+        feature: { level: "world", name: "World" },
+        videos: [createVideo({ id: "world111111" })],
+      },
+      {
+        feature: {
+          level: "continent",
+          name: "Europe",
+          continent: "Europe",
+        },
+        videos: [createVideo({ id: "europe11111" })],
+      },
+    ];
+    const lookup = buildVideoLookup(broadGroups);
     updateFeatureData(mapStub, lookup);
 
     expect(regionSource.setData).toHaveBeenCalledTimes(1);
@@ -184,13 +301,19 @@ describe("updateFeatureData", () => {
       "fill-color",
       ["match", ["get", "ADM0_A3"], "AFG", "#BDB2FF", "rgba(0, 0, 0, 0)"]
     );
+    expect(regionCollection.features).toHaveLength(1);
+    expect(regionCollection.features[0].id).toBe("relation:300");
   });
 
   it("loads the explicit ISO-3 mapping onto country features only", async () => {
     const inputGroups = structuredClone(sampleGroups);
-    inputGroups[0].feature.osmId = "303427";
-    Reflect.deleteProperty(inputGroups[0].feature, "isoA3");
-    Reflect.deleteProperty(inputGroups[2].feature, "isoA3");
+    const countryFeature = inputGroups[0].feature;
+    if (countryFeature.level !== "country") {
+      throw new Error("Missing country fixture");
+    }
+    countryFeature.osmId = "303427";
+    Reflect.deleteProperty(countryFeature, "countryIso3");
+    Reflect.deleteProperty(inputGroups[2].feature, "countryIso3");
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const body = String(input).endsWith("country-iso-codes.json")
         ? { "303427": "AFG" }
@@ -205,8 +328,8 @@ describe("updateFeatureData", () => {
     try {
       const groups = await loadVideos();
 
-      expect(Reflect.get(groups[0].feature, "isoA3")).toBe("AFG");
-      expect(Reflect.get(groups[2].feature, "isoA3")).toBeUndefined();
+      expect(Reflect.get(groups[0].feature, "countryIso3")).toBe("AFG");
+      expect(Reflect.get(groups[2].feature, "countryIso3")).toBeUndefined();
     } finally {
       vi.unstubAllGlobals();
     }
@@ -225,12 +348,6 @@ describe("updateFeatureData", () => {
     if (!helper) return;
 
     const lookup = buildVideoLookup(structuredClone(sampleGroups));
-    const regionFeature = lookup.get("relation:300")?.feature;
-    if (!regionFeature) {
-      throw new Error("Missing region fixture");
-    }
-    regionFeature.isoA3 = "JPN";
-
     expect(helper("AFG", lookup)).toBe("relation:100");
     expect(helper("JPN", lookup)).toBeUndefined();
     expect(helper("XXX", lookup)).toBeUndefined();
