@@ -1,4 +1,5 @@
 import type { LoadedFeatureVideos, VideoEntry } from "../types";
+import { buildYouTubeEmbedUrl } from "./youtube-embed";
 
 interface VideoModalOptions {
   onClose?: () => void;
@@ -147,7 +148,7 @@ export class VideoModal {
     this.mediaContainer.innerHTML = "";
 
     const iframe = document.createElement("iframe");
-    iframe.src = this.buildYouTubeEmbedUrl(video);
+    iframe.src = buildYouTubeEmbedUrl(video.id);
     iframe.title = video.title;
     iframe.allowFullscreen = true;
     iframe.loading = "lazy";
@@ -157,42 +158,6 @@ export class VideoModal {
 
     this.mediaContainer.append(iframe);
     this.currentMediaEl = iframe;
-  }
-
-  private buildYouTubeEmbedUrl(video: VideoEntry): string {
-    const defaultUrl = video.videoUrl;
-
-    const resolveFromVideoId = (videoId: string | undefined) =>
-      `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&rel=0`;
-
-    if (video.youtubeVideoId) {
-      return resolveFromVideoId(video.youtubeVideoId);
-    }
-
-    try {
-      const url = new URL(video.videoUrl);
-
-      if (url.hostname === "youtu.be") {
-        const candidate = url.pathname.replace(/^\//, "");
-        if (candidate) {
-          return resolveFromVideoId(candidate);
-        }
-      }
-
-      const vParam = url.searchParams.get("v");
-      if (vParam) {
-        return resolveFromVideoId(vParam);
-      }
-
-      const embedMatch = url.pathname.match(/\/embed\/([^/?]+)/);
-      if (embedMatch) {
-        return resolveFromVideoId(embedMatch[1]);
-      }
-    } catch {
-      return defaultUrl;
-    }
-
-    return defaultUrl;
   }
 
   private stopActiveMedia() {

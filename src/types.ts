@@ -28,7 +28,6 @@ export interface VideoEntry {
   videoUrl: string;
   thumbnail: string;
   publishedAt?: string;
-  youtubeVideoId?: string;
 }
 
 export interface OsmFeature {

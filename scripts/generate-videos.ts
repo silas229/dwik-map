@@ -267,7 +267,6 @@ function toVideoEntry(video: YouTubeVideo): VideoEntry {
     description: video.description,
     videoUrl: `https://www.youtube.com/watch?v=${video.id}`,
     thumbnail: video.thumbnail,
-    youtubeVideoId: video.id,
     publishedAt: video.publishedAt,
   };
 }
