@@ -1,9 +1,21 @@
 import type {
   Continent,
+  MappedVideoLevel,
   RuntimeGeographicFeature,
   VideoEntry,
 } from "../src/types";
-import type { VideoClassification } from "./reclassification";
+
+export type VideoClassification =
+  | { level: "world"; name: string }
+  | { level: "continent"; name: string; continent: Continent }
+  | {
+      level: MappedVideoLevel;
+      name: string;
+      searchQuery: string;
+      countryIso3: string;
+      continent: Continent;
+      countryCode?: string;
+    };
 
 export interface VideoClassifierOptions {
   apiKey: string;
