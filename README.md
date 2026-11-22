@@ -2,6 +2,8 @@
 
 Curated video explorer layered on top of an interactive MapLibre map. Countries, regions, and cities unlock playlists that play inline inside a reusable modal component.
 
+The videos shown are from the YouTube channel [Die Welt in Karten](https://www.youtube.com/@dieweltinkarten). This is an independent, unofficial project and is not affiliated with or endorsed by the channel or its creators.
+
 ## Quick start
 
 ```bash
@@ -36,6 +38,7 @@ npm run data:sync
 │   │   └── video-modal.ts   # Native dialog modal with playlist swapping
 │   ├── types.ts             # Shared TypeScript types (VideoEntry, FeatureKey, etc.)
 │   └── main.ts              # Bootstraps MapLibre, wires data + UI interactions
+├── index.html              # Page shell and video-library template
 └── README.md
 ```
 
@@ -86,11 +89,17 @@ rendered on the map.
 
 ## Testing
 
-Vitest is installed. Add suites under `src/**/*.test.ts` to cover grouping logic and layer visibility helpers. Run tests with:
+Vitest covers catalog integrity, geographic mapping, UI interactions, saved
+preferences, YouTube consent, and deployment asset paths. Run the complete
+suite once with:
 
 ```bash
-npm run test
+npm run test -- --run
 ```
+
+The [CI workflow](.github/workflows/ci.yml) runs all tests and the
+TypeScript/production build on pushes, pull requests, and manual runs using
+Node.js 22. It does not sync the catalog or require API credentials.
 
 ## GitHub Pages
 
