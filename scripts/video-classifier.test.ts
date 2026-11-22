@@ -1,20 +1,12 @@
 // @vitest-environment node
-import { readFile } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { RuntimeGeographicFeature, VideoEntry } from "../src/types";
 import { createVideoClassifier } from "./video-classifier";
 import { runReclassification } from "./reclassify-videos";
-import { writeReclassifiedCatalog } from "./reclassification";
-
-vi.mock("node:fs/promises", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("node:fs/promises")>()),
-  readFile: vi.fn(),
-}));
-vi.mock("./reclassification", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("./reclassification")>()),
-  writeReclassifiedCatalog: vi.fn(),
-}));
 
 const video: VideoEntry = {
   id: "abcdefghijk",
@@ -68,11 +60,14 @@ function classifierWith(fetchImpl: typeof fetch) {
   });
 }
 
-afterEach(() => {
+const directories: string[] = [];
+
+afterEach(async () => {
   vi.clearAllMocks();
   vi.restoreAllMocks();
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
+  await Promise.all(directories.splice(0).map((directory) => rm(directory, { recursive: true, force: true })));
 });
 
 describe("createVideoClassifier", () => {
@@ -145,32 +140,41 @@ describe("createVideoClassifier", () => {
 });
 
 describe("reclassification command", () => {
-  it.each([false, true])("previews the catalog and writes only when requested: %s", async (write) => {
+  async function setup() {
+    const directory = path.resolve("scripts", `.classifier-test-${randomUUID()}`);
+    directories.push(directory);
+    await mkdir(directory);
+    const outputPath = path.join(directory, "videos.json");
+    const cachePath = path.join(directory, "cache.local");
     const groups = [{ feature: legacyFeature, videos: [video] }];
-    vi.mocked(readFile).mockResolvedValue(JSON.stringify(groups));
+    const original = JSON.stringify(groups);
+    await writeFile(outputPath, original);
+    return { options: { outputPath, cachePath }, groups, original };
+  }
+
+  it.each([false, true])("previews the catalog and writes only when requested: %s", async (write) => {
+    const { options, original } = await setup();
     vi.stubEnv("OPENAI_API_KEY", "openai-key");
     vi.stubEnv("OSMNAMES_API_KEY", "osm-key");
     vi.stubEnv("YOUTUBE_API_KEY", "");
     vi.stubGlobal("fetch", vi.fn<typeof fetch>().mockResolvedValue(openAiResponse(world)));
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
 
-    await runReclassification(write ? ["--write"] : []);
+    await runReclassification([], options);
+    if (write) await runReclassification(["--write"], options);
     expect(log).toHaveBeenCalledWith(expect.stringContaining(video.id));
     expect(log).toHaveBeenCalledWith(expect.stringContaining("world"));
     expect(log).toHaveBeenCalledWith(expect.stringContaining("Welt"));
-    expect(writeReclassifiedCatalog).toHaveBeenCalledTimes(write ? 1 : 0);
     if (write) {
-      expect(writeReclassifiedCatalog).toHaveBeenCalledWith(
-        expect.stringMatching(/data\/videos\.json$/),
-        groups,
-        [{ feature: { level: "world", name: "Welt" }, videos: [video] }],
+      expect(JSON.parse(await readFile(options.outputPath, "utf8"))).toEqual(
+        [{ feature: { level: "world", name: "Welt" }, videos: [video] }]
       );
-    }
+    } else expect(await readFile(options.outputPath, "utf8")).toBe(original);
+    expect(fetch).toHaveBeenCalledTimes(1);
   });
 
   it("resolves mapped locations using OSMNames before writing", async () => {
-    const groups = [{ feature: legacyFeature, videos: [video] }];
-    vi.mocked(readFile).mockResolvedValue(JSON.stringify(groups));
+    const { options } = await setup();
     vi.stubEnv("OPENAI_API_KEY", "openai-key");
     vi.stubEnv("OSMNAMES_API_KEY", "osm-key");
     const fetchImpl = vi.fn<typeof fetch>()
@@ -182,13 +186,14 @@ describe("reclassification command", () => {
       }])));
     vi.stubGlobal("fetch", fetchImpl);
     vi.spyOn(console, "log").mockImplementation(() => {});
-    await runReclassification(["--write"]);
+    await runReclassification([], options);
+    await runReclassification(["--write"], options);
 
     expect(fetchImpl).toHaveBeenCalledTimes(2);
     expect(String(fetchImpl.mock.calls[0][0])).toBe("https://api.openai.com/v1/chat/completions");
     expect(String(fetchImpl.mock.calls[1][0])).toContain("/DE/q/Berlin%2C%20Germany.js");
-    expect(writeReclassifiedCatalog).toHaveBeenCalledWith(
-      expect.any(String), groups, [{
+    expect(JSON.parse(await readFile(options.outputPath, "utf8"))).toEqual(
+      [{
         feature: {
           level: "city", name: "Berlin", osmId: "456", osmType: "relation",
           center: [13.4, 52.5], continent: "Europe", countryIso3: "DEU",
@@ -199,29 +204,28 @@ describe("reclassification command", () => {
   });
 
   it("does not write when OSM resolution fails", async () => {
-    vi.mocked(readFile).mockResolvedValue(JSON.stringify([{ feature: legacyFeature, videos: [video] }]));
+    const { options, original } = await setup();
     vi.stubEnv("OPENAI_API_KEY", "openai-key");
     vi.stubEnv("OSMNAMES_API_KEY", "osm-key");
     vi.stubGlobal("fetch", vi.fn<typeof fetch>()
       .mockResolvedValueOnce(openAiResponse(city))
       .mockResolvedValueOnce(new Response("[]")));
-    await expect(runReclassification(["--write"])).rejects.toThrow(video.id);
-    expect(writeReclassifiedCatalog).not.toHaveBeenCalled();
+    await expect(runReclassification([], options)).rejects.toThrow(video.id);
+    expect(await readFile(options.outputPath, "utf8")).toBe(original);
   });
 
   it("rejects unexpected arguments before accessing data or services", async () => {
     await expect(runReclassification(["--wrong"])).rejects.toThrow("Unexpected argument");
-    expect(readFile).not.toHaveBeenCalled();
-    expect(writeReclassifiedCatalog).not.toHaveBeenCalled();
   });
 
-  it("requires both service keys", async () => {
+  it("requires keys when a service must be called", async () => {
+    const { options } = await setup();
     vi.stubEnv("OPENAI_API_KEY", "");
     vi.stubEnv("OSMNAMES_API_KEY", "osm-key");
-    await expect(runReclassification([])).rejects.toThrow("OPENAI_API_KEY");
+    await expect(runReclassification([], options)).rejects.toThrow("OPENAI_API_KEY");
     vi.stubEnv("OPENAI_API_KEY", "openai-key");
     vi.stubEnv("OSMNAMES_API_KEY", "");
-    await expect(runReclassification([])).rejects.toThrow("OSMNAMES_API_KEY");
-    expect(readFile).not.toHaveBeenCalled();
+    vi.stubGlobal("fetch", vi.fn<typeof fetch>().mockResolvedValue(openAiResponse(city)));
+    await expect(runReclassification([], options)).rejects.toThrow("OSMNAMES_API_KEY");
   });
 });

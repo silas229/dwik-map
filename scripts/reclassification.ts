@@ -77,7 +77,7 @@ function hasOnlyFields(
   return Object.keys(record).every((key) => allowedFields.includes(key));
 }
 
-function isVideoClassification(value: unknown): value is VideoClassification {
+export function isVideoClassification(value: unknown): value is VideoClassification {
   if (!isRecord(value) || typeof value.name !== "string" || !value.name.trim()) {
     return false;
   }
@@ -285,6 +285,12 @@ function copyFeature(
   return feature;
 }
 
+export function isValidResolvedFeature(value: unknown): value is OsmFeature {
+  if (!isRecord(value) || !isMappedLevel(value.level)) return false;
+  if (!hasOnlyFields(value, ["level", "name", "osmId", "osmType", "center"])) return false;
+  return featureShapeIsValid({ ...value, countryIso3: "DEU", continent: "Europe" });
+}
+
 function assertCompatibleFeature(
   existing: GeographicFeature | LegacyMappedFeature,
   incoming: MappedFeature
@@ -321,6 +327,7 @@ export async function reclassifyCatalog(
     ReturnType<typeof featureKeyFor>,
     FeatureVideos
   >();
+  const failures: Error[] = [];
 
   for (const group of groups) {
     for (const inputVideo of group.videos) {
@@ -381,12 +388,17 @@ export async function reclassifyCatalog(
         }
       } catch (cause) {
         const detail = cause instanceof Error ? cause.message : String(cause);
-        throw new Error(
+        failures.push(new Error(
           `Failed to reclassify video ${inputVideo.id}: ${detail}`,
           { cause }
-        );
+        ));
       }
     }
+  }
+
+  if (failures.length === 1) throw failures[0];
+  if (failures.length > 1) {
+    throw new AggregateError(failures, failures.map((failure) => failure.message).join("\n"));
   }
 
   const result = [...outputByKey.values()];
@@ -411,8 +423,16 @@ export function parseWriteFlag(args: string[]): boolean {
 export async function writeReclassifiedCatalog(
   outputPath: string,
   before: VideoDatasetGroup[],
-  after: FeatureVideos[]
+  after: FeatureVideos[],
+  sourceBytes?: Buffer
 ): Promise<void> {
   validateReclassifiedCatalog(before, after);
-  await writeJsonAtomic(outputPath, after);
+  await writeJsonAtomic(outputPath, after, {
+    beforeRename: sourceBytes ? async () => {
+      const { readFile } = await import("node:fs/promises");
+      if (!(await readFile(outputPath)).equals(sourceBytes)) {
+        throw new Error("Catalog changed during reclassification; refusing to overwrite");
+      }
+    } : undefined,
+  });
 }

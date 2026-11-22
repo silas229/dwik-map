@@ -31,6 +31,9 @@ const schema = {
     countryCode: { anyOf: [{ type: "string", pattern: "^[A-Za-z]{2}$" }, { type: "null" }] },
   },
 };
+const model = "gpt-5-nano";
+const systemPrompt = "Klassifiziere das wichtigste geografische Thema dieses Videos als world, continent, country, region oder city. Nutze Titel und Beschreibung; der bisherige Ort ist nur ein Hinweis und kann falsch sein. Gib einen deutschen Namen an. Für world setze continent, countryIso3, searchQuery und countryCode auf null. Für continent gib den kanonischen englischen Kontinent an und setze die übrigen Felder auf null. Für country, region und city gib den Kontinent, ISO-3166-1-Alpha-3-Code und eine eindeutige OSMNames-Suchanfrage an; countryCode ist ein optionaler ISO-Alpha-2-Code oder null.";
+export const classifierCacheVersion = { model, schema, systemPrompt, version: 1 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -91,7 +94,7 @@ export function createVideoClassifier(
           Authorization: `Bearer ${options.apiKey}`,
         },
         body: JSON.stringify({
-          model: "gpt-5-nano",
+          model,
           response_format: {
             type: "json_schema",
             json_schema: { name: "video_geography", strict: true, schema },
@@ -99,7 +102,7 @@ export function createVideoClassifier(
           messages: [
             {
               role: "system",
-              content: "Klassifiziere das wichtigste geografische Thema dieses Videos als world, continent, country, region oder city. Nutze Titel und Beschreibung; der bisherige Ort ist nur ein Hinweis und kann falsch sein. Gib einen deutschen Namen an. Für world setze continent, countryIso3, searchQuery und countryCode auf null. Für continent gib den kanonischen englischen Kontinent an und setze die übrigen Felder auf null. Für country, region und city gib den Kontinent, ISO-3166-1-Alpha-3-Code und eine eindeutige OSMNames-Suchanfrage an; countryCode ist ein optionaler ISO-Alpha-2-Code oder null.",
+              content: systemPrompt,
             },
             {
               role: "user",

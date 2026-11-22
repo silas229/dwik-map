@@ -78,12 +78,34 @@ the YouTube feed. Set `OPENAI_API_KEY` and `OSMNAMES_API_KEY`, then run:
 
 ```bash
 npm run data:reclassify           # Preview; does not write
-npm run data:reclassify -- --write # Reclassify and atomically replace the catalog
+npm run data:reclassify -- --write # Write the validated preview, without API calls
 ```
 
-The write command runs classification again; it does not reuse the preview.
-Both commands stop on a classification or resolution error. Before writing,
-the command validates video IDs and preserves video metadata, removing the
+Successful classifications and OSM resolutions are saved incrementally in
+the Git-ignored `data/reclassification-cache.local` (owner-only permissions).
+The cache stores geographic results and hashes, not API keys or raw video
+metadata. Input, model, schema, prompt and endpoint changes invalidate the
+relevant entries. A preview reports every failed video and exits nonzero
+without changing the catalog; rerun it to retry failures while reusing successes.
+Corrupt or unreadable cache files cause an explicit error and are not replaced.
+
+Review the complete preview before `--write`. The write requires a successful
+preview for the exact source bytes and configuration, reconstructs and checks
+the same validated result from the cache without calling services, and checks
+the source again immediately before atomic replacement. Do not edit the catalog
+or run concurrent reclassification processes during a write; the final check
+and filesystem rename cannot be an indivisible compare-and-swap.
+
+To retry an incorrect cached classification or resolution, stop any running
+reclassification process, remove the cache, then run and review a new preview:
+
+```bash
+rm -f -- data/reclassification-cache.local
+npm run data:reclassify
+```
+
+This clears all cached successes, so the next preview repeats API requests.
+Before writing, the command validates video IDs and preserves video metadata, removing the
 legacy duplicate `youtubeVideoId`. Each mapped result requires an ISO-3
 country code and one of `Africa`, `Antarctica`, `Asia`, `Europe`,
 `North America`, `Oceania`, or `South America`; `world` and `continent`

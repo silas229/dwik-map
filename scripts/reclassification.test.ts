@@ -6,6 +6,7 @@ import {
   readdir,
   rename,
   rm,
+  stat,
   writeFile,
 } from "node:fs/promises";
 import path from "node:path";
@@ -26,6 +27,7 @@ import {
   type ReclassificationServices,
   type VideoClassification,
 } from "./reclassification";
+import { runReclassification } from "./reclassify-videos";
 
 vi.mock("node:fs/promises", async (importOriginal) => {
   const actual = await importOriginal<typeof import("node:fs/promises")>();
@@ -98,7 +100,7 @@ const services = (
   resolveOsmFeature: vi.fn(async () => resolved),
 });
 
-const mappedClassification: VideoClassification = {
+const mappedClassification: Extract<VideoClassification, { level: "city" | "region" | "country" }> = {
   level: "city",
   name: "New city",
   searchQuery: "New city, Germany",
@@ -439,6 +441,153 @@ describe("writeReclassifiedCatalog", () => {
 
     expect(await readFile(target, "utf8")).toBe(original);
     expect(await readdir(directory)).toEqual(["videos.json"]);
+  });
+
+  describe("resumable reclassification", () => {
+    async function setup() {
+      const directory = path.resolve("scripts", `.reclassification-test-${randomUUID()}`);
+      temporaryDirectories.push(directory);
+      await mkdir(directory);
+      const outputPath = path.join(directory, "videos.json");
+      const cachePath = path.join(directory, "cache.local");
+      const original = JSON.stringify(legacyGroups([
+        video("abcdefghijk"), video("lmnopqrstuv"), video("12345678901"),
+      ]), null, 2) + "\n";
+      await writeFile(outputPath, original);
+      const classify = vi.fn(async (entry: VideoEntry): Promise<VideoClassification> => ({
+        ...mappedClassification,
+        searchQuery: entry.id,
+        name: entry.id,
+      }));
+      let failing = true;
+      const resolveOsmFeature = vi.fn(async (query: { searchQuery: string }): Promise<OsmFeature> => {
+        if (failing && query.searchQuery !== "abcdefghijk") {
+          throw new Error(`OSM failure ${query.searchQuery}`);
+        }
+        return { level: "city" as const, name: query.searchQuery, osmId: String(query.searchQuery === "abcdefghijk" ? 1 : query.searchQuery === "lmnopqrstuv" ? 2 : 3), osmType: "node" as const };
+      });
+      const options = {
+        outputPath, cachePath,
+        services: { classify, resolveOsmFeature },
+        classifierEndpoint: "https://classifier.example",
+        osmEndpoint: "https://osm.example",
+      };
+      return { outputPath, cachePath, original, classify, resolveOsmFeature, options, succeed: () => { failing = false; } };
+    }
+
+    it("reports all failures, resumes individual successes, and writes the validated preview without API calls", async () => {
+      const fixture = await setup();
+      await expect(runReclassification([], fixture.options)).rejects.toThrow(
+        /lmnopqrstuv.*OSM failure[\s\S]*12345678901.*OSM failure/
+      );
+      expect(await readFile(fixture.outputPath, "utf8")).toBe(fixture.original);
+      expect(fixture.classify).toHaveBeenCalledTimes(3);
+      fixture.succeed();
+      await runReclassification([], fixture.options);
+      expect(fixture.classify).toHaveBeenCalledTimes(3);
+      expect(fixture.resolveOsmFeature).toHaveBeenCalledTimes(5);
+      await runReclassification(["--write"], fixture.options);
+      expect(fixture.classify).toHaveBeenCalledTimes(3);
+      expect(fixture.resolveOsmFeature).toHaveBeenCalledTimes(5);
+      expect(JSON.parse(await readFile(fixture.outputPath, "utf8")).flatMap((g: FeatureVideos) => g.videos).length).toBe(3);
+      const cache = await readFile(fixture.cachePath, "utf8");
+      expect(cache).not.toContain("Description abcdefghijk");
+    });
+
+    it("invalidates cache on changed inputs or endpoints and requires a fresh preview to write", async () => {
+      const fixture = await setup();
+      fixture.succeed();
+      await runReclassification([], fixture.options);
+      const groups = JSON.parse(fixture.original) as VideoDatasetGroup[];
+      groups[0].videos[0].title = "changed";
+      await writeFile(fixture.outputPath, JSON.stringify(groups));
+      await expect(runReclassification(["--write"], fixture.options)).rejects.toThrow(/preview/i);
+      await runReclassification([], fixture.options);
+      expect(fixture.classify).toHaveBeenCalledTimes(4);
+      await runReclassification([], { ...fixture.options, classifierEndpoint: "https://other.example" });
+      expect(fixture.classify).toHaveBeenCalledTimes(7);
+      await runReclassification([], { ...fixture.options, osmEndpoint: "https://other-osm.example" });
+      expect(fixture.resolveOsmFeature).toHaveBeenCalledTimes(6);
+      groups[0].feature.name = "changed current location";
+      await writeFile(fixture.outputPath, JSON.stringify(groups));
+      await runReclassification([], fixture.options);
+      expect(fixture.classify).toHaveBeenCalledTimes(10);
+    });
+
+    it("rejects a corrupt cache rather than discarding it", async () => {
+      const fixture = await setup();
+      await writeFile(fixture.cachePath, "{broken");
+      await expect(runReclassification([], fixture.options)).rejects.toThrow(/cache/i);
+      expect(await readFile(fixture.cachePath, "utf8")).toBe("{broken");
+      expect(fixture.classify).not.toHaveBeenCalled();
+    });
+
+    it("rejects a modified cached result instead of writing a different preview", async () => {
+      const fixture = await setup();
+      fixture.succeed();
+      await runReclassification([], fixture.options);
+      const cache = JSON.parse(await readFile(fixture.cachePath, "utf8"));
+      const key = Object.keys(cache.classifications)[0];
+      cache.classifications[key].name = "Altered";
+      await writeFile(fixture.cachePath, JSON.stringify(cache));
+      await expect(runReclassification(["--write"], fixture.options)).rejects.toThrow(/preview/i);
+      expect(await readFile(fixture.outputPath, "utf8")).toBe(fixture.original);
+    });
+
+    it("retries failed classifications but reuses other successes", async () => {
+      const fixture = await setup();
+      fixture.succeed();
+      fixture.classify.mockImplementationOnce(async () => { throw new Error("classifier unavailable"); });
+      await expect(runReclassification([], fixture.options)).rejects.toThrow(/abcdefghijk.*classifier unavailable/);
+      expect(fixture.classify).toHaveBeenCalledTimes(3);
+      await runReclassification([], fixture.options);
+      expect(fixture.classify).toHaveBeenCalledTimes(4);
+      expect(fixture.resolveOsmFeature).toHaveBeenCalledTimes(3);
+    });
+
+    it("does not cache invalid resolved fields and uses private file permissions", async () => {
+      const fixture = await setup();
+      fixture.succeed();
+      fixture.resolveOsmFeature.mockResolvedValueOnce({
+        level: "city", name: "bad", osmId: "5", osmType: "node",
+        countryIso3: "FRA",
+      } as OsmFeature);
+      await expect(runReclassification([], fixture.options)).rejects.toThrow(/abcdefghijk.*invalid osm/i);
+      expect((await stat(fixture.cachePath)).mode & 0o777).toBe(0o600);
+      await runReclassification([], fixture.options);
+      expect(fixture.resolveOsmFeature).toHaveBeenCalledTimes(4);
+    });
+
+    it("preserves the previous cache when an atomic cache replacement fails", async () => {
+      const fixture = await setup();
+      await expect(runReclassification([], fixture.options)).rejects.toThrow(/OSM failure/);
+      const previous = await readFile(fixture.cachePath, "utf8");
+      fixture.succeed();
+      const actual = await vi.importActual<typeof import("node:fs/promises")>("node:fs/promises");
+      vi.mocked(rename).mockImplementation(async (...args) => {
+        if (String(args[1]) === fixture.cachePath) throw new Error("cache disk failure");
+        await actual.rename(...args);
+      });
+      await expect(runReclassification([], fixture.options)).rejects.toThrow(/cache disk failure/);
+      expect(await readFile(fixture.cachePath, "utf8")).toBe(previous);
+      expect(await readFile(fixture.outputPath, "utf8")).toBe(fixture.original);
+    });
+
+    it("does not overwrite a catalog changed while classification runs", async () => {
+      const fixture = await setup();
+      fixture.succeed();
+      await runReclassification([], fixture.options);
+      const modified = fixture.original + " ";
+      const actual = await vi.importActual<typeof import("node:fs/promises")>("node:fs/promises");
+      vi.mocked(writeFile).mockImplementation(async (...args) => {
+        await actual.writeFile(...args);
+        if (String(args[0]).includes(".videos.json.")) {
+          await actual.writeFile(fixture.outputPath, modified);
+        }
+      });
+      await expect(runReclassification(["--write"], fixture.options)).rejects.toThrow(/catalog.*changed/i);
+      expect(await readFile(fixture.outputPath, "utf8")).toBe(modified);
+    });
   });
 
   it.each(["write", "rename"] as const)(

@@ -4,7 +4,8 @@ import path from "node:path";
 
 export async function writeJsonAtomic(
   outputPath: string,
-  value: unknown
+  value: unknown,
+  options: { mode?: number; beforeRename?: () => Promise<void> } = {}
 ): Promise<void> {
   const content = `${JSON.stringify(value, null, 2)}\n`;
   const tempPath = path.join(
@@ -13,8 +14,9 @@ export async function writeJsonAtomic(
   );
   let writeCompleted = false;
   try {
-    await writeFile(tempPath, content, { encoding: "utf-8", flag: "wx" });
+    await writeFile(tempPath, content, { encoding: "utf-8", flag: "wx", mode: options.mode });
     writeCompleted = true;
+    await options.beforeRename?.();
     await rename(tempPath, outputPath);
   } catch (error) {
     if (
