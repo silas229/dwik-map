@@ -22,6 +22,7 @@ import type {
 import {
   parseWriteFlag,
   reclassifyCatalog,
+  validateCountryMappings,
   validateReclassifiedCatalog,
   writeReclassifiedCatalog,
   type ReclassificationServices,
@@ -131,11 +132,25 @@ describe("reclassifyCatalog", () => {
 
     expect(result).toEqual([
       {
-        feature: { level: "world", name: "World" },
+        feature: { level: "world", name: "Welt" },
         videos: [expect.objectContaining({ id: "abcdefghijk" })],
       },
     ]);
     expect(api.resolveOsmFeature).not.toHaveBeenCalled();
+  });
+
+  it("uses a neutral shared name when several global topics are grouped", async () => {
+    const groups = legacyGroups([video("abcdefghijk"), video("lmnopqrstuv")]);
+    const api: ReclassificationServices = {
+      classify: async (entry) => ({
+        level: "world",
+        name: entry.id === "abcdefghijk" ? "Weltraumbahnhöfe" : "Atommächte",
+      }),
+      resolveOsmFeature: vi.fn(async () => null),
+    };
+    const result = await reclassifyCatalog(groups, api);
+    expect(result[0].feature).toEqual({ level: "world", name: "Welt" });
+    expect(result[0].videos).toHaveLength(2);
   });
 
   it("creates a continent group without resolving an OSM feature", async () => {
@@ -170,10 +185,23 @@ describe("reclassifyCatalog", () => {
     expect(result[0].feature).toEqual(mappedFeature());
   });
 
+  it("uses a video-specific resolved feature before consulting the geocoder", async () => {
+    const api: ReclassificationServices = {
+      ...services(mappedClassification),
+      resolveVideoFeature: vi.fn(async () => ({
+        level: "city", name: "Verified city", osmId: "123", osmType: "relation",
+      } as const)),
+    };
+    const result = await reclassifyCatalog(legacyGroups(), api);
+    expect(result[0].feature).toMatchObject({ name: "Verified city", osmId: "123" });
+    expect(api.resolveOsmFeature).not.toHaveBeenCalled();
+  });
+
   it("preserves every video field except the legacy duplicate ID", async () => {
     const entry = video("abcdefghijk", {
       sourceMetadata: { channel: "DW" },
     });
+
     const result = await reclassifyCatalog(
       legacyGroups([entry]),
       services(mappedClassification)
@@ -306,6 +334,27 @@ describe("validateReclassifiedCatalog", () => {
   const after: FeatureVideos[] = [
     { feature: mappedFeature(), videos: [video("abcdefghijk")] },
   ];
+
+  it("rejects a country ISO code that conflicts with a verified relation mapping", () => {
+    const countries: FeatureVideos[] = [{
+      feature: mappedFeature({ level: "country", osmId: "51477", countryIso3: "BUL" }),
+      videos: [video("abcdefghijk")],
+    }];
+    expect(() => validateCountryMappings(countries, { "51477": "BGR" }))
+      .toThrow(/51477.*BUL.*BGR/);
+  });
+
+  it.each([
+    ["unverified relation", "relation", "999"],
+    ["non-relation", "node", "51477"],
+  ] as const)("rejects a country with an %s", (_label, osmType, osmId) => {
+    const countries: FeatureVideos[] = [{
+      feature: mappedFeature({ level: "country", osmType, osmId, countryIso3: "DEU" }),
+      videos: [strictVideo("abcdefghijk")],
+    }];
+    expect(() => validateCountryMappings(countries, { "51477": "DEU" }))
+      .toThrow(/verified/i);
+  });
 
   it.each([
     ["duplicate", [{ ...after[0], videos: [...after[0].videos, video("abcdefghijk")] }]],
@@ -450,6 +499,9 @@ describe("writeReclassifiedCatalog", () => {
       await mkdir(directory);
       const outputPath = path.join(directory, "videos.json");
       const cachePath = path.join(directory, "cache.local");
+      const reviewPath = path.join(directory, "review.local");
+      const overridesPath = path.join(directory, "overrides.json");
+      const resolutionsPath = path.join(directory, "resolutions.json");
       const original = JSON.stringify(legacyGroups([
         video("abcdefghijk"), video("lmnopqrstuv"), video("12345678901"),
       ]), null, 2) + "\n";
@@ -467,13 +519,75 @@ describe("writeReclassifiedCatalog", () => {
         return { level: "city" as const, name: query.searchQuery, osmId: String(query.searchQuery === "abcdefghijk" ? 1 : query.searchQuery === "lmnopqrstuv" ? 2 : 3), osmType: "node" as const };
       });
       const options = {
-        outputPath, cachePath,
+        outputPath, cachePath, reviewPath, overridesPath, resolutionsPath,
         services: { classify, resolveOsmFeature },
         classifierEndpoint: "https://classifier.example",
         osmEndpoint: "https://osm.example",
       };
-      return { outputPath, cachePath, original, classify, resolveOsmFeature, options, succeed: () => { failing = false; } };
+      return { outputPath, cachePath, reviewPath, overridesPath, resolutionsPath, original, classify, resolveOsmFeature, options, succeed: () => { failing = false; } };
     }
+
+    async function approveReview(reviewPath: string) {
+      const review = JSON.parse(await readFile(reviewPath, "utf8"));
+      for (const entry of review.videos) entry.approved = true;
+      await writeFile(reviewPath, JSON.stringify(review));
+    }
+
+    it("uses documented per-video resolutions only for the matching classification", async () => {
+      const fixture = await setup();
+      fixture.succeed();
+      const entry = {
+        classification: { ...mappedClassification, name: "abcdefghijk", searchQuery: "abcdefghijk" },
+        feature: { level: "city", name: "Verified", osmId: "123", osmType: "relation" },
+        evidence: "https://www.openstreetmap.org/relation/123",
+      };
+      await writeFile(fixture.resolutionsPath, JSON.stringify({ abcdefghijk: entry }));
+      await runReclassification([], fixture.options);
+      expect(fixture.resolveOsmFeature).toHaveBeenCalledTimes(2);
+      const review = JSON.parse(await readFile(fixture.reviewPath, "utf8"));
+      expect(review.videos.find((v: { id: string }) => v.id === "abcdefghijk").feature.osmId).toBe("123");
+      entry.classification.countryIso3 = "FRA";
+      await writeFile(fixture.resolutionsPath, JSON.stringify({ abcdefghijk: entry }));
+      await expect(runReclassification([], fixture.options)).rejects.toThrow(/abcdefghijk.*classification/i);
+    });
+
+    it("uses explicit corrections without discarding other cached classifications", async () => {
+      const fixture = await setup();
+      fixture.succeed();
+      await runReclassification([], fixture.options);
+      await writeFile(fixture.overridesPath, JSON.stringify({
+        abcdefghijk: { level: "world", name: "Welt" },
+      }));
+      await runReclassification([], fixture.options);
+      expect(fixture.classify).toHaveBeenCalledTimes(3);
+      const cache = JSON.parse(await readFile(fixture.cachePath, "utf8"));
+      expect(Object.keys(cache.classifications)).toHaveLength(3);
+      const originalReview = JSON.parse(await readFile(fixture.reviewPath, "utf8"));
+      expect(originalReview.videos.find((entry: { id: string }) => entry.id === "abcdefghijk").feature.level).toBe("city");
+      await approveReview(fixture.reviewPath);
+      await expect(runReclassification(["--write"], fixture.options)).rejects.toThrow(/review/i);
+      await rm(fixture.reviewPath);
+      await runReclassification([], fixture.options);
+      await approveReview(fixture.reviewPath);
+      await runReclassification(["--write"], fixture.options);
+      const written = JSON.parse(await readFile(fixture.outputPath, "utf8")) as FeatureVideos[];
+      expect(written.find((group) => group.videos.some((entry) => entry.id === "abcdefghijk"))?.feature)
+        .toEqual({ level: "world", name: "Welt" });
+    });
+
+    it("blocks writing until every exact proposed video location has been reviewed", async () => {
+      const fixture = await setup();
+      fixture.succeed();
+      await runReclassification([], fixture.options);
+      await expect(runReclassification(["--write"], fixture.options)).rejects.toThrow(/review/i);
+      expect(await readFile(fixture.outputPath, "utf8")).toBe(fixture.original);
+      const review = JSON.parse(await readFile(fixture.reviewPath, "utf8"));
+      for (const entry of review.videos) entry.approved = true;
+      review.videos[0].feature.osmId = "999";
+      await writeFile(fixture.reviewPath, JSON.stringify(review));
+      await expect(runReclassification(["--write"], fixture.options)).rejects.toThrow(/review/i);
+      expect(await readFile(fixture.outputPath, "utf8")).toBe(fixture.original);
+    });
 
     it("reports all failures, resumes individual successes, and writes the validated preview without API calls", async () => {
       const fixture = await setup();
@@ -486,6 +600,7 @@ describe("writeReclassifiedCatalog", () => {
       await runReclassification([], fixture.options);
       expect(fixture.classify).toHaveBeenCalledTimes(3);
       expect(fixture.resolveOsmFeature).toHaveBeenCalledTimes(5);
+      await approveReview(fixture.reviewPath);
       await runReclassification(["--write"], fixture.options);
       expect(fixture.classify).toHaveBeenCalledTimes(3);
       expect(fixture.resolveOsmFeature).toHaveBeenCalledTimes(5);
@@ -577,6 +692,7 @@ describe("writeReclassifiedCatalog", () => {
       const fixture = await setup();
       fixture.succeed();
       await runReclassification([], fixture.options);
+      await approveReview(fixture.reviewPath);
       const modified = fixture.original + " ";
       const actual = await vi.importActual<typeof import("node:fs/promises")>("node:fs/promises");
       vi.mocked(writeFile).mockImplementation(async (...args) => {

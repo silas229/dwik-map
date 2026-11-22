@@ -9,19 +9,20 @@ import {
 } from "./data/videos";
 import {
   createCityMarkers,
+  createRegionMarkers,
   destroyMarkers,
+  updateMarkerVisibility,
   type MarkerHandle,
 } from "./ui/markers";
 import { VideoModal } from "./ui/video-modal";
+import { createVideoList } from "./ui/video-list";
 import {
-  CITY_MARKER_THRESHOLD,
   clearActiveFeature,
   ensureFeatureLayers,
   setActiveFeature,
   updateFeatureData,
   updateLayerVisibility,
   COUNTRY_AREA_LAYER_ID,
-  REGION_LAYER_ID,
   REGION_SOURCE_ID,
 } from "./map/layers";
 import type { FeatureKey } from "./types";
@@ -35,39 +36,42 @@ async function bootstrap() {
     style: styleHref,
     center: [10, 20],
     zoom: 2,
+    locale: {
+      "NavigationControl.ZoomIn": "Vergrößern",
+      "NavigationControl.ZoomOut": "Verkleinern",
+      "NavigationControl.ResetBearing": "Nach Norden ausrichten",
+      "AttributionControl.ToggleAttribution": "Quellenangaben ein- oder ausblenden",
+      "AttributionControl.MapFeedback": "Rückmeldung zur Karte",
+      "LogoControl.Title": "MapLibre-Logo",
+      "Map.Title": "Karte",
+      "Marker.Title": "Kartenmarkierung",
+    },
   });
+  const mapReady = new Promise<void>((resolve) => {
+    map.on("load", () => resolve());
+    if (map.loaded()) resolve();
+  });
+  const mapResizeObserver = new ResizeObserver(() => map.resize());
+  mapResizeObserver.observe(map.getContainer());
 
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
 
   const modal = new VideoModal();
   let markers: MarkerHandle[] = [];
+  let regionMarkers: MarkerHandle[] = [];
 
   modal.setOnClose(() => {
     clearActiveFeature(map);
+    regionMarkers.forEach(({ marker }) => marker.getElement().removeAttribute("data-selected"));
   });
 
   const featureGroups = await loadVideos();
   const lookup = buildVideoLookup(featureGroups);
-
-  map.on("load", () => {
-    ensureFeatureLayers(map);
-    updateLayerVisibility(map);
-    updateFeatureData(map, lookup);
-
-    markers = createCityMarkers(map, lookup, (key) => {
-      const group = lookup.get(key);
-      if (!group) {
-        return;
-      }
-      modal.open(group);
-    });
-
-    const showCities = map.getZoom() >= CITY_MARKER_THRESHOLD;
-    markers.forEach(({ marker }) => {
-      const el = marker.getElement();
-      el.style.display = showCities ? "block" : "none";
-    });
-  });
+  document.body.append(createVideoList(featureGroups, (group, index) => {
+    clearActiveFeature(map);
+    regionMarkers.forEach(({ marker }) => marker.getElement().removeAttribute("data-selected"));
+    modal.open(group, index);
+  }));
 
   const handleFeatureClick = (
     featureKey: FeatureKey | undefined,
@@ -84,6 +88,9 @@ async function bootstrap() {
     if (!group) {
       return;
     }
+    regionMarkers.forEach(({ key, marker }) => {
+      marker.getElement().toggleAttribute("data-selected", activeTarget?.sourceId === REGION_SOURCE_ID && key === featureKey);
+    });
     if (activeTarget) {
       setActiveFeature(
         map,
@@ -91,6 +98,8 @@ async function bootstrap() {
         activeTarget.featureId,
         activeTarget.sourceLayer
       );
+    } else {
+      clearActiveFeature(map);
     }
     modal.open(group);
   };
@@ -133,39 +142,30 @@ async function bootstrap() {
   });
   attachLayerCursorInteractions(COUNTRY_AREA_LAYER_ID);
 
-  const attachLayerInteractions = (layerId: string) => {
-    map.on("click", layerId, (event) => {
-      const feature = event.features?.[0];
-      const featureKey = feature?.properties?.featureKey as
-        | FeatureKey
-        | undefined;
-      if (featureKey) {
-        handleFeatureClick(featureKey, {
-          sourceId: REGION_SOURCE_ID,
-          featureId: featureKey,
-        });
-      }
-    });
-
-    attachLayerCursorInteractions(layerId);
-  };
-
-  attachLayerInteractions(REGION_LAYER_ID);
-
   map.on("zoomend", () => {
     updateLayerVisibility(map);
-
-    const showCities = map.getZoom() >= CITY_MARKER_THRESHOLD;
-    markers.forEach(({ marker }) => {
-      const el = marker.getElement();
-      el.style.display = showCities ? "block" : "none";
-    });
+    updateMarkerVisibility(regionMarkers, markers, map.getZoom());
+  });
+  map.on("zoom", () => {
+    updateMarkerVisibility(regionMarkers, markers, map.getZoom());
   });
 
   window.addEventListener("beforeunload", () => {
     destroyMarkers(markers);
+    destroyMarkers(regionMarkers);
+    mapResizeObserver.disconnect();
     map.remove();
   });
+
+  await mapReady;
+  ensureFeatureLayers(map);
+  updateLayerVisibility(map);
+  updateFeatureData(map, lookup);
+  markers = createCityMarkers(map, lookup, (key) => handleFeatureClick(key));
+  regionMarkers = createRegionMarkers(map, lookup, (key) => {
+    handleFeatureClick(key, { sourceId: REGION_SOURCE_ID, featureId: key });
+  });
+  updateMarkerVisibility(regionMarkers, markers, map.getZoom());
 }
 
 void bootstrap().catch((error) => {

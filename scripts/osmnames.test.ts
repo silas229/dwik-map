@@ -75,6 +75,68 @@ describe("createOsmFeatureResolver", () => {
     );
   });
 
+  it("prefers the requested city over a suburb mentioning it in its address", async () => {
+    const resolve = createOsmFeatureResolver({
+      apiKey: "test-key",
+      baseUrl: "https://osmnames.test",
+      fetchImpl: async () => new Response(JSON.stringify([
+        {
+          osm_id: 62422, osm_type: "relation", name: "Berlin",
+          display_name: "Berlin, Germany", class: "boundary",
+          type: "administrative", country_code: "de", importance: 0.82,
+        },
+        {
+          osm_id: 110126, osm_type: "relation", name: "Charlottenburg",
+          display_name: "Charlottenburg, Berlin, Germany", class: "place",
+          type: "suburb", country_code: "de", importance: 0.55,
+        },
+      ])),
+    });
+
+    await expect(resolve({
+      searchQuery: "Berlin", name: "Berlin", level: "city", countryCode: "de",
+    })).resolves.toMatchObject({ osmId: "62422", name: "Berlin" });
+  });
+
+  it("does not resolve an unrelated place whose address mentions the requested city", async () => {
+    const resolve = createOsmFeatureResolver({
+      apiKey: "test-key",
+      baseUrl: "https://osmnames.test",
+      fetchImpl: async () => new Response(JSON.stringify([{
+        osm_id: 110126, osm_type: "relation", name: "Charlottenburg",
+        display_name: "Charlottenburg, Berlin, Germany", class: "place",
+        type: "suburb", country_code: "de",
+      }])),
+    });
+
+    await expect(resolve({
+      searchQuery: "Berlin", name: "Berlin", level: "city", countryCode: "de",
+    })).resolves.toBeNull();
+  });
+
+  it("recognizes an exact alternative name", async () => {
+    const resolve = createOsmFeatureResolver({
+      apiKey: "test-key",
+      baseUrl: "https://osmnames.test",
+      fetchImpl: async () => new Response(JSON.stringify([
+        {
+          osm_id: 109166, osm_type: "relation", name: "Vienna",
+          alternative_names: "Wien,Vienne", class: "boundary",
+          type: "administrative", country_code: "at",
+        },
+        {
+          osm_id: 240034347, osm_type: "node", name: "Innere Stadt",
+          display_name: "Innere Stadt, Wien, Austria", class: "place",
+          type: "suburb", country_code: "at",
+        },
+      ])),
+    });
+
+    await expect(resolve({
+      searchQuery: "Wien", name: "Wien", level: "city", countryCode: "at",
+    })).resolves.toMatchObject({ osmId: "109166", name: "Vienna" });
+  });
+
   it("resolves a matching result without valid coordinates", async () => {
     const fetchImpl = vi.fn(
       async () =>
@@ -103,6 +165,22 @@ describe("createOsmFeatureResolver", () => {
     });
 
     await expect(resolve(query)).resolves.toBeNull();
+  });
+
+  it("does not reuse a result for a different requested name", async () => {
+    const resolve = createOsmFeatureResolver({
+      apiKey: "test-key",
+      baseUrl: "https://osmnames.test",
+      fetchImpl: async () => new Response(JSON.stringify([
+        cityResult,
+        { ...cityResult, osm_id: 2, name: "Lyon" },
+      ])),
+    });
+
+    await expect(resolve(query)).resolves.toMatchObject({ name: "Paris" });
+    await expect(resolve({ ...query, name: "Lyon" })).resolves.toMatchObject({
+      name: "Lyon",
+    });
   });
 
   it.each([

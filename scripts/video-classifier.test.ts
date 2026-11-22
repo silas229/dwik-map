@@ -149,7 +149,14 @@ describe("reclassification command", () => {
     const groups = [{ feature: legacyFeature, videos: [video] }];
     const original = JSON.stringify(groups);
     await writeFile(outputPath, original);
-    return { options: { outputPath, cachePath }, groups, original };
+    const reviewPath = path.join(directory, "review.local");
+    return { options: { outputPath, cachePath, reviewPath }, groups, original };
+  }
+
+  async function approveReview(reviewPath: string) {
+    const review = JSON.parse(await readFile(reviewPath, "utf8"));
+    for (const entry of review.videos) entry.approved = true;
+    await writeFile(reviewPath, JSON.stringify(review));
   }
 
   it.each([false, true])("previews the catalog and writes only when requested: %s", async (write) => {
@@ -161,7 +168,10 @@ describe("reclassification command", () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
 
     await runReclassification([], options);
-    if (write) await runReclassification(["--write"], options);
+    if (write) {
+      await approveReview(options.reviewPath);
+      await runReclassification(["--write"], options);
+    }
     expect(log).toHaveBeenCalledWith(expect.stringContaining(video.id));
     expect(log).toHaveBeenCalledWith(expect.stringContaining("world"));
     expect(log).toHaveBeenCalledWith(expect.stringContaining("Welt"));
@@ -187,6 +197,7 @@ describe("reclassification command", () => {
     vi.stubGlobal("fetch", fetchImpl);
     vi.spyOn(console, "log").mockImplementation(() => {});
     await runReclassification([], options);
+    await approveReview(options.reviewPath);
     await runReclassification(["--write"], options);
 
     expect(fetchImpl).toHaveBeenCalledTimes(2);

@@ -31,7 +31,8 @@ npm run data:sync
 │   │   ├── layers.ts        # Layer/source registration + zoom toggles
 │   │   └── style.json       # Minimal vector base style (water, land, borders)
 │   ├── ui/
-│   │   ├── markers.ts       # DOM-backed MapLibre markers for city-level entries
+│   │   ├── markers.ts       # DOM-backed region and city markers
+│   │   ├── video-list.ts    # Searchable and sortable video library
 │   │   └── video-modal.ts   # Native dialog modal with playlist swapping
 │   ├── types.ts             # Shared TypeScript types (VideoEntry, FeatureKey, etc.)
 │   └── main.ts              # Bootstraps MapLibre, wires data + UI interactions
@@ -41,8 +42,9 @@ npm run data:sync
 ## Data model
 
 `data/videos.json` is the single source of truth. It contains groups with a
-`feature` and a `videos` array. Existing mapped groups may lack the country and
-continent metadata introduced for reclassification.
+`feature` and a `videos` array. The migrated catalog includes country and
+continent metadata for mapped groups; the loader also accepts older groups
+without it.
 
 | Field | Type | Notes |
 | ----- | ---- | ----- |
@@ -58,7 +60,7 @@ continent metadata introduced for reclassification.
 | `continent` | string? | Canonical continent for mapped and continent features |
 | `language` | string? | ISO 639-1 preferred |
 | `tags` | string[]? | Arbitrary taxonomy; used for future filtering |
-| `center` | `[lon, lat]?` | Optional fallback centroid if geometry lookup is pending |
+| `center` | `[lon, lat]?` | Optional representative location if geometry lookup is pending |
 | `publishedAt` | ISO datetime? | Channel publish timestamp; optional for UI sorting |
 
 Mapped entries with a shared `${osmType}:${osmId}` key become a playlist inside
@@ -70,6 +72,7 @@ rendered on the map.
 - `data/country-iso-codes.json` maps country-level OSM relation IDs to ISO 3166-1 alpha-3 codes. The bundled vector source exposes these as `ADM0_A3`; add a verified mapping for each new country-level entry. The app does not match countries by name.
 - `scripts/generate-videos.ts` fetches the latest uploads via the YouTube Data API and uses OpenAI and OSMNames to classify new videos. Existing entries are retained, including videos absent from the latest feed and list-only groups. If a new video's classification or lookup fails, the sync exits without writing a partial update.
 - OSMNames responses are cached in-memory during a single run to minimise duplicate lookups.
+- OSMNames candidates must match the requested place name or an exact alternative name; an address mentioning the place alone is not sufficient. Unresolved names stop the update for review.
 
 ### Historical reclassification
 
@@ -84,41 +87,72 @@ npm run data:reclassify -- --write # Write the validated preview, without API ca
 Successful classifications and OSM resolutions are saved incrementally in
 the Git-ignored `data/reclassification-cache.local` (owner-only permissions).
 The cache stores geographic results and hashes, not API keys or raw video
-metadata. Input, model, schema, prompt and endpoint changes invalidate the
-relevant entries. A preview reports every failed video and exits nonzero
+metadata. Input, model, schema, prompt, resolver and endpoint changes invalidate
+the relevant entries. A preview reports every failed video and exits nonzero
 without changing the catalog; rerun it to retry failures while reusing successes.
 Corrupt or unreadable cache files cause an explicit error and are not replaced.
 
-Review the complete preview before `--write`. The write requires a successful
-preview for the exact source bytes and configuration, reconstructs and checks
-the same validated result from the cache without calling services, and checks
-the source again immediately before atomic replacement. Do not edit the catalog
-or run concurrent reclassification processes during a write; the final check
-and filesystem rename cannot be an indivisible compare-and-swap.
+After a successful preview, `data/reclassification-review.local` contains one
+entry per video, including its title and complete proposed feature. Check each
+actual location and set its `approved` field to `true` only after review.
+Unresolved or ambiguous entries must remain blocked. An existing review file
+is never overwritten; if a new preview changes, move or remove the stale review
+file and run the preview again to create a fresh, unapproved review.
 
-To retry an incorrect cached classification or resolution, stop any running
-reclassification process, remove the cache, then run and review a new preview:
+The write requires that every reviewed feature exactly matches the successful
+preview for the current source, reconstructs the result from the cache without
+calling services, and checks the source again immediately before atomic
+replacement. Do not edit the catalog or run concurrent reclassification
+processes during a write; the final check and filesystem rename cannot be an
+indivisible compare-and-swap.
 
-```bash
-rm -f -- data/reclassification-cache.local
-npm run data:reclassify
-```
+For individual incorrect classifications, use the optional, Git-ignored
+`data/reclassification-overrides.local`: a JSON object mapping video IDs to
+classification objects (`level`, `name`, and, for mapped places, `searchQuery`,
+`countryIso3`, `continent`, and optional `countryCode`). Overrides do not
+delete cached classifications; they still require resolution and review in a
+new preview. Do not assume the model's description, search query, or country
+code is correct. Cross-border topics should be classified as `world`.
 
-This clears all cached successes, so the next preview repeats API requests.
-Before writing, the command validates video IDs and preserves video metadata, removing the
-legacy duplicate `youtubeVideoId`. Each mapped result requires an ISO-3
+For a verified resolution that the geocoder cannot supply, the optional,
+Git-ignored `data/reclassification-resolutions.local` maps video IDs to objects
+with the exact `classification`, an OSM `feature` (`osmId`, `osmType`, `level`,
+`name`, and optional `[longitude, latitude]` `center`), and an HTTPS `evidence`
+URL. A changed classification invalidates its resolution. The URL is a
+reference for a human reviewer, not automated proof or approval; every video
+still requires individual review.
+
+Before writing, the command validates video IDs and preserves non-redundant video
+metadata while removing the duplicate `youtubeVideoId`. Each mapped result requires an ISO-3
 country code and one of `Africa`, `Antarctica`, `Asia`, `Europe`,
 `North America`, `Oceania`, or `South America`; `world` and `continent`
-results have no OSM identifiers. Verify country-relation mappings in
-`data/country-iso-codes.json` for country polygon highlighting. The historical
+results have no OSM identifiers. Every country must have a matching verified
+relation/ISO mapping in `data/country-iso-codes.json` or migration stops. The historical
 command does not require `YOUTUBE_API_KEY`.
+
+The country-level continent field uses the UN M49 Asia grouping for Georgia and
+Türkiye; a city such as Istanbul can have a different geographic continent.
+
+The USA and Russia entries were checked against OSM relation histories
+([148838](https://www.openstreetmap.org/relation/148838/history/907),
+[60189](https://www.openstreetmap.org/relation/60189/history/1396)).
+For Norway, OSM identifies relation
+[2978650](https://www.openstreetmap.org/way/765228629) as Norge;
+an [OSM extract analysis](https://github.com/osmcode/osmium-tool/issues/186)
+identifies it as an admin-level-2 Norwegian relation.
+OSM assigns `NLD` to the [Kingdom relation 2323309](https://api.openstreetmap.org/api/0.6/relation/2323309),
+not the constituent-country relation 47796. Older catalogs still using relation
+47796 will not receive a country fill.
 
 ## Map behavior
 
 - Base style lives in `src/map/style.json` and renders MapLibre's demo vector tiles with water (#589ED5), land (#808080), and highlighted borders (#CBC9CA).
-- `layers.ts` renders country-level entries as pastel fills on the bundled `countries` vector layer, joined through `ADM0_A3` and the explicit `data/country-iso-codes.json` mapping. The fill uses the same geometry as the basemap and is drawn below country borders. Regions remain GeoJSON circle highlights.
-- Zoom thresholds (`<4` countries only, `4–6.99` adds regions, `≥7` unlocks city markers) are enforced via `setLayoutProperty` and a shared `CITY_MARKER_THRESHOLD` constant. City markers use simple white DOM squares to match the minimalist base style.
-- `VideoModal` relies on the native `<dialog>` element, autoplays YouTube iframes (muted), and pauses playback on tab blur.
+- `layers.ts` renders country-level entries as pastel fills on the bundled `countries` vector layer, joined through `ADM0_A3` and the explicit `data/country-iso-codes.json` mapping. The fill uses the same geometry as the basemap. The glow sits beneath the opaque land layer so it appears only along the sea; border and glow widths grow with zoom up to a fixed maximum.
+- Zoom thresholds (`<4` countries only, `4–6.99` adds regions, `≥7` unlocks cities) control DOM markers. Region names appear on hover, keyboard focus or selection; cities use pins.
+- The collapsible video library searches individual videos and sorts by country, continent or upload date. Its filter shows videos without a map location, including world and continent videos.
+- Geographic names and map controls are shown in German; ISO country aliases in `src/ui/iso3-regions.json` are derived from [Unicode CLDR](https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/aliases.json) ([Unicode License](public/UNICODE-LICENSE.txt)).
+- `VideoModal` relies on the native `<dialog>` element. YouTube embeds and thumbnails load only after a click on "Video laden". Consent is stored in the browser's local storage and can be revoked in the video dialog. Embeds use `youtube-nocookie.com`.
+- The video library's expanded state and sort order are also stored in local storage. Clearing website data resets these settings and the YouTube consent.
 
 ## Testing
 
@@ -128,6 +162,13 @@ Vitest is installed. Add suites under `src/**/*.test.ts` to cover grouping logic
 npm run test
 ```
 
+## GitHub Pages
+
+The Vite build uses relative asset paths, so it works at both the domain root
+and a repository subdirectory. Push the repository to GitHub and select
+**Settings → Pages → Build and deployment → GitHub Actions**. The Pages
+workflow deploys pushes to the default branch and can also be run manually.
+
 ## Environment
 
 The default tile style uses public OSM raster endpoints. If you switch to a provider that requires credentials, surface keys in `.env`, document them here, and consume them via Vite's `import.meta.env`. Avoid hardcoding secrets in the repo.
@@ -136,7 +177,8 @@ The default tile style uses public OSM raster endpoints. If you switch to a prov
 
 ## API credentials
 
-The dataset sync script (`npm run data:sync`) contacts three external services (YouTube Data API, OpenAI, and OSMNames). Provide the following secrets before running it locally or via the scheduled GitHub Action.
+The local dataset sync script (`npm run data:sync`) contacts YouTube, OpenAI,
+and OSMNames. The scheduled GitHub workflow instead uses YouTube and Copilot.
 
 ### YouTube Data API v3
 
@@ -182,17 +224,29 @@ Alternatively, prefix the command with the variables in a single line. Avoid com
 
 ### GitHub Actions secrets
 
-To keep the scheduled workflow working, add the following repository secrets under **Settings → Secrets and variables → Actions**:
+The weekly Copilot workflow runs Sunday at 18:00 Europe/Berlin (including
+daylight-saving time), and can also be started manually. It fetches all upload
+pages, classifies new entries, and proposes a **draft** pull request. It never
+merges automatically. Review the geographic assignments, references and
+country mappings before merging; automated validation checks data preservation
+and structure, not the truth of a classification.
 
-- `YOUTUBE_API_KEY` (required)
-- `OPENAI_API_KEY` (required)
-- `YOUTUBE_CHANNEL_ID` (optional override)
-- `OPENAI_MODEL` (optional)
-- `OPENAI_API_URL` (optional)
-- `OSMNAMES_API_KEY` (required)
-- `OSMNAMES_BASE_URL` (optional)
+Under **Settings → Secrets and variables → Actions**, configure:
 
-The composite action skips the sync if either required secret is missing, so the build continues without updating `data/videos.json`.
+- Repository secret `YOUTUBE_API_KEY` (required).
+- Repository variable `YOUTUBE_CHANNEL_ID` (optional).
+- `COPILOT_GITHUB_TOKEN` secret with Copilot access, unless organization
+  policy permits Actions-token inference; see the
+  [Agentic Workflows engine setup](https://github.github.com/gh-aw/reference/engines/).
+
+Enable Actions to create pull requests in repository settings. The workflow
+uses the compiler-generated `weekly-videos.lock.yml`; after changing its
+Markdown source, regenerate it with `gh aw compile weekly-videos` using
+`gh-aw` v1.2.2. The YouTube key is provided only to the fetching step, not
+the Copilot prompt. PRs made with the default Actions token do not normally
+trigger other workflows; check them manually or configure a suitable GitHub
+App token if automatic PR checks are required. The actual Actions run and
+Copilot access must be verified after publishing the repository.
 
 ## Contributing
 

@@ -11,6 +11,7 @@ import type {
   Point,
 } from "geojson";
 import type { FeatureKey, VideoLookupMap } from "../types";
+import { isFeatureMappable } from "./feature-visibility";
 
 export const REGION_LAYER_ID = "dwik-regions-fill";
 export const REGION_SOURCE_ID = "dwik-regions";
@@ -75,6 +76,8 @@ export function ensureFeatureLayers(map: MapLibreMap) {
         "circle-stroke-color": strokeColor,
         "circle-stroke-width": 2,
         "circle-radius": 12,
+        "circle-opacity": 0,
+        "circle-stroke-opacity": 0,
       },
       layout: { visibility: "none" },
     });
@@ -156,12 +159,12 @@ export function updateFeatureData(
     const { feature } = group;
     switch (feature.level) {
       case "country":
-        if (feature.countryIso3) {
+        if (isFeatureMappable(feature) && feature.countryIso3) {
           countryIso3s.push(feature.countryIso3);
         }
         break;
       case "region":
-        if (feature.center) {
+        if (isFeatureMappable(feature) && feature.center) {
           regionFeatures.push(
             toPointFeature(featureKey, feature.name, feature.center)
           );

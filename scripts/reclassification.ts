@@ -34,6 +34,10 @@ export interface ReclassificationServices {
     currentFeature: RuntimeGeographicFeature
   ): Promise<VideoClassification>;
   resolveOsmFeature(query: OsmFeatureQuery): Promise<OsmFeature | null>;
+  resolveVideoFeature?(
+    video: VideoEntry,
+    classification: Extract<VideoClassification, { level: MappedVideoLevel }>
+  ): Promise<OsmFeature | undefined>;
 }
 
 const CONTINENTS: readonly Continent[] = [
@@ -159,6 +163,12 @@ function withoutLegacyYoutubeId(video: VideoEntry): Record<string, unknown> {
   return copy;
 }
 
+function copyWithoutLegacyYoutubeId(video: VideoEntry): VideoEntry {
+  const copy = { ...video } as VideoEntry & Record<string, unknown>;
+  delete copy[LEGACY_YOUTUBE_ID];
+  return copy;
+}
+
 function featureShapeIsValid(feature: unknown): feature is GeographicFeature {
   if (!isRecord(feature) || typeof feature.name !== "string" || !feature.name.trim()) {
     return false;
@@ -203,12 +213,6 @@ function featureShapeIsValid(feature: unknown): feature is GeographicFeature {
         ))) &&
     fields.every((key) => allowedFields.has(key))
   );
-}
-
-function copyWithoutLegacyYoutubeId(video: VideoEntry): VideoEntry {
-  const copy = { ...video } as VideoEntry & Record<string, unknown>;
-  delete copy[LEGACY_YOUTUBE_ID];
-  return copy;
 }
 
 function validateMediaMetadata(
@@ -263,6 +267,26 @@ export function validateReclassifiedCatalog(
   }
 
   validateMediaMetadata(beforeById, afterById);
+}
+
+export function validateCountryMappings(
+  groups: FeatureVideos[],
+  verified: Readonly<Record<string, string>>
+): void {
+  for (const { feature } of groups) {
+    if (feature.level !== "country") continue;
+    const iso = feature.osmType === "relation" ? verified[feature.osmId] : undefined;
+    if (!iso) {
+      throw new Error(
+        `Country ${feature.osmType}:${feature.osmId} (${feature.name}) has no verified relation/ISO mapping`
+      );
+    }
+    if (iso !== feature.countryIso3) {
+      throw new Error(
+        `Country relation ${feature.osmId} ISO ${feature.countryIso3} conflicts with verified ${iso}`
+      );
+    }
+  }
 }
 
 function copyFeature(
@@ -346,7 +370,7 @@ export async function reclassifyCatalog(
         let feature: GeographicFeature;
         switch (classification.level) {
           case "world":
-            feature = { level: "world", name: classification.name };
+            feature = { level: "world", name: "Welt" };
             break;
           case "continent":
             feature = {
@@ -364,7 +388,8 @@ export async function reclassifyCatalog(
               level: classification.level,
               countryCode: classification.countryCode,
             };
-            const resolved = await services.resolveOsmFeature(query);
+            const resolved = await services.resolveVideoFeature?.(inputVideo, classification)
+              ?? await services.resolveOsmFeature(query);
             if (!resolved) {
               throw new Error("Could not resolve OSM feature");
             }

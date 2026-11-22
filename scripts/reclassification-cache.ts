@@ -13,7 +13,7 @@ import { writeJsonAtomic } from "./write-json-atomic";
 import { classifierCacheVersion } from "./video-classifier";
 
 // Increment when resolver selection or parsing semantics change.
-const RESOLVER_VERSION = "osmnames-v1";
+const RESOLVER_VERSION = "osmnames-v2";
 
 function canonical(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(canonical);

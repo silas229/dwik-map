@@ -1,5 +1,7 @@
 import type { LoadedFeatureVideos, VideoEntry } from "../types";
 import { buildYouTubeEmbedUrl } from "./youtube-embed";
+import { featureName } from "./geo-names";
+import { preferenceKeys, readPreference, writePreference } from "./preferences";
 
 interface VideoModalOptions {
   onClose?: () => void;
@@ -9,6 +11,9 @@ export class VideoModal {
   private dialog: HTMLDialogElement;
   private mediaContainer: HTMLDivElement;
   private currentMediaEl: HTMLIFrameElement | null = null;
+  private youtubeConsent = readPreference(preferenceKeys.youtubeConsent) === "true";
+  private revokeConsentButton: HTMLButtonElement;
+  private preferenceStatus: HTMLParagraphElement;
   private titleEl: HTMLHeadingElement;
   private locationEl: HTMLParagraphElement;
   private descriptionEl: HTMLParagraphElement;
@@ -22,6 +27,7 @@ export class VideoModal {
     this.opts = options;
     this.dialog = document.createElement("dialog");
     this.dialog.classList.add("video-dialog");
+    this.dialog.setAttribute("aria-labelledby", "video-dialog-title");
     this.dialog.addEventListener("cancel", (event) => {
       event.preventDefault();
       this.close();
@@ -42,11 +48,12 @@ export class VideoModal {
 
     this.titleEl = document.createElement("h2");
     this.titleEl.className = "video-dialog__title";
+    this.titleEl.id = "video-dialog-title";
 
     const closeButton = document.createElement("button");
     closeButton.type = "button";
     closeButton.className = "video-dialog__close";
-    closeButton.ariaLabel = "Close video";
+    closeButton.ariaLabel = "Video schließen";
     closeButton.innerHTML = "&times;";
     closeButton.addEventListener("click", () => this.close());
 
@@ -61,14 +68,38 @@ export class VideoModal {
     this.descriptionEl = document.createElement("p");
     this.descriptionEl.className = "video-dialog__description";
 
+    this.revokeConsentButton = document.createElement("button");
+    this.revokeConsentButton.type = "button";
+    this.revokeConsentButton.className = "video-dialog__revoke-consent";
+    this.revokeConsentButton.textContent = "YouTube-Einwilligung widerrufen";
+    this.revokeConsentButton.hidden = !this.youtubeConsent;
+    this.revokeConsentButton.addEventListener("click", () => {
+      this.youtubeConsent = false;
+      this.preferenceStatus.textContent = writePreference(preferenceKeys.youtubeConsent, "false")
+        ? ""
+        : "Der Widerruf konnte nicht gespeichert werden. Bitte lösche die Websitedaten im Browser.";
+      this.revokeConsentButton.hidden = true;
+      this.renderPlaylist();
+      this.updateVideo();
+    });
+
+    this.preferenceStatus = document.createElement("p");
+    this.preferenceStatus.className = "video-dialog__description";
+    this.preferenceStatus.setAttribute("role", "status");
+
+    const meta = document.createElement("div");
+    meta.className = "video-dialog__meta";
+    meta.append(this.locationEl, this.revokeConsentButton);
+
     this.playlistEl = document.createElement("ul");
     this.playlistEl.className = "video-dialog__playlist";
 
     content.append(
       header,
-      this.locationEl,
+      meta,
       this.mediaContainer,
       this.descriptionEl,
+      this.preferenceStatus,
       this.playlistEl
     );
 
@@ -86,7 +117,7 @@ export class VideoModal {
     }
 
     this.group = group;
-    this.locationEl.textContent = group.feature.name;
+    this.locationEl.textContent = featureName(group.feature);
     this.videos = group.videos;
     this.activeIndex = Math.min(initialIndex, this.videos.length - 1);
     this.renderPlaylist();
@@ -113,13 +144,23 @@ export class VideoModal {
       button.type = "button";
       button.className = "video-dialog__playlist-button";
       button.dataset.active = index === this.activeIndex ? "true" : "false";
-      button.innerHTML = `
-        <img src="${video.thumbnail}" alt="Thumbnail for ${video.title}" />
-        <span>
-          <strong>${video.title}</strong>
-          ${video.description ? `<em>${video.description}</em>` : ""}
-        </span>
-      `;
+      const image = this.youtubeConsent
+        ? document.createElement("img")
+        : document.createElement("span");
+      if (image instanceof HTMLImageElement) {
+        image.src = video.thumbnail;
+        image.alt = `Vorschaubild für ${video.title}`;
+      }
+      const details = document.createElement("span");
+      const title = document.createElement("strong");
+      title.textContent = video.title;
+      details.append(title);
+      if (video.description) {
+        const description = document.createElement("em");
+        description.textContent = video.description;
+        details.append(description);
+      }
+      button.append(image, details);
       button.addEventListener("click", () => {
         if (this.activeIndex !== index) {
           this.activeIndex = index;
@@ -140,7 +181,33 @@ export class VideoModal {
     const activeVideo = this.videos[this.activeIndex];
     this.titleEl.textContent = activeVideo.title;
     this.descriptionEl.textContent = activeVideo.description ?? "";
-    this.renderMedia(activeVideo);
+    if (this.youtubeConsent) this.renderMedia(activeVideo);
+    else this.renderConsent();
+  }
+
+  private renderConsent() {
+    this.stopActiveMedia();
+    const container = document.createElement("div");
+    container.className = "video-dialog__consent";
+    const message = document.createElement("p");
+    message.textContent = "Beim Laden des Videos werden Daten an Google übertragen";
+    const persistence = document.createElement("p");
+    persistence.textContent = "Die Einwilligung wird im Browser gespeichert und kann im Video widerrufen werden.";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "video-dialog__consent-button";
+    button.textContent = "Video laden";
+    button.addEventListener("click", () => {
+      this.youtubeConsent = true;
+      this.preferenceStatus.textContent = writePreference(preferenceKeys.youtubeConsent, "true")
+        ? ""
+        : "Die Einwilligung konnte nicht gespeichert werden und gilt nur für diese Sitzung.";
+      this.revokeConsentButton.hidden = false;
+      this.renderPlaylist();
+      this.updateVideo();
+    });
+    container.append(message, persistence, button);
+    this.mediaContainer.replaceChildren(container);
   }
 
   private renderMedia(video: VideoEntry) {

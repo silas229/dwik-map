@@ -130,7 +130,7 @@ describe("buildVideoLookup", () => {
 });
 
 describe("loadVideos", () => {
-  it("resolves Germany's country polygon from the actual legacy dataset", async () => {
+  it("resolves Germany's country polygon from the migrated dataset", async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const body = String(input).endsWith("country-iso-codes.json")
         ? JSON.parse(countryIsoCodesJson)
@@ -157,9 +157,7 @@ describe("loadVideos", () => {
         name: "Germany",
         countryIso3: "DEU",
       });
-      expect(
-        germany && Reflect.get(germany.feature, "continent")
-      ).toBeUndefined();
+      expect(germany && Reflect.get(germany.feature, "continent")).toBe("Europe");
       expect(
         buildVideoLookup(groups).get("relation:51477")?.feature
       ).toMatchObject({
@@ -399,6 +397,7 @@ describe("updateFeatureData", () => {
     }
     countryFeature.osmId = "303427";
     Reflect.deleteProperty(countryFeature, "countryIso3");
+    Reflect.deleteProperty(countryFeature, "continent");
     Reflect.deleteProperty(inputGroups[2].feature, "countryIso3");
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const body = String(input).endsWith("country-iso-codes.json")
@@ -415,6 +414,7 @@ describe("updateFeatureData", () => {
       const groups = await loadVideos();
 
       expect(Reflect.get(groups[0].feature, "countryIso3")).toBe("AFG");
+      expect(Reflect.get(groups[0].feature, "continent")).toBeUndefined();
       expect(Reflect.get(groups[2].feature, "countryIso3")).toBeUndefined();
     } finally {
       vi.unstubAllGlobals();

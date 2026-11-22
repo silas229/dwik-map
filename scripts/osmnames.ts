@@ -17,6 +17,7 @@ interface OsmNamesResult {
   osm_id: number | string;
   osm_type: string;
   name?: string | null;
+  alternative_names?: string | null;
   display_name?: string | null;
   lat?: number | string | null;
   lon?: number | string | null;
@@ -90,7 +91,7 @@ function isOsmNamesResult(value: unknown): value is OsmNamesResult {
   return (
     validId &&
     typeof value.osm_type === "string" &&
-    ["name", "display_name", "class", "type", "country_code"].every(
+    ["name", "alternative_names", "display_name", "class", "type", "country_code"].every(
       optionalString
     ) &&
     ["lon", "lat", "admin_level"].every(optionalCoordinate) &&
@@ -212,6 +213,14 @@ function scoreResult(
   return score;
 }
 
+function nameMatch(result: OsmNamesResult, targetName: string): number {
+  const normalize = (value: string) => value.trim().normalize("NFKC").toLowerCase();
+  const target = normalize(targetName);
+  if (result.name && normalize(result.name) === target) return 2;
+  if (result.alternative_names?.split(",").some((name) => normalize(name) === target)) return 1;
+  return 0;
+}
+
 function asResultArray(payload: OsmNamesResponse): OsmNamesResult[] {
   return Array.isArray(payload) ? payload : payload.results;
 }
@@ -226,7 +235,12 @@ export function createOsmFeatureResolver(
     const searchQuery =
       query.searchQuery.trim().replace(/^q=/i, "").trim() || query.name;
     const normalizedCountry = query.countryCode?.trim().toLowerCase();
-    const cacheKey = `${query.level}|${normalizedCountry ?? ""}|${searchQuery.toLowerCase()}`;
+    const cacheKey = JSON.stringify([
+      query.level,
+      normalizedCountry,
+      searchQuery.toLowerCase(),
+      query.name.trim().normalize("NFKC").toLowerCase(),
+    ]);
     const cached = featureCache.get(cacheKey);
     if (cached) return cached;
 
@@ -265,14 +279,15 @@ export function createOsmFeatureResolver(
       !normalizedCountry ||
       result.country_code?.toLowerCase() === normalizedCountry;
     const levelAndCountryMatches = filteredByLevel.filter(filteredByCountry);
-    const candidates = levelAndCountryMatches.length
+    const candidates = (levelAndCountryMatches.length
       ? levelAndCountryMatches
       : filteredByLevel.filter(
           (result) => !normalizedCountry || !result.country_code
-        );
+        )).filter((result) => nameMatch(result, query.name) > 0);
     const bestEntry = candidates
       .map((result, index) => ({
         result,
+        nameMatch: nameMatch(result, query.name),
         score:
           scoreResult(
             result,
@@ -282,7 +297,7 @@ export function createOsmFeatureResolver(
           ) -
           index * 0.05,
       }))
-      .sort((a, b) => b.score - a.score)[0]?.result;
+      .sort((a, b) => b.nameMatch - a.nameMatch || b.score - a.score)[0]?.result;
 
     if (!bestEntry) return null;
 
