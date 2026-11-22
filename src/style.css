@@ -254,7 +254,10 @@ h6,
 }
 .video-marker--region:hover .video-marker__label,
 .video-marker--region:focus-visible .video-marker__label,
-.video-marker--region[data-selected] .video-marker__label {
+.video-marker--region[data-selected] .video-marker__label,
+.video-marker--city:hover .video-marker__label,
+.video-marker--city:focus-visible .video-marker__label,
+.video-marker--city[data-selected] .video-marker__label {
   display: block;
 }
 

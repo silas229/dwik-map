@@ -16,14 +16,10 @@ function createMarkerElement(title: string, level: "city" | "region"): HTMLEleme
   button.type = "button";
   button.className = `video-marker video-marker--${level}`;
   button.setAttribute("aria-label", title);
-  if (level === "region") {
-    const label = document.createElement("span");
-    label.className = "video-marker__label";
-    label.textContent = title;
-    button.append(label);
-  } else {
-    button.title = title;
-  }
+  const label = document.createElement("span");
+  label.className = "video-marker__label";
+  label.textContent = title;
+  button.append(label);
   return button;
 }
 
@@ -69,7 +65,11 @@ function createMarkers(
       onSelect(key);
     });
 
-    const marker = new maplibregl.Marker({ element: el, anchor: level === "city" ? "bottom" : "center" })
+    const marker = new maplibregl.Marker({
+      element: el,
+      anchor: level === "city" ? "bottom" : "center",
+      opacityWhenCovered: "0",
+    })
       .setLngLat(center)
       .addTo(map);
 

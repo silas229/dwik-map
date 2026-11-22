@@ -24,7 +24,7 @@ npm run data:sync
 │   ├── videos.json           # Primary dataset (OSM references + metadata)
 │   └── country-iso-codes.json # OSM country relation IDs mapped to ISO-3
 ├── public/
-│   └── icons/               # Marker and UI assets surfaced to the map
+│   └── fonts/               # Locally served Walkway Black font and license
 ├── src/
 │   ├── data/videos.ts       # Fetch helper + Map-compatible grouping utilities
 │   ├── map/
@@ -78,7 +78,7 @@ rendered on the map.
 
 - Base style lives in `src/map/style.json` and renders MapLibre's demo vector tiles with water (#589ED5), land (#808080), and highlighted borders (#CBC9CA).
 - `layers.ts` renders country-level entries as pastel fills on the bundled `countries` vector layer, joined through `ADM0_A3` and the explicit `data/country-iso-codes.json` mapping. The fill uses the same geometry as the basemap. The glow sits beneath the opaque land layer so it appears only along the sea; border and glow widths grow with zoom up to a fixed maximum.
-- Zoom thresholds (`<4` countries only, `4–6.99` adds regions, `≥7` unlocks cities) control DOM markers. Region names appear on hover, keyboard focus or selection; cities use pins.
+- Zoom thresholds (`<4` countries only, `4–6.99` adds regions, `≥7` unlocks cities) control DOM markers. Region and city labels use Walkway Black and appear on hover, keyboard focus or selection; cities use pins. Markers behind the globe are fully transparent instead of showing through its surface.
 - The collapsible video library searches individual videos and sorts by country, continent or upload date. Its filter shows videos without a map location, including world and continent videos.
 - Geographic names and map controls are shown in German; ISO country aliases in `src/ui/iso3-regions.json` are derived from [Unicode CLDR](https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/aliases.json) ([Unicode License](public/UNICODE-LICENSE.txt)).
 - `VideoModal` relies on the native `<dialog>` element. YouTube embeds and thumbnails load only after a click on "Video laden". Consent is stored in the browser's local storage and can be revoked in the video dialog. Embeds use `youtube-nocookie.com`.

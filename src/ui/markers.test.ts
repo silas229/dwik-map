@@ -5,10 +5,12 @@ import type { Map as MapLibreMap } from "maplibre-gl";
 import { buildVideoLookup } from "../data/videos";
 import { createCityMarkers, createRegionMarkers, updateMarkerVisibility } from "./markers";
 
+const markerOptions = vi.hoisted(() => vi.fn());
+
 vi.mock("maplibre-gl", () => ({
   default: { Marker: class {
     element: HTMLElement;
-    constructor(options: { element: HTMLElement }) { this.element = options.element; this.element.classList.add("maplibregl-marker"); }
+    constructor(options: { element: HTMLElement }) { markerOptions(options); this.element = options.element; this.element.classList.add("maplibregl-marker"); }
     setLngLat() { return this; }
     addTo() { return this; }
     getElement() { return this.element; }
@@ -17,6 +19,20 @@ vi.mock("maplibre-gl", () => ({
 }));
 
 describe("map markers", () => {
+  it("hides city and region markers when MapLibre detects globe occlusion", () => {
+    const lookup = buildVideoLookup([
+      { feature: { level: "region", osmType: "relation", osmId: "1", name: "Region", center: [180, 0] }, videos: [] },
+      { feature: { level: "city", osmType: "node", osmId: "2", name: "City", center: [180, 0] }, videos: [] },
+    ]);
+    markerOptions.mockClear();
+    createCityMarkers({} as MapLibreMap, lookup, vi.fn());
+    createRegionMarkers({} as MapLibreMap, lookup, vi.fn());
+    expect(markerOptions).toHaveBeenCalledTimes(2);
+    for (const [options] of markerOptions.mock.calls) {
+      expect(options).toMatchObject({ opacityWhenCovered: "0" });
+    }
+  });
+
   it("provides keyboard-accessible region labels and city pins at their zoom thresholds", () => {
     const lookup = buildVideoLookup([
       { feature: { level: "region", osmType: "relation", osmId: "1", name: "Region", center: [1, 2] }, videos: [] },
@@ -32,6 +48,7 @@ describe("map markers", () => {
     expect(region.textContent).toContain("Region");
     expect(region.getAttribute("aria-label")).toBe("Region");
     expect(city.classList.contains("video-marker--city")).toBe(true);
+    expect(city.querySelector(".video-marker__label")?.textContent).toBe("City");
     region.click();
     expect(select).toHaveBeenCalledWith("relation:1");
     updateMarkerVisibility(regions, cities, 3.9);
