@@ -266,9 +266,9 @@ export function createOsmFeatureResolver(
     const levelAndCountryMatches = filteredByLevel.filter(filteredByCountry);
     const candidates = levelAndCountryMatches.length
       ? levelAndCountryMatches
-      : filteredByLevel.length
-        ? filteredByLevel
-        : results;
+      : filteredByLevel.filter(
+          (result) => !normalizedCountry || !result.country_code
+        );
     const bestEntry = candidates
       .map((result, index) => ({
         result,

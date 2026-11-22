@@ -227,17 +227,26 @@ describe("syncVideoCatalog", () => {
     expect(writeCatalog).not.toHaveBeenCalled();
   });
 
-  it("continues on a no-result lookup without replacing existing data", async () => {
+  it("does not write a partially processed batch when a lookup has no result", async () => {
     const writeCatalog = vi.fn(async () => {});
-    const groups = await syncVideoCatalog({
-      readCatalog: async () => structuredClone(existingGroups),
-      fetchVideos: async () => [newVideo],
-      classify: async () => classification,
-      resolve: async () => null,
-      writeCatalog,
-    });
-
-    expect(groups).toEqual(existingGroups);
+    const resolve = vi.fn()
+      .mockResolvedValueOnce({
+        osmId: "2",
+        osmType: "relation",
+        level: "country",
+        name: "France",
+      })
+      .mockResolvedValueOnce(null);
+    await expect(
+      syncVideoCatalog({
+        readCatalog: async () => structuredClone(existingGroups),
+        fetchVideos: async () => [newVideo, { ...newVideo, id: "unresolved" }],
+        classify: async () => classification,
+        resolve,
+        writeCatalog,
+      })
+    ).rejects.toThrow(/unresolved/);
+    expect(resolve).toHaveBeenCalledTimes(2);
     expect(writeCatalog).not.toHaveBeenCalled();
   });
 });

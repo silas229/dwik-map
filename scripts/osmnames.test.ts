@@ -72,6 +72,35 @@ describe("createOsmFeatureResolver", () => {
     await expect(resolve(query)).resolves.toBeNull();
   });
 
+  it.each([
+    ["country", { ...cityResult, country_code: "de" }],
+    ["level", { ...cityResult, type: "country" }],
+  ])("returns null for a conflicting %s", async (_constraint, result) => {
+    const resolve = createOsmFeatureResolver({
+      apiKey: "test-key",
+      baseUrl: "https://osmnames.test",
+      fetchImpl: async () => new Response(JSON.stringify([result])),
+    });
+
+    await expect(resolve(query)).resolves.toBeNull();
+  });
+
+  it("accepts a result with unknown country and level", async () => {
+    const resolve = createOsmFeatureResolver({
+      apiKey: "test-key",
+      baseUrl: "https://osmnames.test",
+      fetchImpl: async () =>
+        new Response(
+          JSON.stringify([{ ...cityResult, country_code: null, type: null }])
+        ),
+    });
+
+    await expect(resolve(query)).resolves.toMatchObject({
+      osmId: "1",
+      level: "city",
+    });
+  });
+
   it("throws an explicit error for an HTTP failure", async () => {
     const fetchImpl = vi.fn(
       async () => new Response("unavailable", { status: 503, statusText: "Down" })

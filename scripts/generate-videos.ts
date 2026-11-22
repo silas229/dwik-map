@@ -1,8 +1,13 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
+import { readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import type { Continent, MappedVideoLevel } from "../src/types";
+import type {
+  Continent,
+  MappedVideoLevel,
+  VideoDatasetGroup,
+} from "../src/types";
 import { syncVideoCatalog } from "./catalog-sync";
 import type { CatalogVideo, VideoClassification } from "./catalog-sync";
 import { createOsmFeatureResolver } from "./osmnames";
@@ -276,6 +281,36 @@ async function readExistingCatalog() {
   return parsed;
 }
 
+export async function writeCatalogAtomic(
+  outputPath: string,
+  groups: VideoDatasetGroup[]
+): Promise<void> {
+  const content = `${JSON.stringify(groups, null, 2)}\n`;
+  const tempPath = path.join(
+    path.dirname(outputPath),
+    `.${path.basename(outputPath)}.${randomUUID()}.tmp`
+  );
+  let writeCompleted = false;
+  try {
+    await writeFile(tempPath, content, { encoding: "utf-8", flag: "wx" });
+    writeCompleted = true;
+    await rename(tempPath, outputPath);
+  } catch (error) {
+    if (
+      writeCompleted ||
+      !(
+        error &&
+        typeof error === "object" &&
+        "code" in error &&
+        error.code === "EEXIST"
+      )
+    ) {
+      await rm(tempPath, { force: true });
+    }
+    throw error;
+  }
+}
+
 async function run(): Promise<void> {
   const resolveOsmFeature = createOsmFeatureResolver({
     apiKey: requireEnv("OSMNAMES_API_KEY"),
@@ -287,13 +322,7 @@ async function run(): Promise<void> {
     fetchVideos: fetchChannelVideos,
     classify: extractFeature,
     resolve: resolveOsmFeature,
-    writeCatalog: async (groups) => {
-      await writeFile(
-        OUTPUT_PATH,
-        `${JSON.stringify(groups, null, 2)}\n`,
-        "utf-8"
-      );
-    },
+    writeCatalog: (groups) => writeCatalogAtomic(OUTPUT_PATH, groups),
   });
   console.log(`Catalog synchronized at ${path.relative(ROOT_DIR, OUTPUT_PATH)}`);
 }

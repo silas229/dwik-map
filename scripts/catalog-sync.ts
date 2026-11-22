@@ -159,7 +159,11 @@ export async function syncVideoCatalog(
       level: classification.entityType,
       countryCode: classification.countryCode,
     });
-    if (!resolved) continue;
+    if (!resolved) {
+      throw new Error(
+        `Could not resolve location for newly fetched video ${video.id}`
+      );
+    }
 
     const feature: MappedFeature = {
       ...resolved,
