@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // @vitest-environment-options {"url":"http://localhost"}
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
 import type { LoadedFeatureVideos } from "../types";
 import { createVideoList, listVideos } from "./video-list";
 
@@ -16,12 +17,27 @@ const groups: LoadedFeatureVideos[] = [
 ];
 
 beforeEach(() => {
+  const page = new DOMParser().parseFromString(readFileSync("index.html", "utf8"), "text/html");
+  document.body.replaceChildren(...page.body.childNodes);
   // Node's experimental localStorage may be unavailable even in jsdom.
   if (!window.localStorage) vi.stubGlobal("localStorage", window.sessionStorage);
   window.localStorage.clear();
 });
 
 describe("video list", () => {
+  it("clones the page template without consuming or sharing its content", () => {
+    const template = document.querySelector<HTMLTemplateElement>("#video-library-template");
+    expect(template).not.toBeNull();
+    const first = createVideoList(groups, vi.fn());
+    const second = createVideoList(groups, vi.fn());
+    expect(template?.content.querySelector("aside")).not.toBeNull();
+    expect(template?.content.querySelectorAll(".video-list__item")).toHaveLength(0);
+    first.querySelector<HTMLInputElement>('input[type="search"]')!.value = "Tokyo";
+    first.querySelector<HTMLInputElement>('input[type="search"]')!.dispatchEvent(new Event("input"));
+    expect(first.querySelectorAll(".video-list__item")).toHaveLength(1);
+    expect(second.querySelectorAll(".video-list__item")).toHaveLength(6);
+  });
+
   it("searches titles, locations and geographic metadata across individual videos", () => {
     expect(listVideos(groups, { query: "GERMANY", sort: "country", unmappedOnly: false }).map(x => x.video.id)).toEqual(["a", "b"]);
     expect(listVideos(groups, { query: "asia", sort: "country", unmappedOnly: false }).map(x => x.video.id)).toEqual(["c"]);
@@ -106,7 +122,7 @@ describe("video list", () => {
     window.localStorage.setItem("dwik-map.list-expanded", "invalid");
     window.localStorage.setItem("dwik-map.list-sort", "invalid");
     const root = createVideoList(groups, vi.fn());
-    expect(root.querySelector<HTMLSelectElement>("select")!.value).toBe("country");
+    expect(root.querySelector<HTMLSelectElement>("select")!.value).toBe("date");
     expect(root.querySelector<HTMLElement>(".video-library__content")!.hidden).toBe(false);
   });
 });

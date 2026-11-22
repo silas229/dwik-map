@@ -10,7 +10,7 @@ it("builds assets that can be served from a GitHub Pages subdirectory", async ()
   try {
     await build({ logLevel: "silent", build: { outDir: output } });
     const html = await readFile(path.join(output, "index.html"), "utf8");
-    const assets = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((match) => match[1]);
+    const assets = [...html.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)="([^"]+)"/g)].map((match) => match[1]);
     expect(assets.length).toBeGreaterThan(0);
     for (const asset of assets) {
       expect(asset).toMatch(/^\.\//);

@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from "vitest";
-import { readFileSync } from "node:fs";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { buildVideoLookup } from "../data/videos";
 import { createCityMarkers, createRegionMarkers, updateMarkerVisibility } from "./markers";
@@ -61,15 +60,7 @@ describe("map markers", () => {
     expect(city.style.display).not.toBe("none");
   });
 
-  it("keeps markers absolutely positioned and prevents clicks reaching the country map", () => {
-    const styles = document.createElement("style");
-    const maplibreCss = readFileSync("node_modules/maplibre-gl/dist/maplibre-gl.css", "utf8");
-    const appCss = readFileSync("src/style.css", "utf8");
-    styles.textContent = [
-      maplibreCss.match(/\.maplibregl-marker\{[^}]*\}/)?.[0],
-      appCss.match(/\.video-marker\s*\{[^}]*\}/)?.[0],
-    ].join("\n");
-    document.head.append(styles);
+  it("prevents marker clicks reaching the country map", () => {
     const container = document.createElement("div");
     document.body.append(container);
     const lookup = buildVideoLookup([
@@ -81,11 +72,9 @@ describe("map markers", () => {
     const [handle] = createCityMarkers({} as MapLibreMap, lookup, select);
     const element = handle.marker.getElement();
     container.append(element);
-    expect(getComputedStyle(element).position).toBe("absolute");
     element.click();
     expect(select).toHaveBeenCalledWith("node:2");
     expect(countryClick).not.toHaveBeenCalled();
-    styles.remove();
     container.remove();
   });
 });

@@ -93,17 +93,22 @@ export function createVideoList(
   groups: readonly LoadedFeatureVideos[],
   onSelect: (group: LoadedFeatureVideos, index: number) => void,
 ): HTMLElement {
-  const aside = document.createElement("aside");
-  aside.className = "video-library";
-  aside.setAttribute("aria-label", "Videothek");
-  const toggle = document.createElement("button");
-  toggle.type = "button";
-  toggle.className = "video-library__toggle";
-  toggle.textContent = "Videos";
-  toggle.setAttribute("aria-controls", "video-library-content");
-  const content = document.createElement("div");
-  content.className = "video-library__content";
-  content.id = "video-library-content";
+  const template = document.querySelector("#video-library-template");
+  if (!(template instanceof HTMLTemplateElement)) {
+    throw new Error("Video library template is missing.");
+  }
+  const fragment = document.importNode(template.content, true);
+  const aside = fragment.querySelector("aside");
+  const toggle = fragment.querySelector<HTMLButtonElement>(".video-library__toggle");
+  const content = fragment.querySelector<HTMLDivElement>(".video-library__content");
+  const search = fragment.querySelector<HTMLInputElement>('input[type="search"]');
+  const sort = fragment.querySelector("select");
+  const filter = fragment.querySelector<HTMLInputElement>('input[type="checkbox"]');
+  const count = fragment.querySelector<HTMLParagraphElement>(".video-library__count");
+  const list = fragment.querySelector<HTMLUListElement>(".video-library__list");
+  if (!aside || !toggle || !content || !search || !sort || !filter || !count || !list) {
+    throw new Error("Video library template is missing required elements.");
+  }
   content.hidden = readPreference(preferenceKeys.listExpanded) === "false";
   toggle.setAttribute("aria-expanded", String(!content.hidden));
   aside.classList.toggle("video-library--collapsed", content.hidden);
@@ -113,33 +118,6 @@ export function createVideoList(
     aside.classList.toggle("video-library--collapsed", content.hidden);
     writePreference(preferenceKeys.listExpanded, String(!content.hidden));
   });
-  const heading = document.createElement("h1");
-  heading.textContent = "Videos entdecken";
-  const channelLink = document.createElement("a");
-  channelLink.className = "video-library__channel";
-  channelLink.href = "https://www.youtube.com/@dieweltinkarten";
-  channelLink.target = "_blank";
-  channelLink.rel = "noopener noreferrer";
-  channelLink.textContent = "YouTube-Kanal";
-  const searchLabel = document.createElement("label");
-  searchLabel.textContent = "Suche";
-  const search = document.createElement("input");
-  search.type = "search";
-  search.placeholder = "Titel, Ort oder Kontinent";
-  searchLabel.append(search);
-  const sortLabel = document.createElement("label");
-  sortLabel.textContent = "Sortieren nach";
-  const sort = document.createElement("select");
-  for (const [value, label] of [
-    ["date", "Uploaddatum (neueste zuerst)"],
-    ["country", "Land"],
-    ["continent", "Kontinent"],
-  ]) {
-    const option = document.createElement("option");
-    option.value = value;
-    option.textContent = label;
-    sort.append(option);
-  }
   const savedSort = readPreference(preferenceKeys.listSort);
   if (
     savedSort === "date" ||
@@ -148,22 +126,6 @@ export function createVideoList(
   ) {
     sort.value = savedSort;
   }
-  sortLabel.append(sort);
-  const filterLabel = document.createElement("label");
-  filterLabel.className = "video-library__filter";
-  const filter = document.createElement("input");
-  filter.type = "checkbox";
-  filterLabel.append(
-    filter,
-    document.createTextNode(
-      " Nur Videos, die nicht auf der Karte angezeigt werden",
-    ),
-  );
-  const count = document.createElement("p");
-  count.className = "video-library__count";
-  count.setAttribute("aria-live", "polite");
-  const list = document.createElement("ul");
-  list.className = "video-library__list";
   const render = () => {
     const entries = listVideos(groups, {
       query: search.value,
@@ -209,8 +171,6 @@ export function createVideoList(
     render();
   });
   filter.addEventListener("change", render);
-  content.append(heading, channelLink, searchLabel, sortLabel, filterLabel, count, list);
-  aside.append(toggle, content);
   render();
   return aside;
 }

@@ -75,6 +75,8 @@ body:has(.video-library--collapsed) #map {
   background: var(--dialog-bg);
   border-right: 1px solid var(--overlay-border);
   box-shadow: var(--overlay-shadow);
+  display: flex;
+  flex-direction: column;
 }
 
 .video-library--collapsed {
@@ -86,8 +88,19 @@ body:has(.video-library--collapsed) #map {
   box-shadow: none;
 }
 
+.video-library__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+
+.video-library--collapsed h1 {
+  display: none;
+}
+
 .video-library__toggle {
-  margin: 0.75rem;
+  flex-shrink: 0;
   padding: 0.45rem 0.8rem;
   border: 1px solid var(--overlay-border);
   border-radius: 10px;
@@ -97,7 +110,8 @@ body:has(.video-library--collapsed) #map {
 }
 
 .video-library__content {
-  height: calc(100% - 4rem);
+  flex: 1;
+  min-height: 0;
   padding: 0 1rem 1rem;
   display: flex;
   flex-direction: column;

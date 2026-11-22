@@ -1,12 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>dwik-map</title>
+    <title>Die Welt in Karten</title>
   </head>
   <body>
     <div id="map" role="application" aria-label="Interaktive Karte"></div>
+    <template id="video-library-template">
+      <aside class="video-library" aria-label="Videothek">
+        <header class="video-library__header">
+          <button
+            type="button"
+            class="video-library__toggle"
+            aria-controls="video-library-content"
+          >
+            Videos
+          </button>
+          <h1>Die Welt in Karten</h1>
+        </header>
+        <div class="video-library__content" id="video-library-content">
+          <a
+            class="video-library__channel"
+            href="https://www.youtube.com/@dieweltinkarten"
+            target="_blank"
+            rel="noopener noreferrer"
+            >YouTube-Kanal</a
+          >
+          <label>
+            Suche
+            <input type="search" placeholder="Titel, Ort oder Kontinent" />
+          </label>
+          <label>
+            Sortieren nach
+            <select>
+              <option value="date">Uploaddatum (neueste zuerst)</option>
+              <option value="country">Land</option>
+              <option value="continent">Kontinent</option>
+            </select>
+          </label>
+          <label class="video-library__filter">
+            <input type="checkbox" />
+            Nur Videos, die nicht auf der Karte angezeigt werden
+          </label>
+          <p class="video-library__count" aria-live="polite"></p>
+          <ul class="video-library__list"></ul>
+        </div>
+      </aside>
+    </template>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

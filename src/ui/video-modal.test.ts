@@ -1,14 +1,22 @@
 // @vitest-environment jsdom
 // @vitest-environment-options {"url":"http://localhost"}
-import { beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
 import { VideoModal } from "./video-modal";
 import { createVideoList } from "./video-list";
 import type { LoadedFeatureVideos } from "../types";
 
 beforeEach(() => {
+  const page = new DOMParser().parseFromString(readFileSync("index.html", "utf8"), "text/html");
+  document.body.replaceChildren(...page.body.childNodes);
   // Node's experimental localStorage may be unavailable even in jsdom.
   if (!window.localStorage) vi.stubGlobal("localStorage", window.sessionStorage);
   window.localStorage.clear();
+});
+
+afterEach(() => {
+  document.body.replaceChildren();
+  vi.restoreAllMocks();
 });
 
 it("opens the selected list video safely within its original playlist", () => {
@@ -30,7 +38,14 @@ it("opens the selected list video safely within its original playlist", () => {
   expect(dialog.textContent).toContain("Die Einwilligung wird im Browser gespeichert");
   expect(dialog.querySelector("img")).toBeNull();
   dialog.querySelector<HTMLButtonElement>(".video-dialog__consent-button")!.click();
-  expect(dialog.querySelector("iframe")?.src).toContain("bbbbbbbbbbb");
+  const embed = new URL(dialog.querySelector("iframe")!.src);
+  expect(embed.origin).toBe("https://www.youtube-nocookie.com");
+  expect(embed.pathname).toBe("/embed/bbbbbbbbbbb");
+  expect(Object.fromEntries(embed.searchParams)).toMatchObject({
+    autoplay: "1",
+    mute: "1",
+    rel: "0",
+  });
   expect(dialog.querySelector("script")).toBeNull();
   expect(dialog.querySelector("strong")?.textContent).toBe("First");
   expect(dialog.querySelectorAll("strong")[1].textContent).toBe("<img onerror=alert(1)>");
