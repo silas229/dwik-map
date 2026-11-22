@@ -21,6 +21,21 @@ const query = {
 };
 
 describe("createOsmFeatureResolver", () => {
+  it("uses the global search endpoint when no country code is supplied", async () => {
+    const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(
+      new Response(JSON.stringify([cityResult]))
+    );
+    const resolve = createOsmFeatureResolver({
+      apiKey: "test-key",
+      baseUrl: "https://osmnames.test",
+      fetchImpl,
+    });
+
+    await resolve({ ...query, countryCode: undefined });
+    const url = new URL(String(fetchImpl.mock.calls[0][0]));
+    expect(url.pathname).toBe("/q/Paris%2C%20France.js");
+  });
+
   it("resolves the best matching OSMNames result", async () => {
     const fetchImpl = vi.fn(
       async (_input: RequestInfo | URL) =>

@@ -40,31 +40,56 @@ npm run data:sync
 
 ## Data model
 
-`data/videos.json` is the single source of truth. Each entry must include:
+`data/videos.json` is the single source of truth. It contains groups with a
+`feature` and a `videos` array. Existing mapped groups may lack the country and
+continent metadata introduced for reclassification.
 
 | Field | Type | Notes |
 | ----- | ---- | ----- |
-| `id` | string | Unique per video entry |
+| `id` | string | Unique YouTube video ID |
 | `title` | string | Display name in modal and marker tooltips |
 | `description` | string? | Optional short copy rendered under the player |
 | `videoUrl` | string | YouTube watch URL for the video |
 | `thumbnail` | string | Image URL used for modal playlist |
-| `osmId` | string | OpenStreetMap element ID |
-| `osmType` | relation • way • node | OSM element type |
-| `level` | country • region • city | Drives zoom gating + styling |
+| `osmId` | string? | OpenStreetMap element ID for mapped features |
+| `osmType` | relation • way • node? | OSM element type for mapped features |
+| `level` | world • continent • country • region • city | Geographic scope |
+| `countryIso3` | string? | ISO 3166-1 alpha-3 country code for mapped features |
+| `continent` | string? | Canonical continent for mapped and continent features |
 | `language` | string? | ISO 639-1 preferred |
 | `tags` | string[]? | Arbitrary taxonomy; used for future filtering |
 | `center` | `[lon, lat]?` | Optional fallback centroid if geometry lookup is pending |
-| `youtubeVideoId` | string? | Used to build the embedded player URL |
 | `publishedAt` | ISO datetime? | Channel publish timestamp; optional for UI sorting |
 
-Entries with a shared `${osmType}:${osmId}` key become a playlist inside the modal.
+Mapped entries with a shared `${osmType}:${osmId}` key become a playlist inside
+the modal. World and continent groups have no OSM identifiers and are not
+rendered on the map.
 
 ### Data sourcing
 
 - `data/country-iso-codes.json` maps country-level OSM relation IDs to ISO 3166-1 alpha-3 codes. The bundled vector source exposes these as `ADM0_A3`; add a verified mapping for each new country-level entry. The app does not match countries by name.
-- `scripts/generate-videos.ts` fetches the latest uploads via the YouTube Data API, extracts the referenced OSM features with OpenAI, and resolves them through the OSMNames search API to obtain centroids. The script writes the result back to `data/videos.json`. All generated entries target YouTube playback.
+- `scripts/generate-videos.ts` fetches the latest uploads via the YouTube Data API and uses OpenAI and OSMNames to classify new videos. Existing entries are retained, including videos absent from the latest feed and list-only groups. If a new video's classification or lookup fails, the sync exits without writing a partial update.
 - OSMNames responses are cached in-memory during a single run to minimise duplicate lookups.
+
+### Historical reclassification
+
+The existing catalog can be reclassified with `gpt-5-nano` without fetching
+the YouTube feed. Set `OPENAI_API_KEY` and `OSMNAMES_API_KEY`, then run:
+
+```bash
+npm run data:reclassify           # Preview; does not write
+npm run data:reclassify -- --write # Reclassify and atomically replace the catalog
+```
+
+The write command runs classification again; it does not reuse the preview.
+Both commands stop on a classification or resolution error. Before writing,
+the command validates video IDs and preserves video metadata, removing the
+legacy duplicate `youtubeVideoId`. Each mapped result requires an ISO-3
+country code and one of `Africa`, `Antarctica`, `Asia`, `Europe`,
+`North America`, `Oceania`, or `South America`; `world` and `continent`
+results have no OSM identifiers. Verify country-relation mappings in
+`data/country-iso-codes.json` for country polygon highlighting. The historical
+command does not require `YOUTUBE_API_KEY`.
 
 ## Map behavior
 

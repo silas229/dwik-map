@@ -230,10 +230,10 @@ export function createOsmFeatureResolver(
     if (cached) return cached;
 
     const countrySegment = normalizedCountry
-      ? normalizedCountry.toUpperCase()
-      : "search-planet";
+      ? `/${normalizedCountry.toUpperCase()}`
+      : "";
     const requestUrl = new URL(
-      `${options.baseUrl.replace(/\/$/, "")}/${countrySegment}/q/${encodeURIComponent(searchQuery)}.js`
+      `${options.baseUrl.replace(/\/$/, "")}${countrySegment}/q/${encodeURIComponent(searchQuery)}.js`
     );
     requestUrl.searchParams.set("key", options.apiKey);
     requestUrl.searchParams.set("limit", "10");
