@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+environment: github-pages
 engine:
   id: copilot
   copilot-sdk: true
