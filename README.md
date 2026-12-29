@@ -185,9 +185,7 @@ Enable Actions to create pull requests in repository settings. The workflow
 uses the compiler-generated `weekly-videos.lock.yml`; after changing its
 Markdown source, regenerate it with `gh aw compile weekly-videos` using
 `gh-aw` v1.2.2. The YouTube key is provided only to the fetching step, not
-the Copilot prompt. The workflow's `npm ci` also installs `undici` for the
-Copilot SDK driver, which resolves it from the workspace's `node_modules`.
-PRs made with the default Actions token do not normally
+the Copilot prompt. PRs made with the default Actions token do not normally
 trigger other workflows; check them manually or configure a suitable GitHub
 App token if automatic PR checks are required. The actual Actions run and
 Copilot access must be verified after publishing the repository.
