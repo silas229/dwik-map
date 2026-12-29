@@ -50,8 +50,13 @@ post-steps:
       node /tmp/gh-aw/validate-weekly-update.mjs /tmp/gh-aw/original-videos.json data/videos.json /tmp/gh-aw/new-uploads.json /tmp/gh-aw/original-country-codes.json data/country-iso-codes.json
       git diff --exit-code HEAD -- data/videos.json data/country-iso-codes.json
 jobs:
+  activation:
+    environment: github-pages
+  agent:
+    environment: github-pages
   safe_outputs:
     if: needs.agent.result == 'success'
+    environment: github-pages
 ---
 
 # Classify new uploads
