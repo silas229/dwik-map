@@ -12,10 +12,10 @@
     "data:sync": "tsx scripts/generate-videos.ts"
   },
   "devDependencies": {
+    "@github/copilot-sdk": "^1.0.34",
     "@types/node": "^24.9.2",
     "@vitest/coverage-v8": "^4.0.6",
-    "@github/copilot-sdk": "^1.0.34",
-    "fast-xml-parser": "^4.5.0",
+    "fast-xml-parser": "^5.12.2",
     "jsdom": "^27.1.0",
     "tsx": "^4.19.0",
     "typescript": "~5.9.3",
@@ -29,5 +29,10 @@
   "dependencies": {
     "@types/geojson": "^7946.0.16",
     "maplibre-gl": "^5.10.0"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "fsevents@2.3.3": true,
+    "koffi@3.3.6": true
   }
 }
